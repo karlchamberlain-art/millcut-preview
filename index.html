@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script>
+/* TEST COPY: same web address as the real Millcut, so keep everything separate. Own storage keys, own caches, own service worker. */
+(function () {
+  var PRE = "mcprev:";
+  function wrap(real) {
+    return {
+      getItem: function (k) { return real.getItem(PRE + k); },
+      setItem: function (k, v) { real.setItem(PRE + k, v); },
+      removeItem: function (k) { real.removeItem(PRE + k); },
+      key: function (i) { var ks = []; for (var j = 0; j < real.length; j++) { var kk = real.key(j); if (kk && kk.indexOf(PRE) === 0) ks.push(kk.slice(PRE.length)); } return i < ks.length ? ks[i] : null; },
+      clear: function () { var ks = []; for (var j = 0; j < real.length; j++) { var kk = real.key(j); if (kk && kk.indexOf(PRE) === 0) ks.push(kk); } ks.forEach(function (kk) { real.removeItem(kk); }); },
+      get length() { var n = 0; for (var j = 0; j < real.length; j++) { var kk = real.key(j); if (kk && kk.indexOf(PRE) === 0) n++; } return n; }
+    };
+  }
+  try {
+    var ls = wrap(window.localStorage), ss = wrap(window.sessionStorage);
+    Object.defineProperty(window, "localStorage", { configurable: true, get: function () { return ls; } });
+    Object.defineProperty(window, "sessionStorage", { configurable: true, get: function () { return ss; } });
+  } catch (e) { document.title = "STORAGE NOT ISOLATED"; throw e; }
+  try {
+    var oc = window.caches && caches.keys;
+    if (oc) caches.keys = function () { return oc.call(caches).then(function (ks) { return ks.filter(function (k) { return k.indexOf("mcprev-") === 0; }); }); };
+    var sw = navigator.serviceWorker;
+    if (sw && sw.getRegistrations) { var og = sw.getRegistrations; sw.getRegistrations = function () { return og.call(sw).then(function (rs) { return rs.filter(function (r) { return r.scope.indexOf("/millcut-preview/") >= 0; }); }); }; }
+  } catch (e) { /* ignore */ }
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = document.createElement("div");
+    t.id = "test-copy-tag"; t.textContent = "TEST COPY";
+    t.setAttribute("style", "position:fixed;top:2px;left:50%;transform:translateX(-50%);z-index:2147483000;background:#b91c1c;color:#fff;font:700 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:0 0 6px 6px;pointer-events:none;opacity:.92");
+    document.body.appendChild(t);
+  });
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Millcut TEST COPY</title>
+<meta name="app-version" content="vad5d7e8">
+<meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
+<meta name="theme-color" content="#A35D30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Millcut TEST">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<style>
+  :root { color-scheme: light dark; }
+  html, body { margin: 0; background: #FBF7EE; color: #424141; -webkit-text-size-adjust: 100%; }
+  @media (prefers-color-scheme: dark) { html, body { background: #1F1D1C; color: #F4EFE6; } }
+  body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  * { -webkit-tap-highlight-color: rgba(163,93,48,.18); }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #A35D30; outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) { button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: #E3A878; } }
+  @keyframes kmuPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+  .kmu-pulse { animation: kmuPulse 1s ease-in-out infinite; }
+  #boot { font: 16px -apple-system, system-ui, sans-serif; padding: 24px; opacity: .6; }
+  /* On a phone the plan stays pinned at the top; things you jump to stop below it. */
+  @media (max-width: 879px) { [id^=unit-row-], [id^=card-], [id^=row-], [id^=units-wall-], input, select, textarea { scroll-margin-top: 40vh; } }
+  /* Release S: one bottom tab bar, 8 / 16 / 24 spacing, three type sizes (22 / 17 / 13). */
+  :root { --tabs-h: 64px; }
+  #tab-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); margin: 0; background: #FBF7EE; border-top: 1px solid rgba(66,65,65,.12); }
+  @media (prefers-color-scheme: dark) { #tab-bar { background: #1F1D1C; border-top-color: rgba(244,239,230,.15); } }
+  #tab-bar button { flex: 1 1 0; min-width: 0; height: 56px; border: none; border-radius: 10px; padding: 0; font: 600 11px/13px -apple-system, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; background: transparent; }
+  /* Tabs: chunky and colourful. Each tab has its own colour. Unselected = tinted with a coloured border and icon; selected = solid fill, white bold label (AA). */
+  #tab-plan { --tc: #BE123C; --tint: #F4DEDA; --tx: #940E2F; --tl: #FDA4AF; --tdk: #4B3839; }
+  #tab-walls { --tc: #C2410C; --tint: #F5E3D5; --tx: #973309; --tl: #FDBA74; --tdk: #4B3C2E; }
+  #tab-units { --tc: #15803D; --tint: #E2EADB; --tx: #106430; --tl: #86EFAC; --tdk: #344739; }
+  #tab-finishes { --tc: #7E22CE; --tint: #EDE0EA; --tx: #621BA1; --tl: #D8B4FE; --tdk: #443B49; }
+  #tab-3d { --tc: #0F766E; --tint: #E1E9E0; --tx: #0C5C56; --tl: #5EEAD4; --tdk: #2C4641; }
+  #tab-job { --tc: #A16207; --tint: #F1E7D5; --tx: #7E4C05; --tl: #FCD34D; --tdk: #4B4126; }
+  #tab-help { --tc: #4D7C0F; --tint: #E8E9D5; --tx: #3C610C; --tl: #BEF264; --tdk: #3F482A; }
+  #tab-bar { gap: 4px; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  #tab-bar button { height: 56px; border: 2px solid var(--tc); background: var(--tint); color: var(--tx); border-radius: 14px; gap: 2px; font: 700 clamp(9.5px, 2.9vw, 13px)/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -.1px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  #tab-bar button svg { width: clamp(20px, 6.4vw, 26px); height: clamp(20px, 6.4vw, 26px); color: var(--tc); stroke-width: 2.2; }
+  #tab-bar button svg path { stroke: currentColor; stroke-width: 2.2; }
+  #tab-bar button[aria-selected="true"] { background: var(--tc); color: #fff; font-weight: 800; box-shadow: 0 3px 10px rgba(0,0,0,.28), inset 0 -3px 0 rgba(255,255,255,.55); }
+  #tab-bar button[aria-selected="true"] svg { color: #fff; }
+  #tab-bar button:focus-visible { outline: 3px solid #111; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
+  @media (prefers-color-scheme: dark) {
+    #tab-bar button { background: var(--tdk); border-color: var(--tl); color: var(--tl); }
+    #tab-bar button svg { color: var(--tl); }
+    #tab-bar button[aria-selected="true"] { background: var(--tl); color: #1F1D1C; box-shadow: 0 3px 10px rgba(0,0,0,.5), inset 0 -3px 0 rgba(0,0,0,.35); }
+    #tab-bar button[aria-selected="true"] svg { color: #1F1D1C; }
+    #tab-bar button:focus-visible { outline-color: #fff; box-shadow: 0 0 0 5px #000; }
+  }
+  @media (prefers-contrast: more) {
+    #tab-bar button { border-width: 3px; }
+    #tab-bar button[aria-selected="true"] { outline: 3px solid #000; outline-offset: -6px; }
+  }
+  @media (forced-colors: active) {
+    #tab-bar button { background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; forced-color-adjust: none; }
+    #tab-bar button svg { color: ButtonText; }
+    #tab-bar button[aria-selected="true"] { background: Highlight; color: HighlightText; border-color: HighlightText; outline: 3px solid ButtonText; }
+    #tab-bar button[aria-selected="true"] svg { color: HighlightText; }
+  }
+  @media (max-width: 350px) { #tab-bar { gap: 1px; padding-left: 2px; padding-right: 2px; } #tab-bar button { border-width: 1.5px; border-radius: 10px; letter-spacing: -.3px; padding: 0; font-size: 9px; } #tab-bar button svg { width: 20px; height: 20px; } }
+  /* PC: a floating, centred bar with icon beside the label */
+  @media (min-width: 900px) {
+    :root { --tabs-h: 88px; }
+    #tab-bar { left: 50%; right: auto; transform: translateX(-50%); width: min(980px, calc(100vw - 32px)); bottom: 12px; padding: 8px; gap: 8px; border: 1px solid rgba(66,65,65,.18); border-radius: 24px; box-shadow: 0 8px 28px rgba(0,0,0,.2); }
+    #tab-bar button { height: 56px; flex-direction: row; gap: 10px; font-size: 17px; border-radius: 16px; }
+    #tab-bar button svg { width: 28px; height: 28px; }
+  }
+  #sticky-area svg.plan-view { max-height: min(58vh, 520px) !important; }
+  body[data-tab=walls] #sticky-area svg.plan-view { max-height: min(24vh, 300px) !important; }
+  [hidden] { display: none !important; }
+  @media (max-width: 430px) { #top-bar[data-trade] .hdr-title { display: none; } }
+  @media (max-width: 350px) { #top-bar .hdr-title { display: none; } }
+  #helper-btn { width: 44px; height: 44px; border: none; border-radius: 22px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 auto; }
+  #helper-btn span { display: none; }
+  body { padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
+  body.plan-full { overflow: hidden; }
+  body.plan-full #tab-bar { display: none; }
+  #plan-full svg.plan-view { max-width: none !important; max-height: 100% !important; width: 100%; height: 100%; }
+  #zoom-inner > div { width: 100%; height: 100%; display: flex; align-items: center; }
+  #plan-full:fullscreen { width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<div id="root"><div id="boot">Loading Millcut…</div></div>
+<script src="app.js?v=vad5d7e8"></script>
+</body>
+</html>
