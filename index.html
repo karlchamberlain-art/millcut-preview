@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vc765ef5">
+<meta name="app-version" content="vd42c6e0">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -120,10 +120,66 @@
   #plan-full svg.plan-view { max-width: none !important; max-height: 100% !important; width: 100%; height: 100%; }
   #zoom-inner > div { width: 100%; height: 100%; display: flex; align-items: center; }
   #plan-full:fullscreen { width: 100vw; height: 100vh; }
+
+  /* Split view: live view beside the tools (PC) or pinned above them (phone) */
+  #job-split[data-on="0"] , #job-split[data-on="0"] > #tools-scroll { display: contents; }
+  #job-split[data-on="0"] > #split-grip { display: none; }
+  #job-split[data-on="1"] { position: relative; }
+  #measure-block { position: relative; }
+  @media (min-width: 900px) {
+    #job-split[data-on="1"] { display: grid; grid-template-columns: var(--live-px, 55%) 14px minmax(320px, 1fr); height: calc(100dvh - 150px); min-height: 480px; }
+    #tab-tip + #job-split[data-on="1"] { height: calc(100dvh - 222px); }
+    #job-split[data-on="1"][data-side="right"] { grid-template-columns: minmax(320px, 1fr) 14px var(--live-px, 55%); }
+    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    #job-split[data-on="1"] > #split-grip { grid-column: 2; grid-row: 1; cursor: col-resize; touch-action: none; position: relative; }
+    #job-split[data-on="1"] > #split-grip::after { content: ""; position: absolute; left: 5px; top: calc(50% - 28px); width: 4px; height: 56px; border-radius: 2px; background: rgba(66,65,65,.35); }
+    #job-split[data-on="1"] > #tools-scroll { grid-column: 3; grid-row: 1; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 4px 24px; }
+    #job-split[data-on="1"][data-side="right"] > #measure-block { grid-column: 3; }
+    #job-split[data-on="1"][data-side="right"] > #tools-scroll { grid-column: 1; }
+    #job-split[data-on="1"] #sticky-area { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative !important; }
+    #job-split[data-on="1"] #plan-canvas { flex: 1 1 auto; min-height: 0; }
+    #job-split[data-on="1"] #sticky-area svg.plan-view { max-width: none !important; max-height: 100% !important; height: 100%; }
+    #job-split[data-on="1"] #walldraw { overflow: auto; }
+  }
+  @media (max-width: 899px) {
+    #job-split[data-on="1"] { display: block; }
+    #job-split[data-on="1"] > #measure-block { position: sticky; top: 0; z-index: 6; height: 35vh; display: flex; flex-direction: column; overflow: hidden; background: #FBF7EE; border-bottom: 1px solid rgba(66,65,65,.15); }
+    #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: 52px; }
+    #job-split[data-on="1"][data-mini="slim"] #sticky-area, #job-split[data-on="1"][data-mini="slim"] #live-3d { visibility: hidden; }
+    #job-split[data-on="1"] #sticky-area { flex: 1 1 auto; min-height: 0; position: relative !important; display: flex; flex-direction: column; }
+    #job-split[data-on="1"] #plan-canvas { flex: 1 1 auto; min-height: 0; padding-top: 52px; }
+    #job-split[data-on="1"] #sticky-area svg.plan-view { max-width: none !important; max-height: 100% !important; height: 100%; }
+  }
+  .tip-short, .tip-more { display: none; }
+    @media (max-width: 599px) {
+      #tab-tip { flex-wrap: nowrap !important; padding: 0 6px !important; height: 38px; box-sizing: border-box; overflow: visible; gap: 4px !important; margin-bottom: 4px !important; min-height: 0; }
+      #tab-tip .tip-text { display: none; }
+      #tab-tip .tip-short { display: block; }
+      #tab-tip .tip-more { display: inline-block; }
+      #tab-tip #tip-next { min-height: 44px !important; height: 44px; margin: -3px 0; padding: 0 10px !important; font-size: 14px !important; white-space: nowrap; }
+      #tab-tip #tip-hide { display: none; }
+      #tab-tip .tip-more { min-height: 44px !important; min-width: 44px; margin: -3px 0; }
+      #tab-tip[data-more="1"] { flex-wrap: wrap !important; }
+      #tab-tip[data-more="1"] #tip-hide { display: inline-block; }
+    }
+  /* start screen: a full page of its own, so the plan, tips and tab bar don't show underneath */
+  body:has(#start-screen) #tab-tip, body:has(#start-screen) #job-split, body:has(#start-screen) #pane-help { display: none !important; }
+  body:has(#start-screen) { padding-bottom: 96px; }
+  #plan-tools button { white-space: nowrap; }
+  @media (max-width: 599px) {
+    #plan-tools [role=radiogroup], #plan-tools [role=group] { flex-direction: row !important; }
+    #plan-tools #sketch-btn { height: 44px !important; padding: 0 12px !important; font-size: 15px !important; }
+    #plan-tools #draw-btn { padding: 0 10px !important; font-size: 14px !important; }
+    #plan-tools { flex-wrap: nowrap !important; overflow-x: auto; padding-right: 52px; scrollbar-width: none; }
+    #plan-tools #plan-full-btn { position: absolute; right: 0; top: 0; }
+    #plan-tools > * { flex: 0 0 auto; }
+  }
+  @media (max-width: 599px) { body:has(#tab-tip) #sticky-area #plan-svg { max-height: min(34vh, 440px) !important; } body:has(#tab-tip) #plan-canvas { justify-content: flex-start !important; } }
+  @media (max-height: 500px) and (orientation: landscape) { #tab-tip { display: none !important; } }
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=vc765ef5"></script>
+<script src="app.js?v=vd42c6e0"></script>
 </body>
 </html>
