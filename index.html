@@ -37,9 +37,9 @@
 })();
 </script>
 
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vef71054">
+<meta name="app-version" content="v12fbe55">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -54,7 +54,11 @@
   html, body { margin: 0; background: #FBF7EE; color: #424141; -webkit-text-size-adjust: 100%; }
   @media (prefers-color-scheme: dark) { html, body { background: #1F1D1C; color: #F4EFE6; } }
   body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-  * { -webkit-tap-highlight-color: rgba(163,93,48,.18); }
+  /* iPhone: holding anything must not bring up copy / paste, the text-selection loupe or the image save menu (Karl, 8 Dec) */
+  html, body, * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  canvas, img, svg { -webkit-user-drag: none; -webkit-touch-callout: none; }
+  /* typing measurements still works: normal selection, paste and the callout inside fields */
+  input, textarea, select, [contenteditable], [contenteditable] * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
   button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #A35D30; outline-offset: 2px; }
   @media (prefers-color-scheme: dark) { button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: #E3A878; } }
   @keyframes kmuPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
@@ -76,17 +80,18 @@
   #tab-job { --tc: #A16207; --tint: #F1E7D5; --tx: #7E4C05; --tl: #FCD34D; --tdk: #4B4126; }
   #tab-help { --tc: #4D7C0F; --tint: #E8E9D5; --tx: #3C610C; --tl: #BEF264; --tdk: #3F482A; }
   #tab-bar { gap: 4px; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
-  #tab-bar button { height: 56px; border: 2px solid var(--tc); background: var(--tint); color: var(--tx); border-radius: 14px; gap: 2px; overflow: hidden; font: 700 clamp(9px, 2.6vw, 13px)/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -.1px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  #tab-bar button { height: 56px; border: 2px solid var(--tc); background: var(--tint); color: var(--tx); border-radius: 14px; gap: 2px; overflow: hidden; font: 700 clamp(9px, 2.5vw, 13px)/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -.3px; padding: 0 1px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
   #tab-bar button svg { width: clamp(20px, 6.4vw, 26px); height: clamp(20px, 6.4vw, 26px); color: var(--tc); stroke-width: 2.2; }
   #tab-bar button svg path { stroke: currentColor; stroke-width: 2.2; }
-  #tab-bar button[aria-selected="true"] { background: var(--tc); color: #fff; font-weight: 800; box-shadow: 0 3px 10px rgba(0,0,0,.28), inset 0 -3px 0 rgba(255,255,255,.55); }
+  #tab-bar button[aria-selected="true"] { background: var(--tc); color: #fff; box-shadow: inset 0 -3px 0 rgba(255,255,255,.55); } /* same weight and no drop shadow, so the picked tab is the same size as the rest */
+  #tab-bar button span { max-width: 100%; overflow: hidden; }
   #tab-bar button[aria-selected="true"] svg { color: #fff; }
   #tab-bar button:focus-visible { outline: 3px solid #111; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
   #three-ctl, #three-ctl button, #three-ctl input, #three-ctl select, #three-ctl label { font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
   @media (prefers-color-scheme: dark) {
     #tab-bar button { background: var(--tdk); border-color: var(--tl); color: var(--tl); }
     #tab-bar button svg { color: var(--tl); }
-    #tab-bar button[aria-selected="true"] { background: var(--tl); color: #1F1D1C; box-shadow: 0 3px 10px rgba(0,0,0,.5), inset 0 -3px 0 rgba(0,0,0,.35); }
+    #tab-bar button[aria-selected="true"] { background: var(--tl); color: #1F1D1C; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); }
     #tab-bar button[aria-selected="true"] svg { color: #1F1D1C; }
     #tab-bar button:focus-visible { outline-color: #fff; box-shadow: 0 0 0 5px #000; }
   }
@@ -158,7 +163,7 @@
   }
   @media (max-width: 899px) {
     #job-split[data-on="1"] { display: block; }
-    #job-split[data-on="1"] > #measure-block { position: sticky; top: 0; z-index: 6; height: 35vh; display: flex; flex-direction: column; overflow: hidden; background: #FBF7EE; border-bottom: 1px solid rgba(66,65,65,.15); }
+    #job-split[data-on="1"] > #measure-block { position: sticky; top: env(safe-area-inset-top); z-index: 6; height: 35vh; display: flex; flex-direction: column; overflow: hidden; background: #FBF7EE; border-bottom: 1px solid rgba(66,65,65,.15); }
     #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: 52px; }
     #job-split[data-on="1"][data-mini="slim"] #sticky-area, #job-split[data-on="1"][data-mini="slim"] #live-3d { visibility: hidden; }
     #job-split[data-on="1"] #sticky-area { flex: 1 1 auto; min-height: 0; position: relative !important; display: flex; flex-direction: column; }
@@ -212,10 +217,37 @@
   @media (max-width: 899px) { #job-split[data-on="1"] #plan-draw-box { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #plan-draw-box > div { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #sticky-area #plan-svg { max-height: 100% !important; height: 100% !important; min-height: 0; } #job-split[data-on="1"] #plan-canvas { overflow: hidden; } }
   @media (max-width: 599px) { body:has(#tab-tip) #sticky-area #plan-svg { max-height: min(34vh, 440px) !important; } body:has(#tab-tip) #plan-canvas { justify-content: flex-start !important; } }
   @media (max-height: 500px) and (orientation: landscape) { #tab-tip { display: none !important; } }
+  /* iPhone: nothing shows through under the clock and signal when the page scrolls (browser and home-screen app) */
+  body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: #FBF7EE; z-index: 95; pointer-events: none; }
+  @media (prefers-color-scheme: dark) { body::before { background: #1F1D1C; } }
+  /* Wide screens (laptop, phone on its side): the same coloured tabs run down the left side instead of along the bottom */
+  :root { --rail-w: 0px; }
+  @media (min-width: 700px) and (min-aspect-ratio: 1/1) and (min-height: 500px) {
+    :root { --tabs-h: 0px; --rail-w: 88px; }
+    #tab-bar { top: 0; bottom: 0; right: auto; width: var(--rail-w); box-sizing: border-box; flex-direction: column; justify-content: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 6px calc(8px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left)); width: calc(var(--rail-w) + env(safe-area-inset-left)); border-top: none; border-right: 1px solid rgba(66,65,65,.12); }
+    @media (prefers-color-scheme: dark) { #tab-bar { border-right-color: rgba(244,239,230,.15); } }
+    #tab-bar { left: 0; transform: none; border-radius: 0; box-shadow: none; border: none; border-right: 1px solid rgba(66,65,65,.12); }
+    #tab-bar button { flex: 0 1 68px; height: auto; min-height: 44px; width: 100%; flex-direction: column; gap: 2px; font-size: 13px; border-radius: 14px; }
+    #tab-bar button svg { width: 24px; height: 24px; }
+    body { padding-left: calc(var(--rail-w) + 8px + env(safe-area-inset-left)); padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    html { scroll-padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    #peek-sheet, #gap-bar, #end-bar, #plan-toast, #talk-sheet, #new-ask, #wd-replace, #helper-panel { left: calc(var(--rail-w) + 12px + env(safe-area-inset-left)) !important; }
+  }
+  @media (min-width: 700px) and (min-aspect-ratio: 1/1) and (min-height: 500px) and (max-height: 520px) { #tab-bar { gap: 3px; padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: calc(4px + env(safe-area-inset-bottom)); } #tab-bar button { flex: 1 1 0; min-height: 44px; gap: 0; } #tab-bar button svg { width: 18px; height: 18px; } }
+  /* the open Key never covers units: it drops into the page below the plan (at 1440x900 the margin overlay still touched a unit) */
+  #plan-key[open] { position: relative !important; left: auto !important; bottom: auto !important; max-width: none !important; margin: 8px 0 0; }
+  /* phone turned on its side (short side under 500 px, touch screen): iPhone can't be locked from a web page, so cover the squashed layout and ask to turn it back. The app and the job stay as they are underneath. */
+  #rotate-cover { display: none; }
+  @media (orientation: landscape) and (max-height: 499px) and (hover: none) and (pointer: coarse) {
+    #rotate-cover { display: flex; position: fixed; inset: 0; z-index: 1000; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #FBF7EE; color: #424141; font: 700 22px/1.3 -apple-system, system-ui, sans-serif; text-align: center; padding: 24px; }
+    @media (prefers-color-scheme: dark) { #rotate-cover { background: #1F1D1C; color: #F4EFE6; } }
+    body:has(#rotate-cover) { overflow: hidden; }
+  }
 </style>
 </head>
 <body>
+<div id="rotate-cover" role="alert" aria-live="polite"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#A35D30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M3 9a9 9 0 0 1 4-5"/><path d="M3 4v5h5"/></svg><div>Turn your phone upright</div><div style="font-weight:400;font-size:16px;opacity:.8">Millcut works in portrait. Your job is safe.</div></div>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=vef71054"></script>
+<script src="app.js?v=v12fbe55"></script>
 </body>
 </html>
