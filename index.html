@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vd52e25f">
+<meta name="app-version" content="v2dafcb2">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -167,7 +167,7 @@
     }
   /* start screen: a full page of its own, so the plan, tips and tab bar don't show underneath */
   body:has(#start-screen) #tab-tip, body:has(#start-screen) #job-split, body:has(#start-screen) #pane-help { display: none !important; }
-  body:has(#start-screen) { padding-bottom: 96px; }
+  body:has(#start-screen) { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
   #plan-tools button { white-space: nowrap; }
   @media (max-width: 599px) {
     #plan-tools [role=radiogroup], #plan-tools [role=group] { flex-direction: row !important; }
@@ -198,6 +198,6 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=vd52e25f"></script>
+<script src="app.js?v=v2dafcb2"></script>
 </body>
 </html>
