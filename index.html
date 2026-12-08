@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v339a72b">
+<meta name="app-version" content="v539b491">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -205,6 +205,8 @@
     #job-split[data-on="0"] #plan-tools [role=radiogroup] button, #job-split[data-on="0"] #plan-tools [role=group] button { padding-left: 10px !important; padding-right: 10px !important; min-width: 0 !important; }
     #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools { display: none !important; }
   }
+  /* phone Job tab: the mini-plan scrolls away with the page, so it never covers the Save / Share message */
+  @media (max-width: 899px) { #job-split[data-on="1"][data-tab="job"] > #measure-block { position: relative; } }
   /* the pinned mini-view never covers the box you are typing in */
   @media (max-width: 899px) { html:has(#job-split[data-on="1"]) { scroll-padding-top: calc(35vh + 24px); } html:has(#job-split[data-on="1"][data-mini="slim"]) { scroll-padding-top: 76px; } }
   @media (max-width: 899px) { #job-split[data-on="1"] #plan-draw-box { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #plan-draw-box > div { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #sticky-area #plan-svg { max-height: 100% !important; height: 100% !important; min-height: 0; } #job-split[data-on="1"] #plan-canvas { overflow: hidden; } }
@@ -214,6 +216,6 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v339a72b"></script>
+<script src="app.js?v=v539b491"></script>
 </body>
 </html>
