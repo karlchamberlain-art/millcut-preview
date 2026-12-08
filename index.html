@@ -31,15 +31,15 @@
   document.addEventListener("DOMContentLoaded", function () {
     var t = document.createElement("div");
     t.id = "test-copy-tag"; t.textContent = "TEST COPY";
-    t.setAttribute("style", "position:fixed;top:2px;left:50%;transform:translateX(-50%);z-index:2147483000;background:#b91c1c;color:#fff;font:700 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:0 0 6px 6px;pointer-events:none;opacity:.92");
-    document.body.appendChild(t);
+    t.setAttribute("style", "display:block;width:100%;text-align:center;background:#b91c1c;color:#fff;font:700 11px/16px -apple-system,system-ui,sans-serif;letter-spacing:.08em;pointer-events:none");
+    document.body.insertBefore(t, document.body.firstChild);
   });
 })();
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v752ca4b">
+<meta name="app-version" content="vd52e25f">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -76,12 +76,13 @@
   #tab-job { --tc: #A16207; --tint: #F1E7D5; --tx: #7E4C05; --tl: #FCD34D; --tdk: #4B4126; }
   #tab-help { --tc: #4D7C0F; --tint: #E8E9D5; --tx: #3C610C; --tl: #BEF264; --tdk: #3F482A; }
   #tab-bar { gap: 4px; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
-  #tab-bar button { height: 56px; border: 2px solid var(--tc); background: var(--tint); color: var(--tx); border-radius: 14px; gap: 2px; font: 700 clamp(9.5px, 2.9vw, 13px)/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -.1px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  #tab-bar button { height: 56px; border: 2px solid var(--tc); background: var(--tint); color: var(--tx); border-radius: 14px; gap: 2px; overflow: hidden; font: 700 clamp(9px, 2.6vw, 13px)/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -.1px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
   #tab-bar button svg { width: clamp(20px, 6.4vw, 26px); height: clamp(20px, 6.4vw, 26px); color: var(--tc); stroke-width: 2.2; }
   #tab-bar button svg path { stroke: currentColor; stroke-width: 2.2; }
   #tab-bar button[aria-selected="true"] { background: var(--tc); color: #fff; font-weight: 800; box-shadow: 0 3px 10px rgba(0,0,0,.28), inset 0 -3px 0 rgba(255,255,255,.55); }
   #tab-bar button[aria-selected="true"] svg { color: #fff; }
   #tab-bar button:focus-visible { outline: 3px solid #111; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
+  #three-ctl, #three-ctl button, #three-ctl input, #three-ctl select, #three-ctl label { font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
   @media (prefers-color-scheme: dark) {
     #tab-bar button { background: var(--tdk); border-color: var(--tl); color: var(--tl); }
     #tab-bar button svg { color: var(--tl); }
@@ -153,14 +154,15 @@
   }
   .tip-short, .tip-more { display: none; }
     @media (max-width: 599px) {
-      #tab-tip { flex-wrap: nowrap !important; padding: 0 6px !important; height: 38px; box-sizing: border-box; overflow: visible; gap: 4px !important; margin-bottom: 4px !important; min-height: 0; }
+      /* phone: two rows, nothing overlaps. Row 1: the tip (one line) + More. Row 2: a full-width Next button. */
+      #tab-tip { flex-wrap: wrap !important; padding: 4px 8px 8px !important; box-sizing: border-box; gap: 2px 6px !important; margin-bottom: 6px !important; min-height: 0; }
+      #tab-tip[data-tips="0"] { padding: 0 !important; }
       #tab-tip .tip-text { display: none; }
-      #tab-tip .tip-short { display: block; }
-      #tab-tip .tip-more { display: inline-block; }
-      #tab-tip #tip-next { min-height: 44px !important; height: 44px; margin: -3px 0; padding: 0 10px !important; font-size: 14px !important; white-space: nowrap; }
+      #tab-tip .tip-short { display: block; flex: 1 1 0 !important; min-width: 0; }
+      #tab-tip .tip-more { display: inline-block; flex: 0 0 auto; }
+      #tab-tip #tip-next { flex: 1 1 100%; width: 100%; min-height: 44px !important; height: auto; margin: 0; padding: 0 10px !important; font-size: 16px !important; white-space: normal; }
       #tab-tip #tip-hide { display: none; }
-      #tab-tip .tip-more { min-height: 44px !important; min-width: 44px; margin: -3px 0; }
-      #tab-tip[data-more="1"] { flex-wrap: wrap !important; }
+      #tab-tip .tip-more { min-height: 44px !important; min-width: 44px; margin: 0; }
       #tab-tip[data-more="1"] #tip-hide { display: inline-block; }
     }
   /* start screen: a full page of its own, so the plan, tips and tab bar don't show underneath */
@@ -175,12 +177,27 @@
     #plan-tools #plan-full-btn { position: absolute; right: 0; top: 0; }
     #plan-tools > * { flex: 0 0 auto; }
   }
+  /* phone: the toolbar wraps onto a second row instead of sliding under the full-screen button; the live mini-view hides it (the Plan/3D bar is there) */
+  @media (max-width: 599px) {
+    /* one row: Plan|Wall, Draw walls, the pen as an icon (its name stays as the button label for screen readers), full screen in the corner */
+    #job-split[data-on="0"] #plan-tools { flex-wrap: wrap !important; overflow: visible !important; padding-right: 52px !important; box-sizing: border-box; gap: 6px !important; }
+    #job-split[data-on="0"] #plan-tools #plan-full-btn { position: absolute !important; right: 0; top: 0; }
+    #job-split[data-on="0"] #plan-tools #draw-btn .btn-label { display: none; }
+    #job-split[data-on="0"] #plan-tools #draw-btn { min-width: 48px; padding: 0 12px !important; }
+    #job-split[data-on="0"] #plan-tools #sketch-btn { padding: 0 14px !important; }
+    #job-split[data-on="0"] #plan-tools #sketch-btn svg { display: none; }
+    #job-split[data-on="0"] #plan-tools [role=radiogroup] button, #job-split[data-on="0"] #plan-tools [role=group] button { padding-left: 10px !important; padding-right: 10px !important; min-width: 0 !important; }
+    #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools { display: none !important; }
+  }
+  /* the pinned mini-view never covers the box you are typing in */
+  @media (max-width: 899px) { html:has(#job-split[data-on="1"]) { scroll-padding-top: calc(35vh + 24px); } html:has(#job-split[data-on="1"][data-mini="slim"]) { scroll-padding-top: 76px; } }
+  @media (max-width: 899px) { #job-split[data-on="1"] #plan-draw-box { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #plan-draw-box > div { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #sticky-area #plan-svg { max-height: 100% !important; height: 100% !important; min-height: 0; } #job-split[data-on="1"] #plan-canvas { overflow: hidden; } }
   @media (max-width: 599px) { body:has(#tab-tip) #sticky-area #plan-svg { max-height: min(34vh, 440px) !important; } body:has(#tab-tip) #plan-canvas { justify-content: flex-start !important; } }
   @media (max-height: 500px) and (orientation: landscape) { #tab-tip { display: none !important; } }
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v752ca4b"></script>
+<script src="app.js?v=vd52e25f"></script>
 </body>
 </html>
