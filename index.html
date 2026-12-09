@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v3e2e44e">
+<meta name="app-version" content="vad30a57">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -80,7 +80,7 @@
   #tab-job { --tc: #A16207; --tint: #F1E7D5; --tx: #7E4C05; --tl: #FCD34D; --tdk: #4B4126; }
   #tab-help { --tc: #4D7C0F; --tint: #E8E9D5; --tx: #3C610C; --tl: #BEF264; --tdk: #3F482A; }
   #tab-bar { gap: 4px; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
-  #tab-bar button { height: 56px; border: 2px solid var(--tc); background: var(--tint); color: var(--tx); border-radius: 14px; gap: 2px; overflow: hidden; font: 700 clamp(9px, 2.5vw, 13px)/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -.3px; padding: 0 1px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  #tab-bar button { height: 56px; border: 2px solid var(--tc); background: var(--tint); color: var(--tx); border-radius: 14px; gap: 2px; overflow: hidden; font: 700 clamp(9px, 2.9vw, 13px)/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -.3px; padding: 0 1px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
   #tab-bar button svg { width: clamp(20px, 6.4vw, 26px); height: clamp(20px, 6.4vw, 26px); color: var(--tc); stroke-width: 2.2; }
   #tab-bar button svg path { stroke: currentColor; stroke-width: 2.2; }
   #tab-bar button[aria-selected="true"] { background: var(--tc); color: #fff; box-shadow: inset 0 -3px 0 rgba(255,255,255,.55); } /* same weight and no drop shadow, so the picked tab is the same size as the rest */
@@ -173,15 +173,20 @@
   }
   /* one banner at a time on the 3D tab: the tab tip wins, the tour offer comes back when tips are hidden */
   #tab-tip[data-tab="3d"] ~ #job-split #tour-offer, #tab-tip[data-tab="3d"] ~ #job-split #example-banner { display: none; }
-  .tip-short, .tip-more { display: none; }
+  .tip-short, .tip-more, .nx-short { display: none; }
     @media (max-width: 599px) {
       /* phone: two rows, nothing overlaps. Row 1: the tip (one line) + More. Row 2: a full-width Next button. */
-      #tab-tip { flex-wrap: wrap !important; padding: 4px 8px 8px !important; box-sizing: border-box; gap: 2px 6px !important; margin-bottom: 6px !important; min-height: 0; }
+      /* new spec (Dummy User 2, 9 Dec): ONE row - a short what-to-do line (wraps, never cut off), More, and a compact Next button */
+      #tab-tip { flex-wrap: nowrap !important; padding: 4px 6px 4px 10px !important; box-sizing: border-box; gap: 4px !important; margin-bottom: 6px !important; min-height: 0; }
+      #tab-tip[data-more="1"] { flex-wrap: wrap !important; }
+      #tab-tip[data-more="1"] .tip-short { flex: 1 1 100% !important; order: 0; }
       #tab-tip[data-tips="0"] { padding: 0 !important; }
       #tab-tip .tip-text { display: none; }
       #tab-tip .tip-short { display: block; flex: 1 1 0 !important; min-width: 0; }
       #tab-tip .tip-more { display: inline-block; flex: 0 0 auto; }
-      #tab-tip #tip-next { flex: 1 1 100%; width: 100%; min-height: 44px !important; height: auto; margin: 0; padding: 0 10px !important; font-size: 16px !important; white-space: normal; }
+      #tab-tip #tip-next { flex: 0 0 auto; min-height: 44px !important; height: auto; margin: 0 0 0 auto; padding: 0 12px !important; font-size: 16px !important; white-space: nowrap; }
+      #tab-tip .nx-long { display: none; }
+      #tab-tip .nx-short { display: inline; }
       #tab-tip #tip-hide { display: none; }
       #tab-tip .tip-more { min-height: 44px !important; min-width: 44px; margin: 0; }
       #tab-tip[data-more="1"] #tip-hide { display: inline-block; }
@@ -248,6 +253,6 @@
 <body>
 <div id="rotate-cover" role="alert" aria-live="polite"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#A35D30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M3 9a9 9 0 0 1 4-5"/><path d="M3 4v5h5"/></svg><div>Turn your phone upright</div><div style="font-weight:400;font-size:16px;opacity:.8">Millcut works in portrait. Your job is safe.</div></div>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v3e2e44e"></script>
+<script src="app.js?v=vad30a57"></script>
 </body>
 </html>
