@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v033b84e">
+<meta name="app-version" content="v95474f6">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -229,6 +229,8 @@
   @media (max-width: 899px) { #job-split[data-on="1"] #plan-draw-box { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #plan-draw-box > div { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #sticky-area #plan-svg { max-height: 100% !important; height: 100% !important; min-height: 0; } #job-split[data-on="1"] #plan-canvas { overflow: hidden; } }
   @media (max-width: 599px) { body:has(#tab-tip) #sticky-area #plan-svg { max-height: min(50vh, 460px) !important; } body:has(#tab-tip) #plan-canvas { justify-content: flex-start !important; } }
   @media (max-height: 500px) and (orientation: landscape) { #tab-tip { display: none !important; } }
+  /* Checker 9 Dec: a phone on its side: the plan uses the height, and with a measure card open the plan sits on the left beside it (card on the right) */
+  @media (max-height: 519px) and (orientation: landscape) { #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 96px) !important; } body:has(#measure-pop) #sticky-area #plan-svg { margin: 0 !important; max-width: 50vw !important; } }
   /* iPhone: nothing shows through under the clock and signal when the page scrolls (browser and home-screen app) */
   body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: #FBF7EE; z-index: 95; pointer-events: none; }
   @media (prefers-color-scheme: dark) { body::before { background: #1F1D1C; } }
@@ -254,6 +256,6 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v033b84e"></script>
+<script src="app.js?v=v95474f6"></script>
 </body>
 </html>
