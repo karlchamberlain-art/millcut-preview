@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v94bb399">
+<meta name="app-version" content="va6dbe38">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -126,6 +126,8 @@
   #helper-btn { width: 44px; height: 44px; border: none; border-radius: 22px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 auto; }
   #top-bar button.hb { width: auto !important; min-width: 44px; height: 44px !important; padding: 0 12px !important; gap: 6px; border-radius: 22px !important; }
   #top-bar button.hb .hb-l { display: inline; font: 600 15px/1 -apple-system, system-ui, sans-serif; color: inherit; }
+  #top-bar button.hb .hb-short { display: none; }
+  @media (max-width: 440px) { #top-bar button.hb .hb-long { display: none; } #top-bar button.hb .hb-short { display: inline; white-space: nowrap; } }
   #top-bar #hdr-history { gap: 6px !important; }
   @media (max-width: 599px) {
     #top-bar { gap: 4px !important; }
@@ -271,6 +273,6 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v94bb399"></script>
+<script src="app.js?v=va6dbe38"></script>
 </body>
 </html>
