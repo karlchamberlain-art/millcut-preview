@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="va6dbe38">
+<meta name="app-version" content="v1c3ecb9">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -247,7 +247,7 @@
     html:has(#job-split[data-on="1"]) { scroll-padding-top: 8px !important; }
   }
   /* Checker 9 Dec: a phone on its side: the plan uses the height, and with a measure card open the plan sits on the left beside it (card on the right) */
-  @media (max-height: 519px) and (orientation: landscape) { #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 134px) !important; } body:has(#measure-pop) #sticky-area #plan-svg { margin: 0 !important; max-width: 50vw !important; } }
+  @media (max-height: 519px) and (orientation: landscape) { #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 118px) !important; } body:has(#measure-pop) #sticky-area #plan-svg { margin: 0 !important; max-width: 50vw !important; } }
   /* iPhone: nothing shows through under the clock and signal when the page scrolls (browser and home-screen app) */
   body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: #FBF7EE; z-index: 95; pointer-events: none; }
   @media (prefers-color-scheme: dark) { body::before { background: #1F1D1C; } }
@@ -273,6 +273,6 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=va6dbe38"></script>
+<script src="app.js?v=v1c3ecb9"></script>
 </body>
 </html>
