@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vb6c9b25">
+<meta name="app-version" content="v183c8db">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -134,7 +134,9 @@
     #top-bar button.hb { flex-direction: column; width: 54px !important; min-width: 0; height: 54px !important; padding: 2px 0 !important; gap: 1px; border-radius: 14px !important; }
     #top-bar button.hb .hb-l { font-size: 12px; }
   }
-  @media (max-width: 380px) { #top-bar #logo { display: none; } #top-bar button.hb { width: 48px !important; height: 52px !important; } #top-bar button.hb .hb-l { font-size: 11px; } }
+  /* 9 Dec: six header buttons (with Sizes) fit a 390 phone */
+  @media (max-width: 440px) and (min-width: 381px) { #top-bar button.hb { width: 44px !important; } #top-bar button.hb .hb-l { font-size: 11px; } }
+  @media (max-width: 380px) { #top-bar #logo { display: none; } #top-bar button.hb { width: 44px !important; height: 52px !important; } #top-bar button.hb .hb-l { font-size: 11px; } }
   html { scroll-padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
   body { padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
   body.plan-full { overflow: hidden; }
@@ -250,6 +252,6 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=vb6c9b25"></script>
+<script src="app.js?v=v183c8db"></script>
 </body>
 </html>
