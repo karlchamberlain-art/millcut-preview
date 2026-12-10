@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vf258d3b">
+<meta name="app-version" content="v0bd8f01">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -50,6 +50,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <style>
+  /* Karl 10 Dec (iPhone, regression): the number keyboard shrinks the page height, so a portrait phone looked "landscape" to (orientation: landscape) and got the side-by-side layout, wider than the screen. Sideways rules also need a wide aspect (8/5): a real phone on its side is 1.7 or more, a portrait phone with the keyboard up is about 1. */
     input[aria-invalid="true"] ~ [data-uk-date] { display: none !important; } /* Dummy User 10 Dec: no stale date under an invalid one */
   :root { color-scheme: light dark; }
   html, body { margin: 0; background: #FBF7EE; color: #424141; -webkit-text-size-adjust: 100%; }
@@ -237,9 +238,9 @@
   @media (max-width: 899px) { html:has(#job-split[data-on="1"]) { scroll-padding-top: calc(35vh + 24px); } html:has(#job-split[data-on="1"][data-mini="slim"]) { scroll-padding-top: 76px; } }
   @media (max-width: 899px) { #job-split[data-on="1"] #plan-draw-box { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #plan-draw-box > div { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #sticky-area #plan-svg { max-height: 100% !important; height: 100% !important; min-height: 0; } #job-split[data-on="1"] #plan-canvas { overflow: hidden; } }
   @media (max-width: 599px) { body:has(#tab-tip) #sticky-area #plan-svg { max-height: min(50vh, 460px) !important; } body:has(#tab-tip) #plan-canvas { justify-content: flex-start !important; } }
-  @media (max-height: 500px) and (orientation: landscape) { #tab-tip { display: none !important; } }
+  @media (max-height: 500px) and (orientation: landscape) and (min-aspect-ratio: 8/5) { #tab-tip { display: none !important; } }
   /* Checker 9 Dec (844x390): a landscape phone puts the live plan beside the tools, full height, not in a 35vh strip */
-  @media (max-width: 899px) and (max-height: 519px) and (orientation: landscape) {
+  @media (max-width: 899px) and (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) {
     #job-split[data-on="1"] { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 8px; align-items: start; }
     #job-split[data-on="1"] > * { grid-column: 2; }
     #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 0; height: calc(100vh - 72px); border-bottom: none; }
@@ -250,7 +251,7 @@
     html:has(#job-split[data-on="1"]) { scroll-padding-top: 8px !important; }
   }
   /* Checker 9 Dec: a phone on its side: the plan uses the height, and with a measure card open the plan sits on the left beside it (card on the right) */
-  @media (max-height: 519px) and (orientation: landscape) { #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 118px) !important; } body:has(#measure-pop) #sticky-area #plan-svg { margin: 0 !important; max-width: min(50vw, calc(100vw - var(--rail-w) - 440px)) !important; } }
+  @media (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) { #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 118px) !important; } body:has(#measure-pop) #sticky-area #plan-svg { margin: 0 !important; max-width: min(50vw, calc(100vw - var(--rail-w) - 440px)) !important; } }
   /* iPhone: nothing shows through under the clock and signal when the page scrolls (browser and home-screen app) */
   body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: #FBF7EE; z-index: 95; pointer-events: none; }
   @media (prefers-color-scheme: dark) { body::before { background: #1F1D1C; } }
@@ -292,16 +293,18 @@
     #plan-toast { font-size: 13px !important; line-height: 17px !important; padding: 6px 10px !important; left: auto !important; max-width: 46vw; right: 8px !important; bottom: 8px !important; top: auto !important; } /* a short screen: the toast is small and sits bottom right, off the plan */
   }
   /* Dummy User retest 10 Dec: sideways the Add tray was 60-70% of the plan; shorter chips and header leave the plan visible */
-  @media (max-height: 500px) and (orientation: landscape) {
+  @media (max-height: 500px) and (orientation: landscape) and (min-aspect-ratio: 8/5) {
     #add-tray { padding: 2px 12px 4px !important; }
     #add-tray #unit-strip { padding: 2px 2px 4px !important; gap: 6px !important; }
-    #add-tray #unit-strip [data-pal], #add-tray #tray-more { min-height: 38px !important; padding: 2px 10px !important; font-size: 13px !important; line-height: 15px !important; border-radius: 10px !important; }
-    #add-tray #add-wall-btn, #add-tray #add-done { height: 36px !important; min-height: 36px !important; }
+    #add-tray #unit-strip [data-pal], #add-tray #tray-more { min-height: 44px !important; /* Dummy User 10 Dec: sideways chips are full 44 px tap targets */ padding: 2px 10px !important; font-size: 13px !important; line-height: 15px !important; border-radius: 10px !important; }
+    #add-tray #add-wall-btn, #add-tray #add-done { height: 44px !important; min-height: 44px !important; }
   }
   /* Dummy User 10 Dec: on a phone the Add tray sits just above the tab bar, never more than half the screen, and scrolls (every chip reachable) */
   @media (max-width: 599px) and (orientation: portrait) {
     #add-tray { position: fixed !important; left: 0 !important; right: 0 !important; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)) !important; max-height: 40vh; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; z-index: 60 !important; }
     #add-tray #unit-strip { max-height: none !important; overflow-x: auto !important; overflow-y: hidden !important; } /* the one-row tray scrolls sideways to More (overflow visible pushed chips 4-11 and More off the screen) */
+    /* Dummy User 10 Dec: the tray scrolls after More with no sign of it: a soft shade along its bottom edge says there is more below */
+    #add-tray { box-shadow: inset 0 -14px 12px -10px rgba(0,0,0,.28), 0 -2px 8px rgba(0,0,0,.08); }
     body.pal-drag #add-tray { opacity: 0.12; pointer-events: none; transition: opacity .15s; }
     body:has(#hob-gas) #plan-toast { top: calc(env(safe-area-inset-top) + 70px) !important; bottom: auto !important; max-width: 360px; font-size: 14px !important; line-height: 19px !important; } /* Karl 10 Dec: with the add tray open the toast sits at the top, never over the chips */
   }
@@ -311,6 +314,26 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=vf258d3b"></script>
+<script src="app.js?v=v0bd8f01"></script>
+<script>
+/* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
+(function () {
+  var vv = window.visualViewport; if (!vv) return;
+  var typing = function (a) { if (!a) return false; var t = a.tagName; if (t === "TEXTAREA") return true; if (t !== "INPUT") return false; return !/^(button|checkbox|radio|range|submit|color|file|image|reset)$/i.test(a.type || "text"); };
+  var keep = function () {
+    var a = document.activeElement; if (!typing(a)) return;
+    var top = vv.offsetTop, bot = vv.offsetTop + vv.height;
+    var bar = document.getElementById("top-bar"); if (bar) { var br = bar.getBoundingClientRect(); if (br.bottom > top && br.top <= top + 4) top = br.bottom; }
+    var tb = document.getElementById("tab-bar"); if (tb) { var tr = tb.getBoundingClientRect(); if (tr.height > 0 && tr.top < bot && tr.top > top + 100) bot = tr.top; } /* the tab bar may sit above the keyboard */
+    var r = a.getBoundingClientRect(), lo = r.top, hi = r.bottom;
+    var nx = document.getElementById("add-wall-top");
+    if (nx && nx.getBoundingClientRect().height > 0) { var n = nx.getBoundingClientRect(); var l2 = Math.min(lo, n.top), h2 = Math.max(hi, n.bottom); if (h2 - l2 <= bot - top - 16) { lo = l2; hi = h2; } }
+    var d = 0; if (hi > bot - 8) d = hi - (bot - 8); else if (lo < top + 8) d = lo - (top + 8);
+    if (Math.abs(d) > 2) window.scrollBy(0, d);
+  };
+  var later = function () { setTimeout(keep, 60); setTimeout(keep, 350); };
+  vv.addEventListener("resize", later); document.addEventListener("focusin", later);
+})();
+</script>
 </body>
 </html>
