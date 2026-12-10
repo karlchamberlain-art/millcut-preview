@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v10f6385">
+<meta name="app-version" content="v0148b2c">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -148,6 +148,8 @@
   html { scroll-padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
   body { padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
   body.plan-full { overflow: hidden; }
+  html[data-kbtiny="1"] #top-bar { position: static !important; }
+  html[data-kbdock="1"] body, html[data-kbdock="1"] #tools-scroll { padding-bottom: 70vh !important; } /* eyeshot 17:10 (667x375): room to scroll the length box up above the Go to wall dock */
   body.plan-full #tab-bar { display: none; }
   #plan-full svg.plan-view { max-width: none !important; max-height: 100% !important; width: 100%; height: 100%; }
   #zoom-inner > div { width: 100%; height: 100%; display: flex; align-items: center; }
@@ -316,7 +318,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v10f6385"></script>
+<script src="app.js?v=v0148b2c"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -326,7 +328,7 @@
     var a = document.activeElement; if (!typing(a)) return;
     var top = vv.offsetTop, bot = vv.offsetTop + vv.height;
     /* the content box starts under everything pinned to the top (toolbar, the pinned plan strip) */
-    ["top-bar", "sticky-area", "measure-block"].forEach(function (id) { var z = document.getElementById(id); if (!z || z.contains(a)) return; var ps = getComputedStyle(z).position; if (ps !== "sticky" && ps !== "fixed") return; var zq = z.getBoundingClientRect(); if (zq.height > 0 && zq.top <= top + 80 && zq.bottom > top) top = zq.bottom; });
+    ["top-bar", "sticky-area", "measure-block"].forEach(function (id) { var z = document.getElementById(id); if (!z || z.contains(a)) return; var ps = getComputedStyle(z).position; if (ps !== "sticky" && ps !== "fixed") return; var zq = z.getBoundingClientRect(), aq = a.getBoundingClientRect(); if (zq.left >= aq.right || zq.right <= aq.left) return; /* eyeshot 17:10: a pinned plan in the left column is not above a box in the right column */ if (zq.height > 0 && zq.top <= top + 80 && zq.bottom > top) top = zq.bottom; });
     var tb = document.getElementById("tab-bar"); if (tb) { var tr = tb.getBoundingClientRect(); if (tr.height > 0 && tr.top < bot && tr.top > top + 100) bot = tr.top; } /* the tab bar may sit above the keyboard */
     var wb = document.getElementById("wd-bar"); if (wb && wb.getAttribute("data-kb") === "1") { var wq = wb.getBoundingClientRect(); if (wq.height > 0 && wq.top > top + 40 && wq.top < bot) bot = wq.top; } /* Checker 16:04: the walls bar docked above the keypad */
     var dk = document.getElementById("kb-dock"); if (dk && dk.style.display !== "none") { var dq = dk.getBoundingClientRect(); if (dq.height > 0 && dq.top > top + 60 && dq.top < bot) bot = dq.top; }
@@ -334,7 +336,8 @@
     /* keep the wall's own controls with it when they fit: + Next wall, then the wall thickness row (Change) */
     ["add-wall-top", "wall-thick-all"].forEach(function (id) { var nx = document.getElementById(id); if (!nx || nx.getBoundingClientRect().height <= 0) return; var n = nx.getBoundingClientRect(); var l2 = Math.min(lo, n.top), h2 = Math.max(hi, n.bottom); if (h2 - l2 <= bot - top - 16) { lo = l2; hi = h2; } });
     var d = 0; if (hi > bot - 8) d = hi - (bot - 8); else if (lo < top + 8) d = lo - (top + 8);
-    if (Math.abs(d) > 2) window.scrollBy(0, d);
+    if (Math.abs(d) > 2) { var sc = a.parentElement; while (sc && sc !== document.body) { var oy = getComputedStyle(sc).overflowY; if ((oy === "auto" || oy === "scroll") && sc.scrollHeight > sc.clientHeight + 2) break; sc = sc.parentElement; } /* a phone on its side scrolls the tools column, not the page */
+      if (sc && sc !== document.body) { var b4 = sc.scrollTop; sc.scrollTop = b4 + d; var left = d - (sc.scrollTop - b4); if (Math.abs(left) > 2) window.scrollBy(0, left); } else window.scrollBy(0, d); }
   };
   /* Dummy User 10 Dec 14:31 (ranked 3): typing a wall length on a phone, "Go to wall B" (and on the last wall "Next: add your units") sit just above the keypad.
      The dock holds stand-ins that tap the real buttons; pressing one keeps the keypad up (no blur) so the next box can take the focus. */
@@ -350,7 +353,8 @@
   };
   var place = function () {
     var a = document.activeElement, want = typing(a) ? dockFor(a) : [];
-    if (!want.length) { if (dock) dock.style.display = "none"; document.documentElement.removeAttribute("data-kbdock"); return; }
+    if (!want.length) { if (dock) dock.style.display = "none"; document.documentElement.removeAttribute("data-kbdock"); document.documentElement.removeAttribute("data-kbtiny"); return; }
+    if (vv.height < 300) document.documentElement.setAttribute("data-kbtiny", "1"); else document.documentElement.removeAttribute("data-kbtiny"); /* a phone on its side with the keypad up: the toolbar lets go of the top so the box fits above the dock */
     if (!dock) { dock = document.createElement("div"); dock.id = "kb-dock"; dock.setAttribute("role", "group"); dock.setAttribute("aria-label", "Next step"); document.body.appendChild(dock); }
     var key = want.map(function (b) { return b.id + "|" + (b.textContent || "").trim(); }).join("/");
     if (dock.getAttribute("data-key") !== key) {
