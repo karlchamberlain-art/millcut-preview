@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v0bd8f01">
+<meta name="app-version" content="v10f6385">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -53,6 +53,8 @@
   /* Karl 10 Dec (iPhone, regression): the number keyboard shrinks the page height, so a portrait phone looked "landscape" to (orientation: landscape) and got the side-by-side layout, wider than the screen. Sideways rules also need a wide aspect (8/5): a real phone on its side is 1.7 or more, a portrait phone with the keyboard up is about 1. */
     input[aria-invalid="true"] ~ [data-uk-date] { display: none !important; } /* Dummy User 10 Dec: no stale date under an invalid one */
   :root { color-scheme: light dark; }
+  /* Karl 14:55 (iPhone Safari): buttons without their own colour came out iOS blue. Every button takes the page text colour and font, with no WebKit default look */
+  button { color: inherit; font-family: inherit; -webkit-appearance: none; appearance: none; }
   html, body { margin: 0; background: #FBF7EE; color: #424141; -webkit-text-size-adjust: 100%; }
   @media (prefers-color-scheme: dark) { html, body { background: #1F1D1C; color: #F4EFE6; } }
   body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
@@ -166,7 +168,7 @@
     #job-split[data-on="1"] > #tools-scroll { grid-column: 3; grid-row: 1; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 4px 130px; scroll-padding-bottom: 120px; }
     #job-split[data-on="1"][data-side="right"] > #measure-block { grid-column: 3; }
     #job-split[data-on="1"][data-side="right"] > #tools-scroll { grid-column: 1; }
-    #job-split[data-on="1"] #sticky-area { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative !important; }
+    #job-split[data-on="1"] #sticky-area { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative !important; top: 0 !important; }
     #job-split[data-on="1"] #plan-canvas { flex: 1 1 auto; min-height: 0; }
     #job-split[data-on="1"] #plan-canvas { box-sizing: border-box; }
     /* Checker 9 Dec (c2b207db, 1408 wide): the move bar for a picked door/window must not squash the plan to a thumbnail: the plan keeps 62% of the column and the bar scrolls under it */
@@ -180,10 +182,10 @@
   }
   @media (max-width: 899px) {
     #job-split[data-on="1"] { display: block; }
-    #job-split[data-on="1"] > #measure-block { position: sticky; top: env(safe-area-inset-top); z-index: 6; height: 35vh; display: flex; flex-direction: column; overflow: hidden; background: #FBF7EE; border-bottom: 1px solid rgba(66,65,65,.15); }
+    #job-split[data-on="1"] > #measure-block { position: sticky; top: calc(env(safe-area-inset-top) + var(--strip-h, 0px) + var(--top-h, 0px)); /* Karl 13:01 shell: under the pinned toolbar */ z-index: 6; height: 35vh; display: flex; flex-direction: column; overflow: hidden; background: #FBF7EE; border-bottom: 1px solid rgba(66,65,65,.15); }
     #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: 52px; }
     #job-split[data-on="1"][data-mini="slim"] #sticky-area, #job-split[data-on="1"][data-mini="slim"] #live-3d { visibility: hidden; }
-    #job-split[data-on="1"] #sticky-area { flex: 1 1 auto; min-height: 0; position: relative !important; display: flex; flex-direction: column; }
+    #job-split[data-on="1"] #sticky-area { flex: 1 1 auto; min-height: 0; position: relative !important; top: 0 !important; display: flex; flex-direction: column; }
     #job-split[data-on="1"] #plan-canvas { flex: 1 1 auto; min-height: 0; padding-top: 52px; }
     #job-split[data-on="1"] #sticky-area svg.plan-view { max-width: none !important; max-height: 100% !important; height: 100%; }
     #tools-scroll { padding-bottom: 120px; }
@@ -233,7 +235,7 @@
     #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools { display: none !important; }
   }
   /* phone Job tab: the mini-plan scrolls away with the page, so it never covers the Save / Share message */
-  @media (max-width: 899px) { #job-split[data-on="1"][data-tab="job"] > #measure-block { position: relative; } }
+  @media (max-width: 899px) { #job-split[data-on="1"][data-tab="job"] > #measure-block { position: relative; top: 0; /* not pinned on Job: no 54 px offset onto the example note (Save a copy) */ } }
   /* the pinned mini-view never covers the box you are typing in */
   @media (max-width: 899px) { html:has(#job-split[data-on="1"]) { scroll-padding-top: calc(35vh + 24px); } html:has(#job-split[data-on="1"][data-mini="slim"]) { scroll-padding-top: 76px; } }
   @media (max-width: 899px) { #job-split[data-on="1"] #plan-draw-box { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #plan-draw-box > div { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #sticky-area #plan-svg { max-height: 100% !important; height: 100% !important; min-height: 0; } #job-split[data-on="1"] #plan-canvas { overflow: hidden; } }
@@ -243,7 +245,7 @@
   @media (max-width: 899px) and (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) {
     #job-split[data-on="1"] { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 8px; align-items: start; }
     #job-split[data-on="1"] > * { grid-column: 2; }
-    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 0; height: calc(100vh - 72px); border-bottom: none; }
+    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: calc(var(--strip-h, 0px) + var(--top-h, 0px)); height: calc(100vh - 72px); border-bottom: none; }
     #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: calc(100vh - 72px); }
     #job-split[data-on="1"] #live-mini { display: none !important; }
     #job-split[data-on="1"][data-mini="slim"] #sticky-area, #job-split[data-on="1"][data-mini="slim"] #live-3d { visibility: visible; }
@@ -314,7 +316,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v0bd8f01"></script>
+<script src="app.js?v=v10f6385"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -323,16 +325,75 @@
   var keep = function () {
     var a = document.activeElement; if (!typing(a)) return;
     var top = vv.offsetTop, bot = vv.offsetTop + vv.height;
-    var bar = document.getElementById("top-bar"); if (bar) { var br = bar.getBoundingClientRect(); if (br.bottom > top && br.top <= top + 4) top = br.bottom; }
+    /* the content box starts under everything pinned to the top (toolbar, the pinned plan strip) */
+    ["top-bar", "sticky-area", "measure-block"].forEach(function (id) { var z = document.getElementById(id); if (!z || z.contains(a)) return; var ps = getComputedStyle(z).position; if (ps !== "sticky" && ps !== "fixed") return; var zq = z.getBoundingClientRect(); if (zq.height > 0 && zq.top <= top + 80 && zq.bottom > top) top = zq.bottom; });
     var tb = document.getElementById("tab-bar"); if (tb) { var tr = tb.getBoundingClientRect(); if (tr.height > 0 && tr.top < bot && tr.top > top + 100) bot = tr.top; } /* the tab bar may sit above the keyboard */
+    var wb = document.getElementById("wd-bar"); if (wb && wb.getAttribute("data-kb") === "1") { var wq = wb.getBoundingClientRect(); if (wq.height > 0 && wq.top > top + 40 && wq.top < bot) bot = wq.top; } /* Checker 16:04: the walls bar docked above the keypad */
+    var dk = document.getElementById("kb-dock"); if (dk && dk.style.display !== "none") { var dq = dk.getBoundingClientRect(); if (dq.height > 0 && dq.top > top + 60 && dq.top < bot) bot = dq.top; }
     var r = a.getBoundingClientRect(), lo = r.top, hi = r.bottom;
-    var nx = document.getElementById("add-wall-top");
-    if (nx && nx.getBoundingClientRect().height > 0) { var n = nx.getBoundingClientRect(); var l2 = Math.min(lo, n.top), h2 = Math.max(hi, n.bottom); if (h2 - l2 <= bot - top - 16) { lo = l2; hi = h2; } }
+    /* keep the wall's own controls with it when they fit: + Next wall, then the wall thickness row (Change) */
+    ["add-wall-top", "wall-thick-all"].forEach(function (id) { var nx = document.getElementById(id); if (!nx || nx.getBoundingClientRect().height <= 0) return; var n = nx.getBoundingClientRect(); var l2 = Math.min(lo, n.top), h2 = Math.max(hi, n.bottom); if (h2 - l2 <= bot - top - 16) { lo = l2; hi = h2; } });
     var d = 0; if (hi > bot - 8) d = hi - (bot - 8); else if (lo < top + 8) d = lo - (top + 8);
     if (Math.abs(d) > 2) window.scrollBy(0, d);
   };
-  var later = function () { setTimeout(keep, 60); setTimeout(keep, 350); };
+  /* Dummy User 10 Dec 14:31 (ranked 3): typing a wall length on a phone, "Go to wall B" (and on the last wall "Next: add your units") sit just above the keypad.
+     The dock holds stand-ins that tap the real buttons; pressing one keeps the keypad up (no blur) so the next box can take the focus. */
+  var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  var dock = null;
+  var dockFor = function (a) {
+    if (!coarse || !a || a.tagName !== "INPUT" || !/^len-/.test(a.id || "")) return [];
+    var out = [], nb = document.getElementById("next-wall-" + a.id.slice(4));
+    if (nb && nb.getBoundingClientRect().height > 0) out.push(nb);
+    var un = document.getElementById("walls-next-btn");
+    if (un && un.getBoundingClientRect().height > 0 && (!nb || /^\+/.test(nb.textContent || ""))) out.push(un);
+    return out;
+  };
+  var place = function () {
+    var a = document.activeElement, want = typing(a) ? dockFor(a) : [];
+    if (!want.length) { if (dock) dock.style.display = "none"; document.documentElement.removeAttribute("data-kbdock"); return; }
+    if (!dock) { dock = document.createElement("div"); dock.id = "kb-dock"; dock.setAttribute("role", "group"); dock.setAttribute("aria-label", "Next step"); document.body.appendChild(dock); }
+    var key = want.map(function (b) { return b.id + "|" + (b.textContent || "").trim(); }).join("/");
+    if (dock.getAttribute("data-key") !== key) {
+      dock.setAttribute("data-key", key);
+      dock.style.cssText = "position:fixed;left:8px;right:8px;z-index:70;display:flex;gap:8px;padding:6px;border-radius:14px;background:rgba(251,247,238,.97);box-shadow:0 -2px 10px rgba(0,0,0,.18)";
+      dock.innerHTML = "";
+      want.forEach(function (b) {
+        var c = document.createElement("button"); c.type = "button"; c.id = "kb-" + b.id; c.textContent = (b.textContent || "").trim();
+        var cs = getComputedStyle(b);
+        c.style.cssText = "flex:1 1 0;min-width:0;min-height:44px;padding:0 10px;border-radius:12px;font:700 16px/1.15 -apple-system,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:" + cs.border + ";background:" + cs.backgroundColor + ";color:" + cs.color;
+        c.addEventListener("mousedown", function (e) { e.preventDefault(); });
+        c.addEventListener("touchstart", function (e) { e.preventDefault(); b.click(); setTimeout(place, 80); setTimeout(keep, 120); }, { passive: false });
+        c.addEventListener("click", function () { b.click(); setTimeout(place, 80); setTimeout(keep, 120); });
+        dock.appendChild(c);
+      });
+    }
+    dock.style.display = "flex";
+    var bot = vv.offsetTop + vv.height;
+    var tb = document.getElementById("tab-bar"); if (tb) { var tr = tb.getBoundingClientRect(); if (tr.height > 0 && tr.top < bot && tr.top > vv.offsetTop + 100) bot = tr.top; }
+    dock.style.top = Math.round(bot - dock.offsetHeight - 6) + "px";
+    document.documentElement.setAttribute("data-kbdock", "1");
+  };
+  var later = function () { setTimeout(function () { place(); keep(); }, 60); setTimeout(function () { place(); keep(); }, 350); };
+  document.addEventListener("focusout", function () { setTimeout(place, 120); });
+  vv.addEventListener("scroll", function () { if (dock && dock.style.display !== "none") place(); });
   vv.addEventListener("resize", later); document.addEventListener("focusin", later);
+  /* Karl 13:01 shell: the content box starts under the pinned toolbar. --top-h is the toolbar's height when it is pinned (sticky), 0 when it floats; anything else pinned to the top sits below it */
+  var topH = function () { var t = document.getElementById("top-bar"); var h = 0; if (t && getComputedStyle(t).position === "sticky") h = Math.round(t.getBoundingClientRect().height); document.documentElement.style.setProperty("--top-h", h + "px"); };
+  topH(); window.addEventListener("resize", topH); setInterval(topH, 1000);
+  /* Checker (land/shortland, 844x390): a phone on its side keeps the whole plan on screen: the plan's height is capped at what is left under the pinned bars */
+  var landFit = function () {
+    [].forEach.call(document.querySelectorAll("svg#plan-svg, #sticky-area svg.plan-view"), fit1);
+  };
+  var fit1 = function (s) {
+    var side = window.innerHeight < 500 && window.innerWidth > window.innerHeight * 1.3 && !document.body.classList.contains("plan-full");
+    if (!side) { if (s.getAttribute("data-landfit")) { s.style.removeProperty("max-height"); s.removeAttribute("data-landfit"); } return; }
+    var r = s.getBoundingClientRect(); if (r.width <= 0) return;
+    var top = r.top + (getComputedStyle(document.getElementById("sticky-area") || s).position === "sticky" ? 0 : window.scrollY);
+    var bot = window.innerHeight; var tb = document.getElementById("tab-bar"); if (tb) { var tq = tb.getBoundingClientRect(); if (tq.height > 0 && tq.width > window.innerWidth / 2 && tq.top > top) bot = tq.top; }
+    var mh = Math.max(160, Math.floor(bot - top - 4));
+    if (s.getAttribute("data-landfit") !== String(mh) || s.style.maxHeight !== mh + "px") { s.style.setProperty("max-height", mh + "px", "important"); s.setAttribute("data-landfit", String(mh)); }
+  };
+  window.addEventListener("resize", landFit); setInterval(landFit, 300); document.addEventListener("click", function () { setTimeout(landFit, 50); setTimeout(landFit, 400); });
 })();
 </script>
 </body>
