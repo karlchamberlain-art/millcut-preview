@@ -1,4 +1,4 @@
-const CACHE = "mcprev-v06752be";
+const CACHE = "mcprev-veff900a";
 const SHELL = ["./", "index.html", "app.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   // Take over at once. Do not wait for every tab to close.
