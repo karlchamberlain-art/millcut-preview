@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script>
+/* TEST COPY: same web address as the real Millcut, so keep everything separate. Own storage keys, own caches, own service worker. */
+(function () {
+  var PRE = "mcprev:";
+  function wrap(real) {
+    return {
+      getItem: function (k) { return real.getItem(PRE + k); },
+      setItem: function (k, v) { real.setItem(PRE + k, v); },
+      removeItem: function (k) { real.removeItem(PRE + k); },
+      key: function (i) { var ks = []; for (var j = 0; j < real.length; j++) { var kk = real.key(j); if (kk && kk.indexOf(PRE) === 0) ks.push(kk.slice(PRE.length)); } return i < ks.length ? ks[i] : null; },
+      clear: function () { var ks = []; for (var j = 0; j < real.length; j++) { var kk = real.key(j); if (kk && kk.indexOf(PRE) === 0) ks.push(kk); } ks.forEach(function (kk) { real.removeItem(kk); }); },
+      get length() { var n = 0; for (var j = 0; j < real.length; j++) { var kk = real.key(j); if (kk && kk.indexOf(PRE) === 0) n++; } return n; }
+    };
+  }
+  try {
+    var ls = wrap(window.localStorage), ss = wrap(window.sessionStorage);
+    Object.defineProperty(window, "localStorage", { configurable: true, get: function () { return ls; } });
+    Object.defineProperty(window, "sessionStorage", { configurable: true, get: function () { return ss; } });
+  } catch (e) { document.title = "STORAGE NOT ISOLATED"; throw e; }
+  try {
+    var oc = window.caches && caches.keys;
+    if (oc) caches.keys = function () { return oc.call(caches).then(function (ks) { return ks.filter(function (k) { return k.indexOf("mcprev-") === 0; }); }); };
+    var sw = navigator.serviceWorker;
+    if (sw && sw.getRegistrations) { var og = sw.getRegistrations; sw.getRegistrations = function () { return og.call(sw).then(function (rs) { return rs.filter(function (r) { return r.scope.indexOf("/millcut-preview/") >= 0; }); }); }; }
+  } catch (e) { /* ignore */ }
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = document.createElement("div");
+    t.id = "test-copy-tag"; t.textContent = "TEST COPY";
+    t.setAttribute("style", "display:block;width:100%;text-align:center;background:#b91c1c;color:#fff;font:700 10px/14px -apple-system,system-ui,sans-serif;letter-spacing:.08em;pointer-events:none;position:sticky;top:0;z-index:2147483000");
+    document.body.insertBefore(t, document.body.firstChild);
+  });
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millcut TEST COPY</title>
+<meta name="app-version" content="v2f05f98">
+<meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
+<meta name="theme-color" content="#A35D30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Millcut TEST">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<style>
+    input[aria-invalid="true"] ~ [data-uk-date] { display: none !important; } /* Dummy User 10 Dec: no stale date under an invalid one */
+  :root { color-scheme: light dark; }
+  html, body { margin: 0; background: #FBF7EE; color: #424141; -webkit-text-size-adjust: 100%; }
+  @media (prefers-color-scheme: dark) { html, body { background: #1F1D1C; color: #F4EFE6; } }
+  body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  /* iPhone: holding anything must not bring up copy / paste, the text-selection loupe or the image save menu (Karl, 8 Dec) */
+  html, body, * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  canvas, img, svg { -webkit-user-drag: none; -webkit-touch-callout: none; }
+  /* typing measurements still works: normal selection, paste and the callout inside fields */
+  input, textarea, select, [contenteditable], [contenteditable] * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+  /* Click feedback (Karl 9 Dec: nothing told him a button worked): every button, tile, tab and swatch darkens and shrinks a touch while pressed; works on iPhone (touchstart listener in main.tsx) */
+  button, [role=button], [role=tab], summary, label[for], select, [data-handle-opt], [data-style-opt], [data-look] { cursor: pointer; }
+  button:not(:disabled), [role=button], [role=tab], summary, [data-handle-opt], [data-style-opt], [data-look] { transition: filter .08s ease-out, scale .08s ease-out; }
+  button:not(:disabled):active, [role=button]:active, [role=tab]:active, summary:active, [data-handle-opt]:active, [data-style-opt]:active, [data-look]:active { filter: brightness(.82); scale: .96; }
+  @media (prefers-reduced-motion: reduce) { button:not(:disabled):active, [role=button]:active { scale: none; } }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #A35D30; outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) { button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: #E3A878; } }
+  @keyframes kmuPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+  .kmu-pulse { animation: kmuPulse 1s ease-in-out infinite; }
+  #boot { font: 16px -apple-system, system-ui, sans-serif; padding: 24px; opacity: .6; }
+  /* On a phone the plan stays pinned at the top; things you jump to stop below it. */
+  @media (max-width: 879px) { [id^=unit-row-], [id^=card-], [id^=row-], [id^=units-wall-], input, select, textarea { scroll-margin-top: 40vh; } }
+  /* Release S: one bottom tab bar, 8 / 16 / 24 spacing, three type sizes (22 / 17 / 13). */
+  :root { --tabs-h: 64px; }
+  #tab-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); margin: 0; background: #FBF7EE; border-top: 1px solid rgba(66,65,65,.12); }
+  @media (prefers-color-scheme: dark) { #tab-bar { background: #1F1D1C; border-top-color: rgba(244,239,230,.15); } }
+  #tab-bar button { flex: 1 1 0; min-width: 0; height: 56px; border: none; border-radius: 10px; padding: 0; font: 600 11px/13px -apple-system, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; background: transparent; }
+  /* Tabs: chunky and colourful. Each tab has its own colour. Unselected = tinted with a coloured border and icon; selected = solid fill, white bold label (AA). */
+  #tab-plan { --tc: #BE123C; --tint: #F4DEDA; --tx: #940E2F; --tl: #FDA4AF; --tdk: #4B3839; }
+  #tab-walls { --tc: #C2410C; --tint: #F5E3D5; --tx: #973309; --tl: #FDBA74; --tdk: #4B3C2E; }
+  #tab-units { --tc: #15803D; --tint: #E2EADB; --tx: #106430; --tl: #86EFAC; --tdk: #344739; }
+  #tab-finishes { --tc: #7E22CE; --tint: #EDE0EA; --tx: #621BA1; --tl: #D8B4FE; --tdk: #443B49; }
+  #tab-3d { --tc: #0F766E; --tint: #E1E9E0; --tx: #0C5C56; --tl: #5EEAD4; --tdk: #2C4641; }
+  #tab-job { --tc: #A16207; --tint: #F1E7D5; --tx: #7E4C05; --tl: #FCD34D; --tdk: #4B4126; }
+  #tab-help { --tc: #4D7C0F; --tint: #E8E9D5; --tx: #3C610C; --tl: #BEF264; --tdk: #3F482A; }
+  #tab-bar { gap: 4px; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  #tab-bar button { height: 56px; border: 2px solid var(--tc); background: var(--tint); color: var(--tx); border-radius: 14px; gap: 2px; overflow: hidden; font: 700 clamp(9px, 2.9vw, 13px)/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -.3px; padding: 0 1px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  #tab-bar button svg { width: clamp(20px, 6.4vw, 26px); height: clamp(20px, 6.4vw, 26px); color: var(--tc); stroke-width: 2.2; }
+  #tab-bar button svg path { stroke: currentColor; stroke-width: 2.2; }
+  #tab-bar button[aria-selected="true"] { background: var(--tc); color: #fff; box-shadow: inset 0 -3px 0 rgba(255,255,255,.55); } /* same weight and no drop shadow, so the picked tab is the same size as the rest */
+  #tab-bar button span { max-width: 100%; overflow: hidden; }
+  #tab-bar button[aria-selected="true"] svg { color: #fff; }
+  #tab-bar button:focus-visible { outline: 3px solid #111; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
+  #three-ctl, #three-ctl button, #three-ctl input, #three-ctl select, #three-ctl label { font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    #tab-bar button { background: var(--tdk); border-color: var(--tl); color: var(--tl); }
+    #tab-bar button svg { color: var(--tl); }
+    #tab-bar button[aria-selected="true"] { background: var(--tl); color: #1F1D1C; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); }
+    #tab-bar button[aria-selected="true"] svg { color: #1F1D1C; }
+    #tab-bar button:focus-visible { outline-color: #fff; box-shadow: 0 0 0 5px #000; }
+  }
+  @media (prefers-contrast: more) {
+    #tab-bar button { border-width: 3px; }
+    #tab-bar button[aria-selected="true"] { outline: 3px solid #000; outline-offset: -6px; }
+  }
+  @media (forced-colors: active) {
+    #tab-bar button { background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; forced-color-adjust: none; }
+    #tab-bar button svg { color: ButtonText; }
+    #tab-bar button[aria-selected="true"] { background: Highlight; color: HighlightText; border-color: HighlightText; outline: 3px solid ButtonText; }
+    #tab-bar button[aria-selected="true"] svg { color: HighlightText; }
+  }
+  @media (max-width: 350px) { #tab-bar { gap: 1px; padding-left: 2px; padding-right: 2px; } #tab-bar button { border-width: 1.5px; border-radius: 10px; letter-spacing: -.3px; padding: 0; font-size: 9px; } #tab-bar button svg { width: 20px; height: 20px; } }
+  /* PC: a floating, centred bar with icon beside the label */
+  @media (min-width: 900px) {
+    :root { --tabs-h: 88px; }
+    #tab-bar { left: 50%; right: auto; transform: translateX(-50%); width: min(980px, calc(100vw - 32px)); bottom: 12px; padding: 8px; gap: 8px; border: 1px solid rgba(66,65,65,.18); border-radius: 24px; box-shadow: 0 8px 28px rgba(0,0,0,.2); }
+    #tab-bar button { height: 56px; flex-direction: row; gap: 10px; font-size: 17px; border-radius: 16px; }
+    #tab-bar button svg { width: 28px; height: 28px; }
+  }
+  #sticky-area svg.plan-view { max-height: min(58vh, 520px) !important; }
+  body[data-tab=walls] #sticky-area svg.plan-view { max-height: min(24vh, 300px) !important; }
+  [hidden] { display: none !important; }
+  @media (max-width: 430px) { #top-bar[data-trade] .hdr-title { display: none; } }
+  @media (max-width: 350px) { #top-bar .hdr-title { display: none; } }
+  #helper-btn { width: 44px; height: 44px; border: none; border-radius: 22px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 auto; }
+  #top-bar button.hb { width: auto !important; min-width: 44px; height: 44px !important; padding: 0 12px !important; gap: 6px; border-radius: 22px !important; }
+  #top-bar button.hb .hb-l { display: inline; font: 600 15px/1 -apple-system, system-ui, sans-serif; color: inherit; }
+  #top-bar button.hb .hb-short { display: none; }
+  @media (max-width: 440px) { #top-bar button.hb .hb-long { display: none; } #top-bar button.hb .hb-short { display: inline; white-space: nowrap; } }
+  #top-bar #hdr-history { gap: 6px !important; }
+  @media (max-width: 599px) {
+    #top-bar { gap: 4px !important; }
+    #top-bar .hdr-title { display: none; }
+    #top-bar #hdr-history { gap: 4px !important; }
+    #top-bar button.hb { flex-direction: column; width: 54px !important; min-width: 0; height: 54px !important; padding: 2px 0 !important; gap: 1px; border-radius: 14px !important; }
+    #top-bar button.hb .hb-l { font-size: 12px; }
+  }
+  /* 9 Dec: six header buttons (with Sizes) fit a 390 phone */
+  @media (max-width: 440px) and (min-width: 381px) { #top-bar button.hb { width: 44px !important; } #top-bar button.hb .hb-l { font-size: 11px; } }
+  @media (max-width: 380px) { #top-bar #logo { display: none; } #top-bar button.hb { width: 44px !important; height: 52px !important; } #top-bar button.hb .hb-l { font-size: 11px; } }
+  html { scroll-padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
+  body.plan-full { overflow: hidden; }
+  body.plan-full #tab-bar { display: none; }
+  #plan-full svg.plan-view { max-width: none !important; max-height: 100% !important; width: 100%; height: 100%; }
+  #zoom-inner > div { width: 100%; height: 100%; display: flex; align-items: center; }
+  #plan-full:fullscreen { width: 100vw; height: 100vh; }
+
+  /* Split view: live view beside the tools (PC) or pinned above them (phone) */
+  #job-split[data-on="0"] , #job-split[data-on="0"] > #tools-scroll { display: contents; }
+  #job-split[data-on="0"] > #split-grip { display: none; }
+  #job-split[data-on="1"] { position: relative; }
+  #measure-block { position: relative; }
+  @media (min-width: 900px) {
+    #job-split[data-on="1"] { display: grid; grid-template-columns: var(--live-px, 55%) 14px minmax(320px, 1fr); height: calc(100dvh - 150px); min-height: 480px; }
+    #tab-tip + #job-split[data-on="1"] { height: calc(100dvh - 222px); }
+    #job-split[data-on="1"][data-side="right"] { grid-template-columns: minmax(320px, 1fr) 14px var(--live-px, 55%); }
+    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    #job-split[data-on="1"] > #split-grip { grid-column: 2; grid-row: 1; cursor: col-resize; touch-action: none; position: relative; }
+    #job-split[data-on="1"] > #split-grip::after { content: ""; position: absolute; left: 5px; top: calc(50% - 28px); width: 4px; height: 56px; border-radius: 2px; background: rgba(66,65,65,.35); }
+    #job-split[data-on="1"] > #tools-scroll { grid-column: 3; grid-row: 1; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 4px 130px; scroll-padding-bottom: 120px; }
+    #job-split[data-on="1"][data-side="right"] > #measure-block { grid-column: 3; }
+    #job-split[data-on="1"][data-side="right"] > #tools-scroll { grid-column: 1; }
+    #job-split[data-on="1"] #sticky-area { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative !important; }
+    #job-split[data-on="1"] #plan-canvas { flex: 1 1 auto; min-height: 0; }
+    #job-split[data-on="1"] #plan-canvas { box-sizing: border-box; }
+    /* Checker 9 Dec (c2b207db, 1408 wide): the move bar for a picked door/window must not squash the plan to a thumbnail: the plan keeps 62% of the column and the bar scrolls under it */
+    #job-split[data-on="1"] > #measure-block:has(#nudge-bar) { overflow-y: auto; }
+    #job-split[data-on="1"] #sticky-area:has(#nudge-bar) { flex: 0 0 auto; }
+    #job-split[data-on="1"] #plan-canvas:has(~ #nudge-bar), #job-split[data-on="1"] #sticky-area:has(#nudge-bar) #plan-canvas { flex: 0 0 auto; height: max(340px, calc(0.78 * (100dvh - 222px))); }
+    #job-split[data-on="1"] #plan-canvas > #plan-draw-box { height: 100%; min-height: 0; flex: 1 1 auto; }
+    #job-split[data-on="1"] #plan-canvas > #plan-draw-box > div { height: 100%; }
+    #job-split[data-on="1"] #sticky-area svg.plan-view { max-width: none !important; max-height: 100% !important; height: 100%; }
+    #job-split[data-on="1"] #walldraw { overflow: auto; }
+  }
+  @media (max-width: 899px) {
+    #job-split[data-on="1"] { display: block; }
+    #job-split[data-on="1"] > #measure-block { position: sticky; top: env(safe-area-inset-top); z-index: 6; height: 35vh; display: flex; flex-direction: column; overflow: hidden; background: #FBF7EE; border-bottom: 1px solid rgba(66,65,65,.15); }
+    #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: 52px; }
+    #job-split[data-on="1"][data-mini="slim"] #sticky-area, #job-split[data-on="1"][data-mini="slim"] #live-3d { visibility: hidden; }
+    #job-split[data-on="1"] #sticky-area { flex: 1 1 auto; min-height: 0; position: relative !important; display: flex; flex-direction: column; }
+    #job-split[data-on="1"] #plan-canvas { flex: 1 1 auto; min-height: 0; padding-top: 52px; }
+    #job-split[data-on="1"] #sticky-area svg.plan-view { max-width: none !important; max-height: 100% !important; height: 100%; }
+    #tools-scroll { padding-bottom: 120px; }
+  }
+  /* one banner at a time on the 3D tab: the tab tip wins, the tour offer comes back when tips are hidden */
+  #tab-tip[data-tab="3d"] ~ #job-split #tour-offer, #tab-tip[data-tab="3d"] ~ #job-split #example-banner { display: none; }
+  .tip-short, .tip-more, .nx-short { display: none; }
+    @media (max-width: 599px) {
+      /* phone: two rows, nothing overlaps. Row 1: the tip (one line) + More. Row 2: a full-width Next button. */
+      /* new spec (Dummy User 2, 9 Dec): ONE row - a short what-to-do line (wraps, never cut off), More, and a compact Next button */
+      #tab-tip { flex-wrap: nowrap !important; padding: 4px 6px 4px 10px !important; box-sizing: border-box; gap: 4px !important; margin-bottom: 6px !important; min-height: 0; }
+      #tab-tip[data-more="1"] { flex-wrap: wrap !important; }
+      #tab-tip[data-more="1"] .tip-short { flex: 1 1 100% !important; order: 0; }
+      #tab-tip[data-tips="0"] { padding: 0 !important; }
+      #tab-tip .tip-text { display: none; }
+      #tab-tip .tip-short { display: block; flex: 1 1 0 !important; min-width: 0; }
+      #tab-tip .tip-more { display: inline-block; flex: 0 0 auto; }
+      #tab-tip #tip-next { flex: 0 0 auto; min-height: 44px !important; height: auto; margin: 0 0 0 auto; padding: 0 12px !important; font-size: 16px !important; white-space: nowrap; }
+      #tab-tip .nx-long { display: none; }
+      #tab-tip .nx-short { display: inline; }
+      #tab-tip #tip-hide { display: none; }
+      #tab-tip .tip-more { min-height: 44px !important; min-width: 44px; margin: 0; }
+      #tab-tip[data-more="1"] #tip-hide { display: inline-block; }
+    }
+  /* start screen: a full page of its own, so the plan, tips and tab bar don't show underneath */
+  body:has(#start-screen) #tab-tip, body:has(#start-screen) #job-split, body:has(#start-screen) #pane-help { display: none !important; }
+  body:has(#start-screen) { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+  #plan-tools button { white-space: nowrap; }
+  @media (max-width: 599px) {
+    #plan-tools [role=radiogroup], #plan-tools [role=group] { flex-direction: row !important; }
+    #plan-tools #sketch-btn { height: 44px !important; padding: 0 12px !important; font-size: 15px !important; }
+    #plan-tools #draw-btn { padding: 0 10px !important; font-size: 14px !important; }
+    #plan-tools { flex-wrap: nowrap !important; overflow-x: auto; padding-right: 52px; scrollbar-width: none; }
+    #plan-tools #plan-full-btn { position: absolute; right: 0; top: 0; }
+    #plan-tools > * { flex: 0 0 auto; }
+  }
+  /* phone: the toolbar wraps onto a second row instead of sliding under the full-screen button; the live mini-view hides it (the Plan/3D bar is there) */
+  @media (max-width: 599px) {
+    /* one row: Plan|Wall, Draw walls, the pen as an icon (its name stays as the button label for screen readers), full screen in the corner */
+    #job-split[data-on="0"] #plan-tools { flex-wrap: wrap !important; overflow: visible !important; padding-right: 52px !important; box-sizing: border-box; gap: 6px !important; }
+    #job-split[data-on="0"] #plan-tools #plan-full-btn { position: absolute !important; right: 0; top: 0; }
+    #job-split[data-on="0"] #plan-tools #draw-btn .btn-label { display: none; }
+    #job-split[data-on="0"] #plan-tools #draw-btn { min-width: 48px; padding: 0 12px !important; }
+    #job-split[data-on="0"] #plan-tools #sketch-btn { padding: 0 14px !important; }
+    #job-split[data-on="0"] #plan-tools #sketch-btn svg { display: none; }
+    #job-split[data-on="0"] #plan-tools [role=radiogroup] button, #job-split[data-on="0"] #plan-tools [role=group] button { padding-left: 10px !important; padding-right: 10px !important; min-width: 0 !important; }
+    #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools { display: none !important; }
+  }
+  /* phone Job tab: the mini-plan scrolls away with the page, so it never covers the Save / Share message */
+  @media (max-width: 899px) { #job-split[data-on="1"][data-tab="job"] > #measure-block { position: relative; } }
+  /* the pinned mini-view never covers the box you are typing in */
+  @media (max-width: 899px) { html:has(#job-split[data-on="1"]) { scroll-padding-top: calc(35vh + 24px); } html:has(#job-split[data-on="1"][data-mini="slim"]) { scroll-padding-top: 76px; } }
+  @media (max-width: 899px) { #job-split[data-on="1"] #plan-draw-box { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #plan-draw-box > div { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #sticky-area #plan-svg { max-height: 100% !important; height: 100% !important; min-height: 0; } #job-split[data-on="1"] #plan-canvas { overflow: hidden; } }
+  @media (max-width: 599px) { body:has(#tab-tip) #sticky-area #plan-svg { max-height: min(50vh, 460px) !important; } body:has(#tab-tip) #plan-canvas { justify-content: flex-start !important; } }
+  @media (max-height: 500px) and (orientation: landscape) { #tab-tip { display: none !important; } }
+  /* Checker 9 Dec (844x390): a landscape phone puts the live plan beside the tools, full height, not in a 35vh strip */
+  @media (max-width: 899px) and (max-height: 519px) and (orientation: landscape) {
+    #job-split[data-on="1"] { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 8px; align-items: start; }
+    #job-split[data-on="1"] > * { grid-column: 2; }
+    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 0; height: calc(100vh - 72px); border-bottom: none; }
+    #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: calc(100vh - 72px); }
+    #job-split[data-on="1"] #live-mini { display: none !important; }
+    #job-split[data-on="1"][data-mini="slim"] #sticky-area, #job-split[data-on="1"][data-mini="slim"] #live-3d { visibility: visible; }
+    #job-split[data-on="1"] #plan-canvas { padding-top: 48px; }
+    html:has(#job-split[data-on="1"]) { scroll-padding-top: 8px !important; }
+  }
+  /* Checker 9 Dec: a phone on its side: the plan uses the height, and with a measure card open the plan sits on the left beside it (card on the right) */
+  @media (max-height: 519px) and (orientation: landscape) { #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 118px) !important; } body:has(#measure-pop) #sticky-area #plan-svg { margin: 0 !important; max-width: min(50vw, calc(100vw - var(--rail-w) - 440px)) !important; } }
+  /* iPhone: nothing shows through under the clock and signal when the page scrolls (browser and home-screen app) */
+  body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: #FBF7EE; z-index: 95; pointer-events: none; }
+  @media (prefers-color-scheme: dark) { body::before { background: #1F1D1C; } }
+  /* Wide screens (laptop, phone on its side): the same coloured tabs run down the left side instead of along the bottom */
+  :root { --rail-w: 0px; }
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (min-height: 200px) {
+    :root { --tabs-h: 0px; --rail-w: 88px; }
+    #tab-bar { top: 0; bottom: 0; right: auto; width: var(--rail-w); box-sizing: border-box; flex-direction: column; justify-content: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 6px calc(8px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left)); width: calc(var(--rail-w) + env(safe-area-inset-left)); border-top: none; border-right: 1px solid rgba(66,65,65,.12); }
+    @media (prefers-color-scheme: dark) { #tab-bar { border-right-color: rgba(244,239,230,.15); } }
+    #tab-bar { left: 0; transform: none; border-radius: 0; box-shadow: none; border: none; border-right: 1px solid rgba(66,65,65,.12); }
+    #tab-bar button { flex: 0 1 68px; height: auto; min-height: 44px; width: 100%; flex-direction: column; gap: 2px; font-size: 13px; border-radius: 14px; }
+    #tab-bar button svg { width: 24px; height: 24px; }
+    body { padding-left: calc(var(--rail-w) + 8px + env(safe-area-inset-left)); padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    html { scroll-padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    #peek-sheet, #gap-bar, #end-bar, #plan-toast, #talk-sheet, #new-ask, #wd-replace, #helper-panel { left: calc(var(--rail-w) + 12px + env(safe-area-inset-left)) !important; }
+  }
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (min-height: 200px) and (max-height: 520px) { #tab-bar { gap: 3px; padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: calc(4px + env(safe-area-inset-bottom)); } #tab-bar button { flex: 1 1 0; min-height: 44px; gap: 0; } #tab-bar button svg { width: 18px; height: 18px; } }
+  /* a short phone on its side (about 320 px high): seven side tabs still fit */
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (max-height: 360px) { #tab-bar { gap: 1px; padding-top: calc(2px + env(safe-area-inset-top)); padding-bottom: calc(2px + env(safe-area-inset-bottom)); } #tab-bar button { min-height: 34px; flex: 1 1 0; font-size: 10px; gap: 0; } #tab-bar button svg { width: 18px; height: 18px; } }
+  /* Checker 9 Dec (812x261, a phone on its side with the browser bars showing): side tabs, a one-line icon header, and the plan gets the height */
+  @media (min-aspect-ratio: 1/1) and (max-height: 300px) {
+    :root { --rail-w: 64px; }
+    #tab-bar button { min-height: 30px !important; font-size: 9px !important; flex: 1 1 0 !important; }
+    #tab-bar button svg { width: 16px !important; height: 16px !important; }
+    #top-bar h1, #top-bar button > span { display: none !important; }
+    #top-bar { position: absolute !important; top: 4px; right: 8px; left: auto !important; width: auto !important; margin: 0 !important; padding: 0 !important; z-index: 40; background: transparent; }
+    #top-bar #logo { display: none !important; }
+    #draw-btn .btn-label { display: none; }
+    #top-bar { right: 64px !important; }
+    body:has(#measure-pop) #top-bar, body:has(#measure-pop) #nudge-bar { display: none !important; }
+    #sticky-area #plan-svg [data-end-spot] { display: none; }
+    #slide-hint { display: none; }
+    #peek-sheet { left: auto !important; right: 6px !important; top: 4px !important; bottom: 4px !important; width: min(300px, 42vw) !important; height: auto !important; max-height: none !important; overflow-y: auto !important; border-radius: 14px !important; } /* Checker 10 Dec: at 812x261 the unit sheet is a narrow side strip, so the plan stays in view while you move a unit */
+    #peek-sheet button { min-height: 40px; }
+    body:has(#peek-sheet) #top-bar { display: none !important; }
+    #plan-key { display: none !important; } /* Checker 10 Dec: the Key button covered the lower half of the plan at 812x261 */
+    #top-bar button { min-width: 44px; justify-content: center; }
+    #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 84px) !important; overflow: visible; margin-top: 16px; } /* Checker 10 Dec: the top pins and the A size were clipped at 812x261 */
+    #plan-toast { font-size: 13px !important; line-height: 17px !important; padding: 6px 10px !important; left: auto !important; max-width: 46vw; right: 8px !important; bottom: 8px !important; top: auto !important; } /* a short screen: the toast is small and sits bottom right, off the plan */
+  }
+  /* Dummy User 10 Dec: on a phone the Add tray sits just above the tab bar, never more than half the screen, and scrolls (every chip reachable) */
+  @media (max-width: 599px) and (orientation: portrait) {
+    #add-tray { position: fixed !important; left: 0 !important; right: 0 !important; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)) !important; max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; z-index: 60 !important; }
+    #add-tray #unit-strip { max-height: none !important; overflow: visible !important; }
+    body.pal-drag #add-tray { opacity: 0.12; pointer-events: none; transition: opacity .15s; }
+    body:has(#hob-gas) #plan-toast, body:has(#add-tray) #plan-toast { top: calc(env(safe-area-inset-top) + 70px) !important; bottom: auto !important; max-width: 360px; font-size: 14px !important; line-height: 19px !important; } /* Karl 10 Dec: with the add tray open the toast sits at the top, never over the chips */
+  }
+  /* the open Key never covers units: it drops into the page below the plan (at 1440x900 the margin overlay still touched a unit) */
+  #plan-key[open] { position: relative !important; left: auto !important; bottom: auto !important; max-width: none !important; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<div id="root"><div id="boot">Loading Millcut…</div></div>
+<script src="app.js?v=v2f05f98"></script>
+</body>
+</html>
