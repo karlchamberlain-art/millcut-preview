@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vfcd7928">
+<meta name="app-version" content="v26fac52">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -280,7 +280,8 @@
     body:has(#measure-pop) #top-bar, body:has(#measure-pop) #nudge-bar { display: none !important; }
     #sticky-area #plan-svg [data-end-spot] { display: none; }
     #top-bar button { min-width: 44px; justify-content: center; }
-    #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 66px) !important; }
+    #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 84px) !important; overflow: visible; margin-top: 16px; } /* Checker 10 Dec: the top pins and the A size were clipped at 812x261 */
+    #plan-toast { font-size: 13px !important; line-height: 17px !important; padding: 6px 10px !important; left: auto !important; max-width: 46vw; right: 8px !important; bottom: 8px !important; top: auto !important; } /* a short screen: the toast is small and sits bottom right, off the plan */
   }
   /* Dummy User 10 Dec: on a phone the Add tray sits just above the tab bar, never more than half the screen, and scrolls (every chip reachable) */
   @media (max-width: 599px) and (orientation: portrait) {
@@ -295,6 +296,6 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=vfcd7928"></script>
+<script src="app.js?v=v26fac52"></script>
 </body>
 </html>
