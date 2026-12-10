@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>try { window.__MC_LIVEPASS = window.localStorage.getItem("millcut-office-pass"); } catch (e) { /* ignore */ }</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* TEST COPY: same web address as the real Millcut, so keep everything separate. Own storage keys, own caches, own service worker. */
@@ -37,9 +38,10 @@
 })();
 </script>
 
+<script>window.__MC_GATE = {"baked": []}; try { var lv = JSON.parse(window.__MC_LIVEPASS || "null"); if (lv && lv.salt && lv.hash) window.__MC_GATE.baked.push({ salt: String(lv.salt), hash: String(lv.hash) }); } catch (e) { /* ignore */ }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v0148b2c">
+<meta name="app-version" content="vf41eb33">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -144,11 +146,13 @@
   @media (max-width: 440px) and (min-width: 381px) { #top-bar button.hb { width: 44px !important; } #top-bar button.hb .hb-l { font-size: 11px; } }
   /* Checker 10 Dec (iPhone SE on its side): the labelled header buttons were wider than 667, so the page grew wider than the screen and Hide measurements sat on Type. A short, narrow landscape screen shows icons only. */
   @media (max-height: 500px) and (max-width: 960px) { #top-bar button.hb .hb-l { display: none !important; } #top-bar button.hb { min-width: 44px !important; padding-left: 8px !important; padding-right: 8px !important; } }
-  @media (max-width: 380px) { #top-bar #logo { display: none; } #top-bar button.hb { width: 44px !important; height: 52px !important; } #top-bar button.hb .hb-l { font-size: 11px; } }
+  @media (max-height: 500px) and (max-width: 960px) { #top-bar button#hdr-save .hb-l { display: inline !important; } } /* Dummy 18:14: the word Save sideways too */
+  @media (max-width: 600px) { #top-bar #logo { width: 40px; height: 40px; } } @media (max-width: 430px) { #top-bar #logo { width: 36px; height: 36px; } #top-bar { gap: 4px !important; margin-left: -8px !important; margin-right: -8px !important; } #top-bar > span { display: none; } #top-bar > #logo { margin-right: auto; } #top-bar #hdr-history { gap: 2px !important; } } @media (max-width: 380px) { #top-bar #logo { width: 28px; height: 28px; border-radius: 7px !important; } #top-bar { gap: 4px !important; margin-left: -12px !important; margin-right: -12px !important; } #top-bar button.hb { width: 44px !important; height: 52px !important; } #top-bar button.hb .hb-l { font-size: 11px; } #top-bar > span { display: none; } #top-bar > #logo { margin-right: auto; } #top-bar #hdr-history { gap: 2px !important; } }
   html { scroll-padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
   body { padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
   body.plan-full { overflow: hidden; }
   html[data-kbtiny="1"] #top-bar { position: static !important; }
+  @media (orientation: landscape) { html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block { position: sticky !important; top: 0 !important; height: calc(var(--kb-bot, 150px) - 4px) !important; } html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block #live-bar, html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block #plan-tools { display: none !important; } html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block #plan-canvas { padding-top: 0 !important; } } /* the plan uses the whole height above the keypad */
   html[data-kbdock="1"] body, html[data-kbdock="1"] #tools-scroll { padding-bottom: 70vh !important; } /* eyeshot 17:10 (667x375): room to scroll the length box up above the Go to wall dock */
   body.plan-full #tab-bar { display: none; }
   #plan-full svg.plan-view { max-width: none !important; max-height: 100% !important; width: 100%; height: 100%; }
@@ -255,6 +259,8 @@
     html:has(#job-split[data-on="1"]) { scroll-padding-top: 8px !important; }
   }
   /* Checker 9 Dec: a phone on its side: the plan uses the height, and with a measure card open the plan sits on the left beside it (card on the right) */
+  /* 19:18: a unit pop-up on a phone on its side covered Notes pen / Done marking up: the plan tools stay on top of it, the pen button as an icon */
+  @media (max-height: 519px) and (orientation: landscape) { body:has(#measure-pop) #plan-tools { z-index: 31 !important; } body:has(#measure-pop) #draw-btn .btn-label { display: none !important; } body:has(#measure-pop) #draw-btn { padding: 0 !important; width: 44px !important; justify-content: center; } }
   @media (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) { #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 118px) !important; } body:has(#measure-pop) #sticky-area #plan-svg { margin: 0 !important; max-width: min(50vw, calc(100vw - var(--rail-w) - 440px)) !important; } }
   /* iPhone: nothing shows through under the clock and signal when the page scrolls (browser and home-screen app) */
   body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: #FBF7EE; z-index: 95; pointer-events: none; }
@@ -318,7 +324,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v0148b2c"></script>
+<script src="app.js?v=vf41eb33"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -344,7 +350,7 @@
   var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   var dock = null;
   var dockFor = function (a) {
-    if (!coarse || !a || a.tagName !== "INPUT" || !/^len-/.test(a.id || "")) return [];
+    if (!(coarse || vv.height < window.innerHeight * 0.8) || !a || a.tagName !== "INPUT" || !/^len-/.test(a.id || "")) return [];
     var out = [], nb = document.getElementById("next-wall-" + a.id.slice(4));
     if (nb && nb.getBoundingClientRect().height > 0) out.push(nb);
     var un = document.getElementById("walls-next-btn");
@@ -374,6 +380,12 @@
     dock.style.display = "flex";
     var bot = vv.offsetTop + vv.height;
     var tb = document.getElementById("tab-bar"); if (tb) { var tr = tb.getBoundingClientRect(); if (tr.height > 0 && tr.top < bot && tr.top > vv.offsetTop + 100) bot = tr.top; }
+    /* Karl 17:54 eye-check (844x390): the dock starts right of the side tab rail, and on a phone on its side only spans the column being typed in, so the plan beside it gets the whole height above the keypad */
+    var lft = 8; if (tb) { var tq2 = tb.getBoundingClientRect(); if (tq2.height > 0 && tq2.width < window.innerWidth / 2 && tq2.left < 4) lft = Math.round(tq2.right) + 8; }
+    var js = document.getElementById("job-split"), mbk = document.getElementById("measure-block");
+    if (js && mbk && getComputedStyle(js).display === "grid" && !mbk.contains(a)) { var mq = mbk.getBoundingClientRect(); if (mq.width > 0 && mq.right < window.innerWidth * 0.7) lft = Math.max(lft, Math.round(mq.right) + 8); }
+    dock.style.left = lft + "px";
+    document.documentElement.style.setProperty("--kb-bot", Math.round(bot) + "px");
     dock.style.top = Math.round(bot - dock.offsetHeight - 6) + "px";
     document.documentElement.setAttribute("data-kbdock", "1");
   };
