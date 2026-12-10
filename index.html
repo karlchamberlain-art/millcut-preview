@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v55e247d">
+<meta name="app-version" content="v8c91460">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -294,7 +294,7 @@
   /* Dummy User 10 Dec: on a phone the Add tray sits just above the tab bar, never more than half the screen, and scrolls (every chip reachable) */
   @media (max-width: 599px) and (orientation: portrait) {
     #add-tray { position: fixed !important; left: 0 !important; right: 0 !important; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)) !important; max-height: 40vh; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; z-index: 60 !important; }
-    #add-tray #unit-strip { max-height: none !important; overflow: visible !important; }
+    #add-tray #unit-strip { max-height: none !important; overflow-x: auto !important; overflow-y: hidden !important; } /* the one-row tray scrolls sideways to More (overflow visible pushed chips 4-11 and More off the screen) */
     body.pal-drag #add-tray { opacity: 0.12; pointer-events: none; transition: opacity .15s; }
     body:has(#hob-gas) #plan-toast { top: calc(env(safe-area-inset-top) + 70px) !important; bottom: auto !important; max-width: 360px; font-size: 14px !important; line-height: 19px !important; } /* Karl 10 Dec: with the add tray open the toast sits at the top, never over the chips */
   }
@@ -304,6 +304,6 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v55e247d"></script>
+<script src="app.js?v=v8c91460"></script>
 </body>
 </html>
