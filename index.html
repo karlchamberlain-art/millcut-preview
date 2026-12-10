@@ -39,7 +39,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v7ff9b3a">
+<meta name="app-version" content="vc978462">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -50,6 +50,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <style>
+    input[aria-invalid="true"] ~ [data-uk-date] { display: none !important; } /* Dummy User 10 Dec: no stale date under an invalid one */
   :root { color-scheme: light dark; }
   html, body { margin: 0; background: #FBF7EE; color: #424141; -webkit-text-size-adjust: 100%; }
   @media (prefers-color-scheme: dark) { html, body { background: #1F1D1C; color: #F4EFE6; } }
@@ -280,6 +281,9 @@
     body:has(#measure-pop) #top-bar, body:has(#measure-pop) #nudge-bar { display: none !important; }
     #sticky-area #plan-svg [data-end-spot] { display: none; }
     #slide-hint { display: none; }
+    #peek-sheet { left: auto !important; right: 6px !important; top: 4px !important; bottom: 4px !important; width: min(300px, 42vw) !important; height: auto !important; max-height: none !important; overflow-y: auto !important; border-radius: 14px !important; } /* Checker 10 Dec: at 812x261 the unit sheet is a narrow side strip, so the plan stays in view while you move a unit */
+    #peek-sheet button { min-height: 40px; }
+    body:has(#peek-sheet) #top-bar { display: none !important; }
     #plan-key { display: none !important; } /* Checker 10 Dec: the Key button covered the lower half of the plan at 812x261 */
     #top-bar button { min-width: 44px; justify-content: center; }
     #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 84px) !important; overflow: visible; margin-top: 16px; } /* Checker 10 Dec: the top pins and the A size were clipped at 812x261 */
@@ -298,6 +302,6 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v7ff9b3a"></script>
+<script src="app.js?v=vc978462"></script>
 </body>
 </html>
