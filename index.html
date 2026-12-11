@@ -41,7 +41,7 @@
 <script>window.__MC_GATE = {"baked": [{"salt": "0e83bc82e23263f93e76ebb5f1fe75cc", "hash": "a5108426e6c17ffebb9aa6228ed2863c76f6b2b54480e0b3ac56e51f66d98909"}]}; try { var lv = JSON.parse(window.__MC_LIVEPASS || "null"); if (lv && lv.salt && lv.hash) window.__MC_GATE.baked.push({ salt: String(lv.salt), hash: String(lv.hash) }); } catch (e) { /* ignore */ }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vf1124b6">
+<meta name="app-version" content="v968e08a">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -152,6 +152,7 @@
   body { padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
   body.plan-full { overflow: hidden; }
   html[data-kbtiny="1"] #top-bar { position: static !important; }
+  @media (orientation: landscape) { html[data-kbtiny="1"] input[id^="len-"] { max-width: 46vw !important; } } /* the keypad dock sits beside the box, not over it */
   @media (orientation: landscape) { html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block { position: sticky !important; top: 0 !important; height: calc(var(--kb-bot, 150px) - 4px) !important; } html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block #live-bar, html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block #plan-tools { display: none !important; } html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block #plan-canvas { padding-top: 0 !important; } } /* the plan uses the whole height above the keypad */
   html[data-kbdock="1"] body, html[data-kbdock="1"] #tools-scroll { padding-bottom: 70vh !important; } /* eyeshot 17:10 (667x375): room to scroll the length box up above the Go to wall dock */
   body.plan-full #tab-bar { display: none; }
@@ -275,6 +276,7 @@
     #tab-bar button { flex: 0 1 68px; height: auto; min-height: 44px; width: 100%; flex-direction: column; gap: 2px; font-size: 13px; border-radius: 14px; }
     #tab-bar button svg { width: 24px; height: 24px; }
     body { padding-left: calc(var(--rail-w) + 8px + env(safe-area-inset-left)); padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    html[data-gate="locked"] body { padding-left: 0 !important; padding-right: 0 !important; padding-bottom: 0 !important; } /* Checker 11 Dec: no tab rail on the sign-in screen */
     html { scroll-padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
     #peek-sheet, #gap-bar, #end-bar, #plan-toast, #talk-sheet, #new-ask, #wd-replace, #helper-panel { left: calc(var(--rail-w) + 12px + env(safe-area-inset-left)) !important; }
   }
@@ -320,11 +322,13 @@
   }
   /* the open Key never covers units: it drops into the page below the plan (at 1440x900 the margin overlay still touched a unit) */
   #plan-key[open] { position: relative !important; left: auto !important; bottom: auto !important; max-width: none !important; margin: 8px 0 0; }
+  /* Checker 11 Dec (SE on its side): the TEST COPY strip runs edge to edge: it is pulled out over the page's side padding (main.tsx keeps --body-pl / --body-pr up to date); the notch spacing goes inside it */
+  #test-copy-tag { box-sizing: border-box; margin-left: calc(-1 * var(--body-pl, 0px)) !important; margin-right: calc(-1 * var(--body-pr, 0px)) !important; width: auto !important; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=vf1124b6"></script>
+<script src="app.js?v=v968e08a"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -337,7 +341,7 @@
     ["top-bar", "sticky-area", "measure-block"].forEach(function (id) { var z = document.getElementById(id); if (!z || z.contains(a)) return; var ps = getComputedStyle(z).position; if (ps !== "sticky" && ps !== "fixed") return; var zq = z.getBoundingClientRect(), aq = a.getBoundingClientRect(); if (zq.left >= aq.right || zq.right <= aq.left) return; /* eyeshot 17:10: a pinned plan in the left column is not above a box in the right column */ if (zq.height > 0 && zq.top <= top + 80 && zq.bottom > top) top = zq.bottom; });
     var tb = document.getElementById("tab-bar"); if (tb) { var tr = tb.getBoundingClientRect(); if (tr.height > 0 && tr.top < bot && tr.top > top + 100) bot = tr.top; } /* the tab bar may sit above the keyboard */
     var wb = document.getElementById("wd-bar"); if (wb && wb.getAttribute("data-kb") === "1") { var wq = wb.getBoundingClientRect(); if (wq.height > 0 && wq.top > top + 40 && wq.top < bot) bot = wq.top; } /* Checker 16:04: the walls bar docked above the keypad */
-    var dk = document.getElementById("kb-dock"); if (dk && dk.style.display !== "none") { var dq = dk.getBoundingClientRect(); if (dq.height > 0 && dq.top > top + 60 && dq.top < bot) bot = dq.top; }
+    var dk = document.getElementById("kb-dock"); if (dk && dk.style.display !== "none" && !(vv.height < 300 && window.innerWidth > window.innerHeight)) { var dq = dk.getBoundingClientRect(); if (dq.height > 0 && dq.top > top + 60 && dq.top < bot) bot = dq.top; }
     var r = a.getBoundingClientRect(), lo = r.top, hi = r.bottom;
     /* keep the wall's own controls with it when they fit: + Next wall, then the wall thickness row (Change) */
     ["add-wall-top", "wall-thick-all"].forEach(function (id) { var nx = document.getElementById(id); if (!nx || nx.getBoundingClientRect().height <= 0) return; var n = nx.getBoundingClientRect(); var l2 = Math.min(lo, n.top), h2 = Math.max(hi, n.bottom); if (h2 - l2 <= bot - top - 16) { lo = l2; hi = h2; } });
@@ -385,6 +389,13 @@
     var js = document.getElementById("job-split"), mbk = document.getElementById("measure-block");
     if (js && mbk && getComputedStyle(js).display === "grid" && !mbk.contains(a)) { var mq = mbk.getBoundingClientRect(); if (mq.width > 0 && mq.right < window.innerWidth * 0.7) lft = Math.max(lft, Math.round(mq.right) + 8); }
     dock.style.left = lft + "px";
+    /* Dummy User 11 Dec (sideways 15 Pro Max): with only ~150 px above the keypad the full-width dock sat over the box being typed in. On a short screen it shrinks to a small block on the right, beside the box (the box is held to the left half by CSS). */
+    dock.style.right = "8px"; dock.style.width = ""; dock.style.boxSizing = "border-box"; var compact = false;
+    if (vv.height < 300 && window.innerWidth > window.innerHeight) { var ir = a.getBoundingClientRect(), roomL = Math.round(ir.left - 8 - lft), roomR = Math.round(window.innerWidth - 8 - ir.right - 8); /* beside the box: the side with more room (never over the tab rail or the plan), up to 340 px wide */
+      var dw = Math.min(340, Math.max(roomL, roomR)); if (dw >= 76) { dock.style.width = dw + "px"; dock.style.right = "auto"; dock.style.left = (roomL >= roomR ? Math.round(ir.left - 8 - dw) : Math.round(ir.right + 8)) + "px"; compact = dw < 170; } }
+    /* a narrow dock beside the box: short words ("Wall B →", "Units →"), the buttons stacked */
+    dock.style.flexDirection = compact && want.length > 1 ? "column" : "row";
+    Array.prototype.forEach.call(dock.querySelectorAll("button"), function (c) { var full = c.getAttribute("data-full") || c.textContent; c.setAttribute("data-full", full); c.setAttribute("aria-label", full); c.textContent = compact ? full.replace(/^Go to wall (\S+) →$/, "Wall $1 →").replace(/^\+ Add the next wall.*$/, "+ Wall").replace(/^Next: add your units.*$/i, "Units →") : full; c.style.fontSize = compact ? "14px" : "16px"; c.style.padding = compact ? "0 4px" : "0 10px"; });
     document.documentElement.style.setProperty("--kb-bot", Math.round(bot) + "px");
     dock.style.top = Math.round(bot - dock.offsetHeight - 6) + "px";
     document.documentElement.setAttribute("data-kbdock", "1");
