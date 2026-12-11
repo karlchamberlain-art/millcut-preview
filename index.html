@@ -41,7 +41,7 @@
 <script>window.__MC_GATE = {"baked": [{"salt": "0e83bc82e23263f93e76ebb5f1fe75cc", "hash": "a5108426e6c17ffebb9aa6228ed2863c76f6b2b54480e0b3ac56e51f66d98909"}]}; try { var lv = JSON.parse(window.__MC_LIVEPASS || "null"); if (lv && lv.salt && lv.hash) window.__MC_GATE.baked.push({ salt: String(lv.salt), hash: String(lv.hash) }); } catch (e) { /* ignore */ }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v968e08a">
+<meta name="app-version" content="ve87857d">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -55,6 +55,7 @@
   /* Karl 10 Dec (iPhone, regression): the number keyboard shrinks the page height, so a portrait phone looked "landscape" to (orientation: landscape) and got the side-by-side layout, wider than the screen. Sideways rules also need a wide aspect (8/5): a real phone on its side is 1.7 or more, a portrait phone with the keyboard up is about 1. */
     input[aria-invalid="true"] ~ [data-uk-date] { display: none !important; } /* Dummy User 10 Dec: no stale date under an invalid one */
   :root { color-scheme: light dark; }
+  html, body { overscroll-behavior-x: none; } /* Builder fix 11 Dec (crosswall 7): a sideways finger swipe off the end of the unit strip must never trigger the browser Back gesture */
   /* Karl 14:55 (iPhone Safari): buttons without their own colour came out iOS blue. Every button takes the page text colour and font, with no WebKit default look */
   button { color: inherit; font-family: inherit; -webkit-appearance: none; appearance: none; }
   html, body { margin: 0; background: #FBF7EE; color: #424141; -webkit-text-size-adjust: 100%; }
@@ -273,6 +274,7 @@
     #tab-bar { top: 0; bottom: 0; right: auto; width: var(--rail-w); box-sizing: border-box; flex-direction: column; justify-content: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 6px calc(8px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left)); width: calc(var(--rail-w) + env(safe-area-inset-left)); border-top: none; border-right: 1px solid rgba(66,65,65,.12); }
     @media (prefers-color-scheme: dark) { #tab-bar { border-right-color: rgba(244,239,230,.15); } }
     #tab-bar { left: 0; transform: none; border-radius: 0; box-shadow: none; border: none; border-right: 1px solid rgba(66,65,65,.12); }
+    #tab-bar { top: var(--strip-h, 0px) !important; } /* Karl via parent 11 Dec: the side rail starts under the TEST COPY strip, never clipped by it */
     #tab-bar button { flex: 0 1 68px; height: auto; min-height: 44px; width: 100%; flex-direction: column; gap: 2px; font-size: 13px; border-radius: 14px; }
     #tab-bar button svg { width: 24px; height: 24px; }
     body { padding-left: calc(var(--rail-w) + 8px + env(safe-area-inset-left)); padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
@@ -324,11 +326,13 @@
   #plan-key[open] { position: relative !important; left: auto !important; bottom: auto !important; max-width: none !important; margin: 8px 0 0; }
   /* Checker 11 Dec (SE on its side): the TEST COPY strip runs edge to edge: it is pulled out over the page's side padding (main.tsx keeps --body-pl / --body-pr up to date); the notch spacing goes inside it */
   #test-copy-tag { box-sizing: border-box; margin-left: calc(-1 * var(--body-pl, 0px)) !important; margin-right: calc(-1 * var(--body-pr, 0px)) !important; width: auto !important; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  /* tabstyle 320 (real bug): on a 320 px phone the 7 toolbar buttons and the logo made the page 360 wide; the logo makes way */
+  @media (max-width: 340px) { #top-bar #logo { display: none !important; } #top-bar { padding-left: 0 !important; padding-right: 0 !important; gap: 0 !important; } #top-bar #hdr-history { gap: 0 !important; margin: 0 !important; } }
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v968e08a"></script>
+<script src="app.js?v=ve87857d"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
