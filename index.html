@@ -41,7 +41,7 @@
 <script>window.__MC_GATE = {"baked": [{"salt": "0e83bc82e23263f93e76ebb5f1fe75cc", "hash": "a5108426e6c17ffebb9aa6228ed2863c76f6b2b54480e0b3ac56e51f66d98909"}]}; try { var lv = JSON.parse(window.__MC_LIVEPASS || "null"); if (lv && lv.salt && lv.hash) window.__MC_GATE.baked.push({ salt: String(lv.salt), hash: String(lv.hash) }); } catch (e) { /* ignore */ }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v9232ddb">
+<meta name="app-version" content="v45c7fcb">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -337,12 +337,14 @@
     filter: drop-shadow(0 1px 0 #8a4a26) drop-shadow(0 2px 0 #74391c) drop-shadow(0 3px 0 #5e2d16) drop-shadow(0 6px 5px rgba(0,0,0,.26)) drop-shadow(0 12px 12px rgba(0,0,0,.16)); image-rendering: auto; }
   .logo3d-wrap::after { content: ""; position: absolute; inset: 2px 4px 45% 4px; border-radius: 12px 12px 40% 40%; pointer-events: none;
     background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0)); transform: perspective(260px) rotateX(9deg) rotateY(-9deg); mix-blend-mode: screen; }
-  @media (min-width: 901px) { #top-bar #logo { width: 62px; height: 62px; margin: -9px 0; position: relative; z-index: 2; } } /* Karl 21:48 bigger 3D logo; overlaps the bar edges so the bar (and the plan below) keeps its height */
+  @media (min-width: 901px) { #top-bar #logo { width: 62px; height: 62px; margin: -9px 0; position: relative; z-index: 2; } }
+  /* Checker veeed02f (13 Dec): the 3D logo's copper edge and shadow reached into the top of the "What to do here" bar; the bar now starts clear of it */
+  @media (min-width: 901px) { #tab-tip { margin-top: 18px !important; } } /* Karl 21:48 bigger 3D logo; overlaps the bar edges so the bar (and the plan below) keeps its height */
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v9232ddb"></script>
+<script src="app.js?v=v45c7fcb"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
