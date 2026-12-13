@@ -41,7 +41,7 @@
 <script>window.__MC_GATE = {"baked": [{"salt": "0e83bc82e23263f93e76ebb5f1fe75cc", "hash": "a5108426e6c17ffebb9aa6228ed2863c76f6b2b54480e0b3ac56e51f66d98909"}]}; try { var lv = JSON.parse(window.__MC_LIVEPASS || "null"); if (lv && lv.salt && lv.hash) window.__MC_GATE.baked.push({ salt: String(lv.salt), hash: String(lv.hash) }); } catch (e) { /* ignore */ }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vfb27184">
+<meta name="app-version" content="veeed02f">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -148,7 +148,7 @@
   /* Checker 10 Dec (iPhone SE on its side): the labelled header buttons were wider than 667, so the page grew wider than the screen and Hide measurements sat on Type. A short, narrow landscape screen shows icons only. */
   @media (max-height: 500px) and (max-width: 960px) { #top-bar button.hb .hb-l { display: none !important; } #top-bar button.hb { min-width: 44px !important; padding-left: 8px !important; padding-right: 8px !important; } }
   @media (max-height: 500px) and (max-width: 960px) { #top-bar button#hdr-save .hb-l { display: inline !important; } } /* Dummy 18:14: the word Save sideways too */
-  @media (max-width: 600px) { #top-bar #logo { width: 40px; height: 40px; } } @media (max-width: 430px) { #top-bar #logo { width: 36px; height: 36px; } #top-bar { gap: 4px !important; margin-left: -8px !important; margin-right: -8px !important; } #top-bar > span { display: none; } #top-bar > #logo { margin-right: auto; } #top-bar #hdr-history { gap: 2px !important; } } @media (max-width: 380px) { #top-bar #logo { width: 28px; height: 28px; border-radius: 7px !important; } #top-bar { gap: 4px !important; margin-left: -12px !important; margin-right: -12px !important; } #top-bar button.hb { width: 44px !important; height: 52px !important; } #top-bar button.hb .hb-l { font-size: 11px; } #top-bar > span { display: none; } #top-bar > #logo { margin-right: auto; } #top-bar #hdr-history { gap: 2px !important; } }
+  @media (max-width: 600px) { #top-bar #logo { width: 40px; height: 40px; } } @media (max-width: 430px) { #top-bar #logo { width: 36px; height: 36px; } #top-bar { gap: 4px !important; margin-left: -8px !important; margin-right: -8px !important; } #top-bar > span { display: none; } #top-bar > #logo-wrap { display: inline-block !important; } #top-bar > #logo { margin-right: auto; } #top-bar #hdr-history { gap: 2px !important; } } @media (max-width: 380px) { #top-bar #logo { width: 28px; height: 28px; border-radius: 7px !important; } #top-bar { gap: 4px !important; margin-left: -12px !important; margin-right: -12px !important; } #top-bar button.hb { width: 44px !important; height: 52px !important; } #top-bar button.hb .hb-l { font-size: 11px; } #top-bar > span { display: none; } #top-bar > #logo { margin-right: auto; } #top-bar #hdr-history { gap: 2px !important; } }
   html { scroll-padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
   /* 11 Dec (pentrap 844x390): the top bar is sticky, so anything scrolled into view (a button, a box) stops below it, never under it */
   html { scroll-padding-top: calc(var(--top-h, 0px) + var(--strip-h, 0px) + 8px); }
@@ -330,11 +330,19 @@
   #test-copy-tag { box-sizing: border-box; margin-left: calc(-1 * var(--body-pl, 0px)) !important; margin-right: calc(-1 * var(--body-pr, 0px)) !important; width: auto !important; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
   /* tabstyle 320 (real bug): on a 320 px phone the 7 toolbar buttons and the logo made the page 360 wide; the logo makes way */
   @media (max-width: 340px) { #top-bar #logo { display: none !important; } #top-bar { padding-left: 0 !important; padding-right: 0 !important; gap: 0 !important; } #top-bar #hdr-history { gap: 0 !important; margin: 0 !important; } }
+
+  /* NEW SPEC Karl 12 Dec 2026 21:48 "Make the logo 3d on the pages and bigger": our own CSS: a slight tilt, a stepped copper edge for depth, two soft shadows and a top highlight */
+  .logo3d-wrap { position: relative; display: inline-flex; flex: 0 0 auto; border-radius: 14px; }
+  .logo3d { border-radius: 14px !important; transform: perspective(260px) rotateX(9deg) rotateY(-9deg); transform-origin: 50% 60%;
+    filter: drop-shadow(0 1px 0 #8a4a26) drop-shadow(0 2px 0 #74391c) drop-shadow(0 3px 0 #5e2d16) drop-shadow(0 6px 5px rgba(0,0,0,.26)) drop-shadow(0 12px 12px rgba(0,0,0,.16)); image-rendering: auto; }
+  .logo3d-wrap::after { content: ""; position: absolute; inset: 2px 4px 45% 4px; border-radius: 12px 12px 40% 40%; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0)); transform: perspective(260px) rotateX(9deg) rotateY(-9deg); mix-blend-mode: screen; }
+  @media (min-width: 901px) { #top-bar #logo { width: 62px; height: 62px; margin: -9px 0; position: relative; z-index: 2; } } /* Karl 21:48 bigger 3D logo; overlaps the bar edges so the bar (and the plan below) keeps its height */
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=vfb27184"></script>
+<script src="app.js?v=veeed02f"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
