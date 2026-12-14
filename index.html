@@ -41,7 +41,7 @@
 <script>window.__MC_GATE = {"baked": [{"salt": "0e83bc82e23263f93e76ebb5f1fe75cc", "hash": "a5108426e6c17ffebb9aa6228ed2863c76f6b2b54480e0b3ac56e51f66d98909"}]}; try { var lv = JSON.parse(window.__MC_LIVEPASS || "null"); if (lv && lv.salt && lv.hash) window.__MC_GATE.baked.push({ salt: String(lv.salt), hash: String(lv.hash) }); } catch (e) { /* ignore */ }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v26d1615">
+<meta name="app-version" content="v79dd572">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -257,6 +257,40 @@
   @media (max-width: 899px) { html:has(#job-split[data-on="1"]) { scroll-padding-top: calc(35vh + 24px); } html:has(#job-split[data-on="1"][data-mini="slim"]) { scroll-padding-top: 76px; } }
   @media (max-width: 899px) { #job-split[data-on="1"] #plan-draw-box { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #plan-draw-box > div { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } #job-split[data-on="1"] #sticky-area #plan-svg { max-height: 100% !important; height: 100% !important; min-height: 0; } #job-split[data-on="1"] #plan-canvas { overflow: hidden; } }
   @media (max-width: 599px) { body:has(#tab-tip) #sticky-area #plan-svg { max-height: min(50vh, 460px) !important; } body:has(#tab-tip) #plan-canvas { justify-content: flex-start !important; } }
+  /* phone360 (decision 107, Dummy User r86, 360x640): on a short phone (a) the pinned mini plan on Walls / Units / Colours never gets less than 286 px, so the plan keeps about 170 px and its pins stay apart (35vh was 224 px: the plan shrank to a 100 px blob with S / W / Sw piled up); (b) the Plan tab's plan block is capped to the room left between the hint bar and the tab bar and the page's spare bottom padding goes, so the Plan tab does not scroll at all and nothing can slide the Plan | Wall toggle, the pen and the full screen button under the toolbar / hint bar (it keeps its padding while the Key is open, so the Key list can still be scrolled to). Desktop and tall phones are untouched. */
+  #auto-phone-row { display: none; }
+  @media (max-width: 599px), (max-height: 500px) and (orientation: landscape) { #auto-phone-row { display: flex; margin: 0 0 8px; } }
+  body:has(#unit-sheet) #auto-phone-row, body:has(#unit-side) #auto-phone-row { display: none !important; } /* decision 147: while a unit's sheet is open the 3D tab gives the Auto design row's height back to the sheet (doorsheet 375x667: Doors and drawers on show without Expand) */ /* phone360: Auto design row on the 3D and Help tabs (phones, upright and on their side) */
+  /* phone360 (decision 107): a phone on its side (844x390) - Auto design sat 1 px from the corner of the Plan | 3D control; it now starts 10 px to the right of it */
+  @media (max-height: 500px) and (orientation: landscape) { #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools #autodesign-btn { margin-left: 10px; } }
+  /* phone360 (decision 107, Checker v26d1615: Finishes at 532 wide ran 154 px past the edge): between a small phone and a laptop the toolbar wraps onto a second row instead of pushing the page sideways; below 600 wide and above 1000 it is unchanged */
+  @media (min-width: 600px) and (max-width: 1000px), (min-width: 480px) and (max-width: 1000px) and (min-aspect-ratio: 1/1) { #top-bar { flex-wrap: wrap; row-gap: 4px; } }
+  @media (max-width: 599px) and (min-height: 600px) {
+    #job-split[data-on="1"]:not([data-mini="slim"]):not([data-tab="job"]) > #measure-block { height: max(35vh, 286px); }
+    html:has(#job-split[data-on="1"]:not([data-mini="slim"]):not([data-tab="job"])) { scroll-padding-top: calc(max(35vh, 286px) + 24px); }
+    #job-split[data-on="0"][data-tab="plan"] #plan-canvas { min-height: min(58vh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--strip-h, 0px) - var(--top-h, 0px) - var(--tip-h, 0px) - 204px)) !important; }
+    body:has(#tab-tip) #job-split[data-on="0"][data-tab="plan"] #sticky-area #plan-svg { max-height: min(50vh, 460px, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--strip-h, 0px) - var(--top-h, 0px) - var(--tip-h, 0px) - 204px)) !important; }
+    html:has(#job-split[data-on="0"][data-tab="plan"]):not(:has(#plan-key[open])):not(:has(#walldraw)):not(:has(#nudge-bar)) { --page-bottom: 0px !important; } /* decision 143: not while drawing walls (drawbar: the wall list must clear the tab bar); decision 149: nor while the Move / Put buttons are open (placeui: the step field sat under the tab bar); decision 153: a size card alone no longer counts (pentrap 390) */
+    html:has(#job-split[data-on="0"][data-tab="plan"]):not(:has(#plan-key[open])):not(:has(#walldraw)):not(:has(#nudge-bar)) body { padding-bottom: 0 !important; }
+  }
+
+  /* phone360 (decision 107, Dummy User p390b-05/06): while a door, window, boiler or socket is being moved on a phone, the Move / Put / Step buttons sit in a drawer above the tab bar (scrolls if it must) and the pinned plan keeps about 40% of the screen, instead of the buttons filling the pinned box and squashing the drawing to a sliver */
+  @media (max-width: 599px) and (min-height: 600px) {
+    #job-split[data-on="1"] { --nb-top: calc(env(safe-area-inset-top) + var(--strip-h, 0px) + var(--top-h, 0px) + var(--tip-h, 0px) + 14px); --nb-h: min(calc(46vh + 60px), calc(100dvh - var(--nb-top) - 77px - 150px - env(safe-area-inset-bottom))); }
+    #job-split[data-on="1"]:not([data-mini="slim"]):not([data-tab="job"]) > #measure-block:is(:has(#nudge-bar), :has(#measure-pop)) { height: var(--nb-h); overflow: hidden; }
+    #job-split[data-on="1"] #sticky-area:is(:has(#nudge-bar), :has(#measure-pop)) #plan-canvas, #job-split[data-on="1"] #plan-canvas:has(~ #nudge-bar) { flex: 1 1 auto !important; height: auto !important; min-height: 0; }
+    #job-split[data-on="1"] #sticky-area:is(:has(#nudge-bar), :has(#measure-pop)) { flex: 1 1 auto; min-height: 0; }
+    #job-split[data-on="1"]:not([data-tab="job"]) #measure-pop { position: fixed !important; left: 8px !important; right: 8px !important; top: auto !important; bottom: calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom) + 6px) !important; width: auto !important; max-width: none !important; transform: none !important; max-height: calc(100dvh - var(--nb-top) - var(--nb-h) - 77px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; z-index: 60; } /* the size card is the same drawer: it no longer sits over the drawing */
+    #job-split[data-on="1"][data-tab="units"] #measure-pop { max-height: min(150px, calc(100dvh - var(--nb-top) - var(--nb-h) - 77px)); }
+    #job-split[data-on="1"][data-tab="units"] { --nb-h: max(35vh, 286px); } /* Units: the plan keeps its normal size so "Fill this wall for me" stays the first thing under it; the drawer is a short strip */
+    #job-split[data-on="1"][data-tab="units"] #sticky-area > #nudge-bar { max-height: min(150px, calc(100dvh - var(--nb-top) - var(--nb-h) - 77px)) !important; }
+    #job-split[data-on="1"]:has(#measure-pop) #sticky-area > #nudge-bar { display: none !important; } /* decision 142: only in the split (pinned plan) tabs; the open size card already has Move and Step: no second set */
+    #job-split[data-on="1"] #sticky-area > #nudge-bar { position: fixed !important; left: 8px; right: 8px; bottom: calc(var(--tabs-h, 65px) + env(safe-area-inset-bottom) + 6px); z-index: 60; width: auto !important; max-width: none !important; margin: 0 !important; box-sizing: border-box; max-height: calc(100dvh - var(--nb-top) - var(--nb-h) - 77px); overflow-y: auto; overscroll-behavior: contain; padding: 8px 10px !important; gap: 6px !important; background: #FBF7EE; border: 1px solid rgba(66,65,65,.2); border-radius: 14px; box-shadow: 0 -4px 16px rgba(0,0,0,.18); }
+    #job-split[data-on="1"] #nudge-bar #place-btns { flex-wrap: nowrap !important; overflow-x: auto; }
+    #job-split[data-on="1"] #nudge-bar #place-btns button { flex: 0 0 auto !important; }
+  }
+  /* decision 143: the 3D zoom stack (phone360 wraps it to a full-width two-row block on phones) only takes taps on its own buttons; its empty area lets taps through to the 3D picture and the View buttons */
+  #zoom-stack-3d { pointer-events: none; } #zoom-stack-3d > * { pointer-events: auto; }
   @media (max-height: 500px) and (orientation: landscape) and (min-aspect-ratio: 8/5) { #tab-tip { display: none !important; } }
   /* Checker 9 Dec (844x390): a landscape phone puts the live plan beside the tools, full height, not in a 35vh strip */
   @media (max-width: 899px) and (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) {
@@ -351,7 +385,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v26d1615"></script>
+<script src="app.js?v=v79dd572"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
