@@ -41,7 +41,7 @@
 <script>window.__MC_GATE = {"baked": [{"salt": "0e83bc82e23263f93e76ebb5f1fe75cc", "hash": "a5108426e6c17ffebb9aa6228ed2863c76f6b2b54480e0b3ac56e51f66d98909"}]}; try { var lv = JSON.parse(window.__MC_LIVEPASS || "null"); if (lv && lv.salt && lv.hash) window.__MC_GATE.baked.push({ salt: String(lv.salt), hash: String(lv.hash) }); } catch (e) { /* ignore */ }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v30b4138">
+<meta name="app-version" content="v26d1615">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -192,7 +192,7 @@
   }
   @media (max-width: 899px) {
     #job-split[data-on="1"] { display: block; }
-    #job-split[data-on="1"] > #measure-block { position: sticky; top: calc(env(safe-area-inset-top) + var(--strip-h, 0px) + var(--top-h, 0px)); /* Karl 13:01 shell: under the pinned toolbar */ z-index: 6; height: 35vh; display: flex; flex-direction: column; overflow: hidden; background: #FBF7EE; border-bottom: 1px solid rgba(66,65,65,.15); }
+    #job-split[data-on="1"] > #measure-block { position: sticky; top: calc(env(safe-area-inset-top) + var(--strip-h, 0px) + var(--top-h, 0px) + var(--tip-h, 0px)); /* phone-fix N6: under the pinned hint bar */ /* Karl 13:01 shell: under the pinned toolbar */ z-index: 6; height: 35vh; display: flex; flex-direction: column; overflow: hidden; background: #FBF7EE; border-bottom: 1px solid rgba(66,65,65,.15); }
     #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: 52px; }
     #job-split[data-on="1"][data-mini="slim"] #sticky-area, #job-split[data-on="1"][data-mini="slim"] #live-3d { visibility: hidden; }
     #job-split[data-on="1"] #sticky-area { flex: 1 1 auto; min-height: 0; position: relative !important; top: 0 !important; display: flex; flex-direction: column; }
@@ -242,7 +242,14 @@
     #job-split[data-on="0"] #plan-tools #sketch-btn { padding: 0 14px !important; }
     #job-split[data-on="0"] #plan-tools #sketch-btn svg { display: none; }
     #job-split[data-on="0"] #plan-tools [role=radiogroup] button, #job-split[data-on="0"] #plan-tools [role=group] button { padding-left: 10px !important; padding-right: 10px !important; min-width: 0 !important; }
-    #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools { display: none !important; }
+    /* phone-fix X8 (decision 97): on Walls and Units the other plan tools stay hidden, but Auto design stays in the tool row so it is always in the same place as on Plan */
+    #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools > :not(#autodesign-btn) { display: none !important; }
+    #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools { padding-right: 0 !important; overflow: visible !important; }
+    #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools #autodesign-btn { margin-left: 10px; padding: 0 10px !important; }
+    /* decision 101 (X8 at 360 wide): the Plan | 3D control and Smaller leave no room beside it, so Auto design takes its own row under them, 8+ px clear of every other button; 390 and wider are unchanged */
+    @media (max-width: 380px) { #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools { top: 64px !important; padding-left: 0 !important; }
+      #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools #autodesign-btn { margin-left: 0; }
+      #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-canvas { padding-top: 116px !important; } }
   }
   /* phone Job tab: the mini-plan scrolls away with the page, so it never covers the Save / Share message */
   @media (max-width: 899px) { #job-split[data-on="1"][data-tab="job"] > #measure-block { position: relative; top: 0; /* not pinned on Job: no 54 px offset onto the example note (Save a copy) */ } }
@@ -344,7 +351,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v30b4138"></script>
+<script src="app.js?v=v26d1615"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
