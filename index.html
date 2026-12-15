@@ -41,7 +41,7 @@
 <script>window.__MC_GATE = {"baked": [{"salt": "0e83bc82e23263f93e76ebb5f1fe75cc", "hash": "a5108426e6c17ffebb9aa6228ed2863c76f6b2b54480e0b3ac56e51f66d98909"}]}; try { var lv = JSON.parse(window.__MC_LIVEPASS || "null"); if (lv && lv.salt && lv.hash) window.__MC_GATE.baked.push({ salt: String(lv.salt), hash: String(lv.hash) }); } catch (e) { /* ignore */ }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v79dd572">
+<meta name="app-version" content="v549c6cc">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -247,7 +247,8 @@
     #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools { padding-right: 0 !important; overflow: visible !important; }
     #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools #autodesign-btn { margin-left: 10px; padding: 0 10px !important; }
     /* decision 101 (X8 at 360 wide): the Plan | 3D control and Smaller leave no room beside it, so Auto design takes its own row under them, 8+ px clear of every other button; 390 and wider are unchanged */
-    @media (max-width: 380px) { #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools { top: 64px !important; padding-left: 0 !important; }
+    /* decision 178 follow-up (par97 phone360): "Hide drawing" is wider than the old arrow, so up to 439 px Auto design takes its own row too */
+    @media (max-width: 439px) { #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools { top: 64px !important; padding-left: 0 !important; }
       #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools #autodesign-btn { margin-left: 0; }
       #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-canvas { padding-top: 116px !important; } }
   }
@@ -301,7 +302,7 @@
     #job-split[data-on="1"] #live-mini { display: none !important; }
     #job-split[data-on="1"][data-mini="slim"] #sticky-area, #job-split[data-on="1"][data-mini="slim"] #live-3d { visibility: visible; }
     #job-split[data-on="1"] #plan-canvas { padding-top: 48px; }
-    html:has(#job-split[data-on="1"]) { scroll-padding-top: 8px !important; }
+    html:has(#job-split[data-on="1"]) { scroll-padding-top: calc(var(--top-h, 48px) + 8px) !important; } /* decision 196 (14 Dec 2026): on a phone on its side the top bar sits over the tools column, so a box scrolled or jumped to (keypad up) lands below it, not under Save */
   }
   /* Checker 9 Dec: a phone on its side: the plan uses the height, and with a measure card open the plan sits on the left beside it (card on the right) */
   /* 19:18: a unit pop-up on a phone on its side covered Notes pen / Done marking up: the plan tools stay on top of it, the pen button as an icon */
@@ -385,7 +386,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v79dd572"></script>
+<script src="app.js?v=v549c6cc"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
