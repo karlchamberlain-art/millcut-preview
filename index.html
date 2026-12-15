@@ -41,7 +41,7 @@
 <script>window.__MC_GATE = {"baked": [{"salt": "0e83bc82e23263f93e76ebb5f1fe75cc", "hash": "a5108426e6c17ffebb9aa6228ed2863c76f6b2b54480e0b3ac56e51f66d98909"}]}; try { var lv = JSON.parse(window.__MC_LIVEPASS || "null"); if (lv && lv.salt && lv.hash) window.__MC_GATE.baked.push({ salt: String(lv.salt), hash: String(lv.hash) }); } catch (e) { /* ignore */ }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v549c6cc">
+<meta name="app-version" content="v4b69cb1">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -155,7 +155,7 @@
   body { padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
   body.plan-full { overflow: hidden; }
   html[data-kbtiny="1"] #top-bar { position: static !important; }
-  @media (orientation: landscape) { html[data-kbtiny="1"] input[id^="len-"] { max-width: 46vw !important; } } /* the keypad dock sits beside the box, not over it */
+  @media (orientation: landscape) { html[data-kbtiny="1"] input[id^="len-"] { max-width: min(46vw, 120px) !important; } } /* batch88c (par98 wdkb 667x375): with the two-across tab rail (fault 9) the box is held to 120 px so the dock still fits beside it */ /* the keypad dock sits beside the box, not over it */
   @media (orientation: landscape) { html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block { position: sticky !important; top: 0 !important; height: calc(var(--kb-bot, 150px) - 4px) !important; } html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block #live-bar, html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block #plan-tools { display: none !important; } html[data-kbtiny="1"] #job-split[data-on="1"] > #measure-block #plan-canvas { padding-top: 0 !important; } } /* the plan uses the whole height above the keypad */
   html[data-kbdock="1"] body, html[data-kbdock="1"] #tools-scroll { padding-bottom: 70vh !important; } /* eyeshot 17:10 (667x375): room to scroll the length box up above the Go to wall dock */
   body.plan-full #tab-bar { display: none; }
@@ -263,7 +263,7 @@
   @media (max-width: 599px), (max-height: 500px) and (orientation: landscape) { #auto-phone-row { display: flex; margin: 0 0 8px; } }
   body:has(#unit-sheet) #auto-phone-row, body:has(#unit-side) #auto-phone-row { display: none !important; } /* decision 147: while a unit's sheet is open the 3D tab gives the Auto design row's height back to the sheet (doorsheet 375x667: Doors and drawers on show without Expand) */ /* phone360: Auto design row on the 3D and Help tabs (phones, upright and on their side) */
   /* phone360 (decision 107): a phone on its side (844x390) - Auto design sat 1 px from the corner of the Plan | 3D control; it now starts 10 px to the right of it */
-  @media (max-height: 500px) and (orientation: landscape) { #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools #autodesign-btn { margin-left: 10px; } }
+  @media (max-height: 500px) and (orientation: landscape) { #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools #autodesign-btn { margin-left: 10px; margin-top: 12px; /* batch88c par98 x8phone: 8 px clear of the Plan | 3D bar above it */ } }
   /* phone360 (decision 107, Checker v26d1615: Finishes at 532 wide ran 154 px past the edge): between a small phone and a laptop the toolbar wraps onto a second row instead of pushing the page sideways; below 600 wide and above 1000 it is unchanged */
   @media (min-width: 600px) and (max-width: 1000px), (min-width: 480px) and (max-width: 1000px) and (min-aspect-ratio: 1/1) { #top-bar { flex-wrap: wrap; row-gap: 4px; } }
   @media (max-width: 599px) and (min-height: 600px) {
@@ -290,6 +290,13 @@
     #job-split[data-on="1"] #nudge-bar #place-btns { flex-wrap: nowrap !important; overflow-x: auto; }
     #job-split[data-on="1"] #nudge-bar #place-btns button { flex: 0 0 auto !important; }
   }
+  /* batch88c (par98 phonenudge, Karl's phone): on a tall phone (800 px or more) the drawing gets more of the screen. Walls: the pinned box is 16 px taller while the move drawer is open (the drawer's max-height follows --nb-h, so it shrinks by the same 16 px and still scrolls); Units: the plan box is 40 px taller (35vh + 40 px, never under 25vh + 125 px so a 360x800 phone also keeps 25%) in both states so it does not jump when an item is selected, and Fill this wall for me stays the first thing under it. 360x640 and shorter phones are unchanged. */
+  @media (max-width: 599px) and (min-height: 800px) {
+    #job-split[data-on="1"] { --nb-h: min(calc(46vh + 76px), calc(100dvh - var(--nb-top) - 77px - 150px - env(safe-area-inset-bottom))); }
+    #job-split[data-on="1"][data-tab="units"] { --nb-h: max(calc(35vh + 40px), calc(25vh + 125px)); }
+    #job-split[data-on="1"][data-tab="units"]:not([data-mini="slim"]) > #measure-block { height: max(calc(35vh + 40px), calc(25vh + 125px)); }
+    html:has(#job-split[data-on="1"][data-tab="units"]:not([data-mini="slim"])) { scroll-padding-top: calc(max(calc(35vh + 40px), calc(25vh + 125px)) + 24px); }
+  }
   /* decision 143: the 3D zoom stack (phone360 wraps it to a full-width two-row block on phones) only takes taps on its own buttons; its empty area lets taps through to the 3D picture and the View buttons */
   #zoom-stack-3d { pointer-events: none; } #zoom-stack-3d > * { pointer-events: auto; }
   @media (max-height: 500px) and (orientation: landscape) and (min-aspect-ratio: 8/5) { #tab-tip { display: none !important; } }
@@ -297,8 +304,8 @@
   @media (max-width: 899px) and (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) {
     #job-split[data-on="1"] { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 8px; align-items: start; }
     #job-split[data-on="1"] > * { grid-column: 2; }
-    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: calc(var(--strip-h, 0px) + var(--top-h, 0px)); height: calc(100vh - 72px); border-bottom: none; }
-    #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: calc(100vh - 72px); }
+    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: calc(var(--strip-h, 0px) + var(--top-h, 0px)); height: calc(100vh - 66px); /* batch88c: 6 px more for the plan (land: at least 200 px) now that Auto design sits 12 px lower for x8phone; the box still ends 10 px above the screen edge */ border-bottom: none; }
+    #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: calc(100vh - 66px); }
     #job-split[data-on="1"] #live-mini { display: none !important; }
     #job-split[data-on="1"][data-mini="slim"] #sticky-area, #job-split[data-on="1"][data-mini="slim"] #live-3d { visibility: visible; }
     #job-split[data-on="1"] #plan-canvas { padding-top: 48px; }
@@ -382,11 +389,56 @@
   @media (min-width: 901px) { #top-bar #logo { width: 62px; height: 62px; margin: -9px 0; position: relative; z-index: 2; } }
   /* Checker veeed02f (13 Dec): the 3D logo's copper edge and shadow reached into the top of the "What to do here" bar; the bar now starts clear of it */
   @media (min-width: 901px) { #tab-tip { margin-top: 18px !important; } } /* Karl 21:48 bigger 3D logo; overlaps the bar edges so the bar (and the plan below) keeps its height */
+  /* ===== batch88c (15 Dec 2026, Checker + Dummy User on v549c6cc) ===== */
+  /* fault 1: on a phone the tip bar always has its × (Hide tips); with More open the full words show */
+  @media (max-width: 599px) {
+    #tab-tip #tip-hide { display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 auto; min-width: 44px; min-height: 44px !important; padding: 0 !important; font-size: 22px !important; }
+    #tab-tip #tip-hide .hide-long { display: none; } #tab-tip #tip-hide .hide-short { display: inline; }
+    #tab-tip[data-more="1"] #tip-hide { padding: 0 10px !important; font-size: 15px !important; } #tab-tip[data-more="1"] #tip-hide .hide-long { display: inline; } #tab-tip[data-more="1"] #tip-hide .hide-short { display: none; }
+  }
+  #tip-hide .hide-short { display: none; }
+  #tab-tip[data-toast-cover="1"] { visibility: hidden; } /* batch88c: a message stands in the tip bar's place for a few seconds */
+  /* faults 3: a phone upright, Plan tab: the drawing stops above the tab bar with room for + Add, which floats just above the tab bar (never under it) */
+  @media (max-width: 599px) and (min-height: 600px) {
+    html:has(#job-split) body #job-split[data-on="0"][data-tab="plan"] #sticky-area #plan-svg { max-height: min(50vh, 460px, calc(100dvh - var(--svg-top, 300px) - var(--tabs-h) - env(safe-area-inset-bottom) - 68px)) !important; }
+    #job-split[data-on="0"][data-tab="plan"] #add-btn { position: fixed !important; right: 12px !important; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom) + 8px) !important; z-index: 40 !important; }
+    #job-split[data-on="0"][data-tab="plan"]:has(#measure-pop) #add-btn { display: none !important; } /* batch88c (par98 placebtns): while a sizes pop-up is open the floating + Add steps aside so it never sits on the pop-up's Step buttons; Done brings it back */
+  }
+  /* fault 4: a phone on its side, Plan tab: the drawing fits the height left under the tools, + Add floats in the bottom right corner, and the tour offer (also in Help) gives its row back */
+  @media (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) {
+    html:has(#job-split) body #job-split[data-on="0"][data-tab="plan"] #sticky-area svg.plan-view#plan-svg { max-height: max(96px, calc(100dvh - var(--svg-top, 200px) - env(safe-area-inset-bottom) - 10px)) !important; }
+    #job-split[data-on="0"][data-tab="plan"] #add-btn { position: fixed !important; right: calc(12px + env(safe-area-inset-right)) !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; z-index: 40 !important; }
+    #job-split[data-on="0"][data-tab="plan"]:has(#measure-pop) #add-btn { display: none !important; } /* batch88c (par98 placebtns): while a sizes pop-up is open the floating + Add steps aside so it never sits on the pop-up's Step buttons; Done brings it back */
+    body:has(#job-split[data-tab="plan"]) #tour-offer { display: none !important; }
+  }
+  /* fault 5: a phone on its side, Walls / Units / Finishes: the tools go on their own row under Plan | 3D (they were squeezed beside it and ran under the panel), the pen is an icon */
+  @media (max-width: 899px) and (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) {
+    #job-split[data-on="1"] #plan-tools { top: 50px !important; padding-left: 0 !important; padding-right: 0 !important; }
+    #job-split[data-on="1"] #plan-canvas { padding-top: calc(var(--tools-h, 44px) + 58px) !important; }
+    #job-split[data-on="1"] #plan-tools #draw-btn .btn-label { display: none !important; } #job-split[data-on="1"] #plan-tools #draw-btn { padding: 0 !important; width: 44px !important; justify-content: center; }
+    #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools #autodesign-btn { margin-left: 0 !important; }
+  }
+  /* fault 9: a very short phone on its side (Galaxy S9+ 658x320 with the TEST COPY strip): seven tabs can't each be 44 px in one column, so the rail goes two across, every tab at least 46 px tall */
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (min-height: 200px) and (max-height: 359px) {
+    :root { --rail-w: 108px; }
+    #tab-bar { display: grid !important; grid-template-columns: 1fr 1fr; grid-auto-rows: 48px; align-content: center; gap: 4px !important; }
+    #tab-bar button { min-height: 48px !important; height: 48px !important; font-size: 11px !important; padding: 0 !important; }
+    #tab-bar button svg { width: 18px !important; height: 18px !important; }
+  }
+  /* (l): a phone upright, Walls / Units / Finishes: a message sits on the bottom of the pinned plan, never over the wall card buttons */
+  @media (max-width: 599px) and (min-height: 600px) {
+    html:has(#job-split[data-on="1"]:not([data-mini="slim"]):not([data-tab="job"])) #plan-toast { top: calc(env(safe-area-inset-top) + var(--strip-h, 0px) + var(--top-h, 0px) + var(--tip-h, 0px) + max(35vh, 286px) - 6px) !important; bottom: auto !important; transform: translateY(-100%); }
+  }
+  /* (o): keypad up on an upright phone: the bottom tab bar steps aside (nothing else moves) */
+  @media (max-aspect-ratio: 1/1) { html[data-kbup="1"] #tab-bar { display: none !important; } }
+  /* fault 4 follow-up: on its side the Plan tab drawing starts under the tools (not centred in a tall box), so --svg-top is steady */
+  @media (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) { #job-split[data-on="0"][data-tab="plan"] #plan-canvas { justify-content: flex-start !important; min-height: 0 !important; } }
+/* batch88c (i): the camera mark on the one laptop Make picture button sits in CSS, so the button reads "Make picture" */ .pic-cam::before{content:"\1F4F7\00a0"}
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v549c6cc"></script>
+<script src="app.js?v=v4b69cb1"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -475,7 +527,7 @@
     var r = s.getBoundingClientRect(); if (r.width <= 0) return;
     var top = r.top + (getComputedStyle(document.getElementById("sticky-area") || s).position === "sticky" ? 0 : window.scrollY);
     var bot = window.innerHeight; var tb = document.getElementById("tab-bar"); if (tb) { var tq = tb.getBoundingClientRect(); if (tq.height > 0 && tq.width > window.innerWidth / 2 && tq.top > top) bot = tq.top; }
-    var mh = Math.max(160, Math.floor(bot - top - 4));
+    var mh = Math.max(110, Math.floor(bot - top - 4)); /* batch88c fault 4: 160 was taller than the room left on a 320 px tall phone on its side (Galaxy S9+), so the plan ran off the bottom */
     if (s.getAttribute("data-landfit") !== String(mh) || s.style.maxHeight !== mh + "px") { s.style.setProperty("max-height", mh + "px", "important"); s.setAttribute("data-landfit", String(mh)); }
   };
   window.addEventListener("resize", landFit); setInterval(landFit, 300); document.addEventListener("click", function () { setTimeout(landFit, 50); setTimeout(landFit, 400); });
