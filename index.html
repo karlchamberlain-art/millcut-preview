@@ -39,9 +39,21 @@
 </script>
 
 <script>window.__MC_GATE = {"baked": [{"salt": "0e83bc82e23263f93e76ebb5f1fe75cc", "hash": "a5108426e6c17ffebb9aa6228ed2863c76f6b2b54480e0b3ac56e51f66d98909"}]}; try { var lv = JSON.parse(window.__MC_LIVEPASS || "null"); if (lv && lv.salt && lv.hash) window.__MC_GATE.baked.push({ salt: String(lv.salt), hash: String(lv.hash) }); } catch (e) { /* ignore */ }</script>
+<script>
+/* batch96 (pricejob sideways flake under load, 17 Dec 2026; rule 34 decision): a phone-sized app opens at the top after a reload, not part way down. Under load Chrome put the page at the bottom (scrollY 102) just after a reload on sideways phones, then left it at 50-62, so the sticky top bar covered the Price job button. Turn off the browser's scroll restore, and if the page is still scrolled straight after load, go to the top once (load and the next two frames only). Only until the first touch, click, key or wheel, so later in-app scrolls (scrollIntoView, tab taps) are never undone. Shared links and #/trade carry the design or route in the hash and do not rely on a scroll position. */
+(function () {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  var used = false, stop = function () { used = true; };
+  ["touchstart", "pointerdown", "mousedown", "keydown", "wheel"].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true, capture: true }); });
+  var top = function () { if (!used && window.scrollY > 0) window.scrollTo(0, 0); };
+  var after = function () { top(); requestAnimationFrame(function () { top(); requestAnimationFrame(top); }); /* once, straight after load only: later in-app scrolls (e.g. the Add tray lifting the plan above it) must stay */ };
+  if (document.readyState === "complete") after(); else window.addEventListener("load", after);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) after(); });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v42c5708">
+<meta name="app-version" content="v64022c9">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -262,6 +274,8 @@
       #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-canvas { padding-top: 116px !important; } }
   }
   /* phone Job tab: the mini-plan scrolls away with the page, so it never covers the Save / Share message */
+  /* batch96 (Karl screenshot 17 Dec 2026 07:36, test copy vbb8c093: Job tab plan on an upright phone drawn as a ~100 px blob with S / W / R piled up). Cause: on phones up to 439 px Auto design takes its own row, so #plan-canvas starts 116 px down, while the Job mini-view stayed 35vh (phone360 decision 107 raised the other tabs' mini-view but left Job out). The short, wide box made the SVG scale to its height (pxk 0.26 at 390, 0.14 at 360), and the small scale grew the margins, so the room shrank to 79 px (390) / 28 px (360). Rule 34 decision: on the Job tab of an upright phone the mini-view is not pinned, so it may be taller; its height follows the screen width, 100vw + 70 px (390 -> 460, 360 -> 430), which gives the drawing the same size as the Plan tab at every width from 320 to 430 and keeps it to about two thirds of a 640 px screen. Only while the plan shows (:has on the shown #sticky-area; :has is Safari 15.4+, so iOS 16 is covered): the Job 3D view and Hide plan keep their old size. Never height:auto - the 3D preview is height 100%, collapses, and flips back to Plan. */
+  @media (max-width: 599px) and (orientation: portrait) { #job-split[data-on="1"][data-tab="job"]:not([data-mini="slim"]) > #measure-block:has(> #sticky-area:not([hidden])) { height: clamp(286px, calc(100vw + 70px), 600px); } }
   @media (max-width: 899px) { #job-split[data-on="1"][data-tab="job"] > #measure-block { position: relative; top: 0; /* not pinned on Job: no 54 px offset onto the example note (Save a copy) */ } }
   @media (max-width: 599px) and (orientation: portrait) { #job-split[data-on="1"]:not([data-tab="job"]) > #measure-block { box-shadow: 0 1px 0 rgba(60,40,20,.28), 0 7px 8px -6px rgba(60,40,20,.38); } } /* batch88d (c) (Checker v4b69cb1, 390/360 portrait, keypad up): a line scrolling under the pinned bars now reads as scrolling under a bar (a clear edge), not as a heading cut in half. No layout change. */
   /* the pinned mini-view never covers the box you are typing in */
@@ -451,7 +465,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=v42c5708"></script>
+<script src="app.js?v=v64022c9"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
