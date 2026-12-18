@@ -53,9 +53,9 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v16ecde2">
+<meta name="app-version" content="v269177c">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
-<meta name="theme-color" content="#A35D30">
+<meta name="theme-color" content="#0F5C4E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Millcut TEST">
@@ -121,6 +121,7 @@
     #tab-bar button[aria-selected="true"] svg { color: #1F1D1C; }
     #tab-bar button:focus-visible { outline-color: #fff; box-shadow: 0 0 0 5px #000; }
   }
+  @media (max-width: 350px) { #tab-bar { gap: 1px !important; padding-left: 2px !important; padding-right: 2px !important; } #tab-bar button { font-size: 9px !important; padding: 0 !important; } }
   @media (prefers-contrast: more) {
     #tab-bar button { border-width: 3px; }
     #tab-bar button[aria-selected="true"] { outline: 3px solid #000; outline-offset: -6px; }
@@ -489,14 +490,345 @@
   @media (min-width: 900px) and (max-height: 960px) { #units-elevation svg { max-height: min(33vh, 300px) !important; } }
   /* #6 320 px Plan tip: "Laid out." was squeezed to 18 px wide beside More; on the narrowest phones the tip takes its own full row above the buttons */
   @media (max-width: 340px) { #tab-tip { flex-wrap: wrap !important; } #tab-tip .tip-short { flex: 1 1 100% !important; } }
+  /* Checker #11 (18 Dec 2026): when the pinned mini-plan folds to its slim strip, #mini-spacer takes the lost height in the SAME style change
+     (CSS, driven by data-mini), so the page never gets shorter for a moment. Before, the spacer was sized a layout later by script, and on WebKit
+     near the bottom of the Units list the page was clamped shorter in between, so the last unit row dropped under the bottom tab bar. */
+  @media (max-width: 599px) {
+    #job-split[data-on="1"][data-mini="slim"][data-tab="walls"] > #mini-spacer, #job-split[data-on="1"][data-mini="slim"][data-tab="units"] > #mini-spacer { display: block !important; height: var(--mini-gap, 0px); }
+  }
+  /* DU #21 (18 Dec 2026, phone Walls): with a window/door selected from the plan, the size card ("Window on wall A") was capped at about 150-160 px,
+     so From left / Off floor and the Move left / Move right buttons were below its fold, cut off by the bottom tab bar. While that card is open on Walls,
+     the pinned plan gives up height (never below a 150 px drawing) so the whole card fits above the tab bar. */
+  @media (max-width: 599px) and (min-height: 600px) {
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) { --nb-h: min(calc(46vh + 60px), max(150px, calc(100dvh - var(--nb-top) - 77px - 380px - env(safe-area-inset-bottom)))); }
+  }
+  @media (max-width: 599px) and (min-height: 800px) {
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) { --nb-h: min(calc(46vh + 76px), max(200px, calc(100dvh - var(--nb-top) - 77px - 380px - env(safe-area-inset-bottom)))); }
+  }
+  /* DU #21 follow-up (18 Dec 2026, eye-check): at 360x640 with the size card open on Walls the plan drawing was squeezed to about 26 px,
+     because the Plan/3D row and Auto design row above it kept their height. While the card is open on a short phone, those two rows step aside
+     so the drawing keeps a readable height; Done brings them back. The card itself ends above the bottom tab bar and scrolls inside. */
+  @media (max-width: 599px) and (min-height: 600px) and (max-height: 740px) {
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #live-bar,
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #plan-tools { display: none !important; }
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #plan-canvas { padding-top: 4px !important; }
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #sticky-area > #measure-pop { padding-bottom: 6px !important; }
+    /* and the card is tightened a little (smaller gaps, 40 px fields) so its Step row ends inside the card, above the tab bar */
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #sticky-area > #measure-pop { padding-top: 6px !important; }
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #measure-pop > div { margin-top: 4px !important; }
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #measure-pop #pop-title { margin-bottom: 0 !important; }
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #measure-pop label { gap: 1px !important; }
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #measure-pop input, #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #measure-pop select { height: 40px !important; min-height: 40px !important; }
+    #job-split[data-on="1"][data-tab="walls"]:has(#measure-pop) #measure-pop > div:nth-of-type(2) { row-gap: 4px !important; }
+  /* WebKit keeps the pinned plan folded (slim) when you come back to Walls with the size card open, which hid the drawing.
+     While the size card is open on Walls the pinned plan shows open, so the window / door being moved stays in view. */
+  @media (max-width: 599px) and (min-height: 600px) {
+    #job-split[data-on="1"][data-tab="walls"][data-mini="slim"]:has(#measure-pop) > #measure-block { height: var(--nb-h) !important; }
+    #job-split[data-on="1"][data-tab="walls"][data-mini="slim"]:has(#measure-pop) #sticky-area { visibility: visible !important; }
+    #job-split[data-on="1"][data-tab="walls"][data-mini="slim"]:has(#measure-pop) > #mini-spacer { display: none !important; height: 0 !important; }
+  }
+  }
   /* DU #29, #32, #26 (18 Dec 2026): while a phone keypad is up, the tip bar and the message step aside so the box being typed in and the buttons round it stay clear */
   @media (max-width: 600px) { html[data-kbup="1"] #tab-tip, html[data-kbdock="1"] #tab-tip { display: none !important; } }
   @media (max-width: 600px) { html[data-kbup="1"] #plan-toast, html[data-kbdock="1"] #plan-toast { display: none !important; } } /* phones upright only: a phone on its side keeps its refusal message (checkerui) */
+  /* DU #2, #11 and Checker #11 (18 Dec 2026): on a phone, anything scrolled or jumped to (the + Door / + Boiler row, Alcove / Recess, Add unit, unit rows)
+     stops below the pinned stack: top bar + tip bar + pinned Plan/3D row. --mc-stack is kept at that stack's real height by the script below. */
+  @media (max-width: 899px) {
+    button, [role="button"], summary, input, select, textarea, [id^="unit-row-"], [id^="card-"], [id^="row-"], [id^="units-wall-"] { scroll-margin-top: var(--mc-stack, 190px); scroll-margin-bottom: var(--mc-bottom, 150px); }
+  }
+
+  /* ==========================================================================
+     MILLCUT FRESH LOOK — Architectural Kitchen Showroom Design System (18 Dec 2026)
+     ========================================================================== */
+  :root {
+    --mc-bg: #F7F8FA;
+    --mc-surface: #FFFFFF;
+    --mc-surface-subtle: #EFF2F6;
+    --mc-surface-hover: #E5EAF0;
+    --mc-ink: #111827;
+    --mc-ink-secondary: #4B5563;
+    --mc-ink-muted: #6B7280;
+    --mc-accent: #0F5C4E;
+    --mc-accent-hover: #0B463B;
+    --mc-accent-subtle: rgba(15, 92, 78, 0.09);
+    --mc-accent-border: rgba(15, 92, 78, 0.28);
+    --mc-on-accent: #FFFFFF;
+    --mc-brass: #B45309;
+    --mc-border: #E4E4E7;
+    --mc-border-strong: #D4D4D8;
+    --mc-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --mc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --mc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --mc-shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+    --mc-radius-sm: 8px;
+    --mc-radius-md: 12px;
+    --mc-radius-lg: 16px;
+    --mc-radius-xl: 20px;
+    --mc-radius-pill: 9999px;
+    --mc-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mc-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --mc-text-xs: 12px;
+    --mc-text-sm: 13px;
+    --mc-text-base: 15px;
+    --mc-text-lg: 18px;
+    --mc-text-xl: 22px;
+    --mc-text-2xl: 28px;
+    --mc-space-1: 4px;
+    --mc-space-2: 8px;
+    --mc-space-3: 12px;
+    --mc-space-4: 16px;
+    --mc-space-5: 20px;
+    --mc-space-6: 24px;
+    --mc-toast-bg: #111827;
+    --mc-toast-ink: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --mc-bg: #111315;
+      --mc-surface: #181A1D;
+      --mc-surface-subtle: #1E2124;
+      --mc-surface-hover: #283440;
+      --mc-ink: #F3F6F9;
+      --mc-ink-secondary: #9AA5B1;
+      --mc-ink-muted: #7B8794;
+      --mc-accent: #2DD4BF;
+      --mc-accent-hover: #5EEAD4;
+      --mc-accent-subtle: rgba(45, 212, 191, 0.14);
+      --mc-accent-border: rgba(45, 212, 191, 0.36);
+      --mc-on-accent: #042F2E;
+      --mc-border: #2E3135;
+      --mc-border-strong: #52555A;
+      --mc-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --mc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+      --mc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --mc-shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+      --mc-toast-bg: #181A1D;
+      --mc-toast-ink: #F8FAFC;
+    }
+  }
+
+  /* Cross-browser parity (Chrome + Safari) */
+  html, body {
+    background: var(--mc-bg) !important;
+    color: var(--mc-ink) !important;
+    font-family: var(--mc-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body::before { background: var(--mc-surface) !important; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible {
+    outline: 2px solid var(--mc-accent) !important;
+    outline-offset: 2px;
+  }
+  input, select, textarea {
+    scroll-margin-top: 88px;
+    scroll-margin-bottom: 96px;
+  }
+
+  /* Crisp opaque Showroom Brand Header */
+  #top-bar {
+    background: var(--mc-surface) !important;
+    border-bottom: 1px solid var(--mc-border);
+    box-shadow: var(--mc-shadow-xs) !important;
+    border-radius: 0 0 var(--mc-radius-md) var(--mc-radius-md);
+    padding: 0 !important;
+    margin: 0 0 8px !important;
+    min-height: 48px !important;
+  }
+  #top-bar .hdr-title {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em;
+    color: var(--mc-ink);
+  }
+  #top-bar button {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+  }
+  @media (max-width: 430px) {
+    #top-bar { margin: 0 -8px 8px !important; padding: 0 !important; gap: 3px !important; }
+  }
+  @media (min-width: 900px) {
+    #top-bar button { border-radius: var(--mc-radius-pill) !important; }
+    #top-bar {
+      margin: 0 0 14px !important;
+      border-radius: var(--mc-radius-lg);
+      border: 1px solid var(--mc-border);
+      padding: 4px 8px 4px 0 !important;
+    }
+  }
+
+  /* Clean Architectural Navigation Rail (PC) & Bottom Tab Bar (Phone) — replaces old rainbow outlines */
+  #tab-bar {
+    background: var(--mc-surface) !important;
+    border-top: 1px solid var(--mc-border) !important;
+    box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
+    gap: 4px;
+  }
+  #tab-bar button {
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--mc-ink-secondary) !important;
+    border-radius: var(--mc-radius-md) !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  #tab-bar button svg {
+    color: var(--mc-ink-secondary) !important;
+    stroke-width: 2 !important;
+  }
+  #tab-bar button:hover:not([aria-selected="true"]) {
+    background: var(--mc-surface-subtle) !important;
+    color: var(--mc-ink) !important;
+  }
+  #tab-bar button:hover:not([aria-selected="true"]) svg {
+    color: var(--mc-ink) !important;
+  }
+  #tab-bar button[aria-selected="true"] {
+    background: var(--mc-accent) !important;
+    border-color: var(--mc-accent) !important;
+    color: var(--mc-on-accent) !important;
+    box-shadow: 0 2px 10px rgba(15, 92, 78, 0.25) !important;
+  }
+  #tab-bar button[aria-selected="true"] svg {
+    color: var(--mc-on-accent) !important;
+    stroke-width: 2.3 !important;
+  }
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (min-height: 200px) {
+    #tab-bar {
+      border-top: none !important;
+      border-right: 1px solid var(--mc-border) !important;
+      box-shadow: 2px 0 12px rgba(15, 23, 42, 0.04) !important;
+    }
+  }
+  @media (prefers-contrast: more) {
+    #tab-bar button { border: 2px solid var(--mc-border-strong) !important; }
+    #tab-bar button[aria-selected="true"] { outline: 3px solid var(--mc-ink) !important; outline-offset: -4px; }
+  }
+  @media (forced-colors: active) {
+    #tab-bar button { background: ButtonFace !important; color: ButtonText !important; border: 2px solid ButtonText !important; forced-color-adjust: none; }
+    #tab-bar button svg { color: ButtonText !important; }
+    #tab-bar button[aria-selected="true"] { background: Highlight !important; color: HighlightText !important; border-color: HighlightText !important; }
+    #tab-bar button[aria-selected="true"] svg { color: HighlightText !important; }
+  }
+
+  /* NO stacked sticky clutter on phone while scrolling: only #top-bar stays sticky */
+  @media (max-width: 899px) {
+    #tab-tip {
+      position: static !important;
+      top: auto !important;
+      z-index: 1 !important;
+    }
+  }
+
+  /* Refined Tip Bar */
+  #tab-tip[role="note"] {
+    background: var(--mc-surface) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-left: 4px solid var(--mc-accent) !important;
+    border-radius: var(--mc-radius-md) !important;
+    box-shadow: var(--mc-shadow-xs);
+    padding: 8px 12px !important;
+  }
+
+  /* Plan & 3D Framing — clean showroom presentation */
+  #plan-canvas {
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius-lg);
+    box-shadow: var(--mc-shadow-sm);
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-bottom: 8px;
+  }
+  #three-d {
+    border-radius: var(--mc-radius-lg);
+    border: 1px solid var(--mc-border);
+    box-shadow: var(--mc-shadow-sm);
+    overflow: hidden;
+  }
+
+  /* Sleek Floating Toast */
+  #plan-toast {
+    background: var(--mc-toast-bg) !important;
+    color: var(--mc-toast-ink) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: var(--mc-radius-lg) !important;
+    box-shadow: var(--mc-shadow-lg) !important;
+    max-width: min(520px, calc(100vw - 24px));
+  }
+  #plan-toast button {
+    border-radius: var(--mc-radius-sm) !important;
+  }
+
+  /* Refined Start Screen Card */
+  #start-screen {
+    background: var(--mc-surface) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: var(--mc-radius-xl) !important;
+    box-shadow: var(--mc-shadow-md) !important;
+    padding: 20px !important;
+    max-width: 720px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Auto Design Cards */
+  .ad-card {
+    background: var(--mc-surface) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: var(--mc-radius-lg) !important;
+    box-shadow: var(--mc-shadow-sm) !important;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  }
+  .ad-card:hover {
+    border-color: var(--mc-accent-border) !important;
+    box-shadow: var(--mc-shadow-md) !important;
+  }
+
+  /* Clean Inputs & Selects across Chrome + Safari */
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select, textarea {
+    border-radius: var(--mc-radius-sm);
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus, textarea:focus {
+    border-color: var(--mc-accent) !important;
+    box-shadow: 0 0 0 3px var(--mc-accent-subtle);
+  }
+
+
+  /* Steering addition (18 Dec 2026): #top-bar is fully opaque with an 18px opaque strip below it,
+     and #logo-wrap/.logo3d shadow is contained so it never shows over buttons scrolling underneath */
+  #top-bar {
+    position: sticky !important;
+    background: var(--mc-surface) !important;
+    z-index: 35 !important;
+  }
+  #top-bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 18px;
+    background: var(--mc-bg);
+    pointer-events: none;
+    z-index: -1;
+  }
+  #top-bar .logo3d {
+    filter: drop-shadow(0 1px 0 #8a4a26) drop-shadow(0 2px 0 #74391c) drop-shadow(0 3px 3px rgba(15, 23, 42, 0.22)) !important;
+  }
+
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v16ecde2"></script>
+<script type="module" src="app.js?v=v269177c"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -514,6 +846,7 @@
     /* keep the wall's own controls with it when they fit: + Next wall, then the wall thickness row (Change) */
     ["add-wall-top", "wall-thick-all"].forEach(function (id) { var nx = document.getElementById(id); if (!nx || nx.getBoundingClientRect().height <= 0) return; var n = nx.getBoundingClientRect(); var l2 = Math.min(lo, n.top), h2 = Math.max(hi, n.bottom); if (h2 - l2 <= bot - top - 16) { lo = l2; hi = h2; } });
     var d = 0; if (hi > bot - 8) d = hi - (bot - 8); else if (lo < top + 8) d = lo - (top + 8);
+    if (d < 0 && r.top >= top && r.bottom <= bot - 8) d = 0; /* Checker (a)/(b) 18 Dec 2026: the box itself is on screen, so do not push it (and its length error) down just to show + Next wall or the thickness row above it (landscape, fake keypad) */
     if (Math.abs(d) > 2) { var sc = a.parentElement; while (sc && sc !== document.body) { var oy = getComputedStyle(sc).overflowY; if ((oy === "auto" || oy === "scroll") && sc.scrollHeight > sc.clientHeight + 2) break; sc = sc.parentElement; } /* a phone on its side scrolls the tools column, not the page */
       if (sc && sc !== document.body) { var b4 = sc.scrollTop; sc.scrollTop = b4 + d; var left = d - (sc.scrollTop - b4); if (Math.abs(left) > 2) window.scrollBy(0, left); } else window.scrollBy(0, d); }
   };
@@ -537,7 +870,7 @@
     var key = want.map(function (b) { return b.id + "|" + (b.textContent || "").trim(); }).join("/");
     if (dock.getAttribute("data-key") !== key) {
       dock.setAttribute("data-key", key);
-      dock.style.cssText = "position:fixed;left:8px;right:8px;z-index:70;display:flex;gap:8px;padding:6px;border-radius:14px;background:rgba(251,247,238,.97);box-shadow:0 -2px 10px rgba(0,0,0,.18)";
+      dock.style.cssText = "position:fixed;left:8px;right:8px;z-index:70;display:flex;gap:8px;padding:6px;border-radius:14px;background:rgba(255,255,255,.98);box-shadow:0 -2px 10px rgba(0,0,0,.18)";
       dock.innerHTML = "";
       want.forEach(function (b) {
         var c = document.createElement("button"); c.type = "button"; c.id = "kb-" + b.id; c.textContent = (b.textContent || "").trim();
@@ -589,6 +922,32 @@
     if (s.getAttribute("data-landfit") !== String(mh) || s.style.maxHeight !== mh + "px") { s.style.setProperty("max-height", mh + "px", "important"); s.setAttribute("data-landfit", String(mh)); }
   };
   window.addEventListener("resize", landFit); setInterval(landFit, 300); document.addEventListener("click", function () { setTimeout(landFit, 50); setTimeout(landFit, 400); });
+})();
+</script>
+<script>
+/* DU #2, #11, Checker #11 (18 Dec 2026): measure the pinned stack (top bar, tip bar, pinned plan row) and expose it as --mc-stack for scroll-margin-top. It only sets a CSS variable; it never scrolls. */
+(function () {
+  var set = function () {
+    if (window.innerWidth >= 900) return;
+    var H = window.innerHeight, top = 0;
+    ["top-bar", "tab-tip", "measure-block"].forEach(function (id) {
+      var e = document.getElementById(id); if (!e || !e.getClientRects().length) return;
+      var ps = getComputedStyle(e).position; if (ps !== "sticky" && ps !== "fixed") return;
+      var r = e.getBoundingClientRect(); if (r.height <= 0) return;
+      /* the pinned plan row shrinks to its slim strip once the page scrolls, so count its slim height (seen so far), not its tall height at the top */
+      var h = r.height;
+      if (id === "measure-block") { var js0 = document.getElementById("job-split"); var slim = !!js0 && js0.getAttribute("data-mini") === "slim"; if (slim) window.__mcSlimH = h; else if (window.innerHeight >= 600 && h > 120) h = Math.min(h, window.__mcSlimH || 56); if (window.__mcSlimH) h = Math.min(h, window.__mcSlimH); }
+      var stick = ps === "fixed" ? r.top + h : (parseFloat(getComputedStyle(e).top) || 0) + h;
+      if (stick > top) top = stick;
+    });
+    document.documentElement.style.setProperty("--mc-stack", Math.round(top + 8) + "px");
+    var bot = 0;
+    ["tab-bar", "nudge-bar"].forEach(function (id) { var e = document.getElementById(id); if (!e || !e.getClientRects().length) return; var r = e.getBoundingClientRect(); if (r.height <= 0 || r.width < window.innerWidth * 0.5 || r.top < H * 0.5) return; bot = Math.max(bot, H - r.top); });
+    document.documentElement.style.setProperty("--mc-bottom", Math.round(bot + 12) + "px");
+  };
+  window.addEventListener("scroll", set, { passive: true }); window.addEventListener("resize", set);
+  document.addEventListener("click", function () { setTimeout(set, 50); }, true);
+  setTimeout(set, 300); setInterval(set, 1500);
 })();
 </script>
 </body>
