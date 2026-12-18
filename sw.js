@@ -1,5 +1,5 @@
-const CACHE = "mcprev-va616872";
-const SHELL = ["./", "index.html", "app.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "chunk-FPE56USR.js?v=va616872", "chunk-L2JO5AC5.js?v=va616872", "chunk-N2XWQJRS.js?v=va616872", "chunk-NGLTFOGQ.js?v=va616872", "chunk-OMKRES4V.js?v=va616872", "chunk-TCFF4HXT.js?v=va616872", "chunk-TEXGAIOY.js?v=va616872", "chunk-THUCMMYC.js?v=va616872", "chunk-ZBFXPMJN.js?v=va616872", ];
+const CACHE = "mcprev-vb678298";
+const SHELL = ["./", "index.html", "app.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "chunk-BHQNEHP5.js?v=vb678298", "chunk-CRFQPMEI.js?v=vb678298", "chunk-KFB6MPS4.js?v=vb678298", "chunk-PQUZIWDL.js?v=vb678298", "chunk-S4JL4BLA.js?v=vb678298", "chunk-SSSQUTZT.js?v=vb678298", "chunk-TDPUVPL4.js?v=vb678298", "chunk-UKJUWOMD.js?v=vb678298", "chunk-VFJ4YJKY.js?v=vb678298", ];
 self.addEventListener("install", (e) => {
   // Take over at once. Do not wait for every tab to close.
   self.skipWaiting();
