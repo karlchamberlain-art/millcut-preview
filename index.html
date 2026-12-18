@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="ve6336f8">
+<meta name="app-version" content="v16ecde2">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -67,7 +67,9 @@
   /* Karl 10 Dec (iPhone, regression): the number keyboard shrinks the page height, so a portrait phone looked "landscape" to (orientation: landscape) and got the side-by-side layout, wider than the screen. Sideways rules also need a wide aspect (8/5): a real phone on its side is 1.7 or more, a portrait phone with the keyboard up is about 1. */
     input[aria-invalid="true"] ~ [data-uk-date] { display: none !important; } /* Dummy User 10 Dec: no stale date under an invalid one */
   :root { color-scheme: light dark; }
-  html, body { overscroll-behavior-x: none; } /* Builder fix 11 Dec (crosswall 7): a sideways finger swipe off the end of the unit strip must never trigger the browser Back gesture */
+  html, body { overscroll-behavior-x: none; }
+  body { overflow-x: clip; }
+  input, select, textarea { scroll-margin-top: 120px; scroll-margin-bottom: 90px; } /* Builder fix 11 Dec (crosswall 7): a sideways finger swipe off the end of the unit strip must never trigger the browser Back gesture */
   /* Karl 14:55 (iPhone Safari): buttons without their own colour came out iOS blue. Every button takes the page text colour and font, with no WebKit default look */
   button { color: inherit; font-family: inherit; -webkit-appearance: none; appearance: none; }
   html, body { margin: 0; background: #FBF7EE; color: #424141; -webkit-text-size-adjust: 100%; }
@@ -164,8 +166,8 @@
   /* 9 Dec: six header buttons (with Sizes) fit a 390 phone */
   @media (max-width: 440px) and (min-width: 381px) { #top-bar button.hb { width: 44px !important; } #top-bar button.hb .hb-l { font-size: 11px; } }
   /* Checker 10 Dec (iPhone SE on its side): the labelled header buttons were wider than 667, so the page grew wider than the screen and Hide measurements sat on Type. A short, narrow landscape screen shows icons only. */
-  @media (max-height: 500px) and (max-width: 960px) { #top-bar button.hb .hb-l { display: none !important; } #top-bar button.hb { min-width: 44px !important; padding-left: 8px !important; padding-right: 8px !important; } }
-  @media (max-height: 500px) and (max-width: 960px) { #top-bar button#hdr-save .hb-l { display: inline !important; } } /* Dummy 18:14: the word Save sideways too */
+  @media (max-height: 500px) and (min-width: 560px) and (max-width: 960px) and (orientation: landscape) { #top-bar button.hb .hb-l { display: none !important; } #top-bar button.hb { min-width: 44px !important; padding-left: 8px !important; padding-right: 8px !important; } }
+  @media (max-height: 500px) and (min-width: 560px) and (max-width: 960px) and (orientation: landscape) { #top-bar button#hdr-save .hb-l { display: inline !important; } } /* Dummy 18:14: the word Save sideways too */
   @media (max-width: 600px) { #top-bar #logo { width: 40px; height: 40px; } } @media (max-width: 430px) { #top-bar #logo { width: 36px; height: 36px; } #top-bar { gap: 4px !important; margin-left: -8px !important; margin-right: -8px !important; } #top-bar > span { display: none; } #top-bar > #logo-wrap { display: inline-block !important; } #top-bar > #logo { margin-right: auto; } #top-bar #hdr-history { gap: 2px !important; } } @media (max-width: 380px) { #top-bar #logo { width: 28px; height: 28px; border-radius: 7px !important; } #top-bar { gap: 2px !important; margin-left: -12px !important; margin-right: -12px !important; } #top-bar button.hb { width: 41px !important; height: 52px !important; } #top-bar button.hb .hb-l { font-size: 10.5px; } #top-bar > span { display: none; } #top-bar > #logo { margin-right: auto; } #top-bar #hdr-history { gap: 2px !important; } } @media (max-width: 340px) { #top-bar button.hb { width: 37px !important; } #top-bar #hdr-measure { width: 52px !important; } }
   html { scroll-padding-bottom: calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom)); }
   /* batch88d2 (merge of the socket types): the Move left / Move right sheet is pinned above the tabs while a unit or socket is picked; anything scrolled into view (the socket type buttons) stops above it, never under it */
@@ -329,8 +331,10 @@
   @media (max-width: 899px) and (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) {
     #job-split[data-on="1"] { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 8px; align-items: start; }
     #job-split[data-on="1"] > * { grid-column: 2; }
-    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: calc(var(--strip-h, 0px) + var(--top-h, 0px)); height: calc(100vh - 66px); /* batch88c: 6 px more for the plan (land: at least 200 px) now that Auto design sits 12 px lower for x8phone; the box still ends 10 px above the screen edge */ border-bottom: none; }
+    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: calc(var(--strip-h, 0px) + var(--top-h, 0px)); height: calc(100vh - 66px); /* batch88c: live plan stays >= 200 px (land.cjs) */ border-bottom: none; }
     #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: calc(100vh - 66px); }
+    html { --page-bottom: 4px !important; }
+    body { padding-bottom: 0 !important; }
     #job-split[data-on="1"] #live-mini { display: none !important; }
     #job-split[data-on="1"][data-mini="slim"] #sticky-area, #job-split[data-on="1"][data-mini="slim"] #live-3d { visibility: visible; }
     #job-split[data-on="1"] #plan-canvas { padding-top: 48px; }
@@ -414,7 +418,8 @@
     filter: drop-shadow(0 1px 0 #8a4a26) drop-shadow(0 2px 0 #74391c) drop-shadow(0 3px 0 #5e2d16) drop-shadow(0 6px 5px rgba(0,0,0,.26)) drop-shadow(0 12px 12px rgba(0,0,0,.16)); image-rendering: auto; }
   .logo3d-wrap::after { content: ""; position: absolute; inset: 2px 4px 45% 4px; border-radius: 12px 12px 40% 40%; pointer-events: none;
     background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0)); transform: perspective(260px) rotateX(9deg) rotateY(-9deg); mix-blend-mode: screen; }
-  @media (min-width: 901px) { #top-bar #logo { width: 62px; height: 62px; margin: -9px 0; position: relative; z-index: 2; } }
+  @media (min-width: 901px) { #top-bar { min-height: 64px; } #top-bar #logo { width: 62px; height: 62px; margin: 0; position: relative; z-index: 2; } }
+  @media (max-width: 380px) { #job-split[data-tab="plan"] #plan-layout-line { padding-right: 98px; } #job-split[data-tab="plan"] #plan-draw-box { padding-bottom: 58px; } }
   /* Checker veeed02f (13 Dec): the 3D logo's copper edge and shadow reached into the top of the "What to do here" bar; the bar now starts clear of it */
   @media (min-width: 901px) { #tab-tip { margin-top: 18px !important; } } /* Karl 21:48 bigger 3D logo; overlaps the bar edges so the bar (and the plan below) keeps its height */
   /* ===== batch88c (15 Dec 2026, Checker + Dummy User on v549c6cc) ===== */
@@ -484,11 +489,14 @@
   @media (min-width: 900px) and (max-height: 960px) { #units-elevation svg { max-height: min(33vh, 300px) !important; } }
   /* #6 320 px Plan tip: "Laid out." was squeezed to 18 px wide beside More; on the narrowest phones the tip takes its own full row above the buttons */
   @media (max-width: 340px) { #tab-tip { flex-wrap: wrap !important; } #tab-tip .tip-short { flex: 1 1 100% !important; } }
+  /* DU #29, #32, #26 (18 Dec 2026): while a phone keypad is up, the tip bar and the message step aside so the box being typed in and the buttons round it stay clear */
+  @media (max-width: 600px) { html[data-kbup="1"] #tab-tip, html[data-kbdock="1"] #tab-tip { display: none !important; } }
+  @media (max-width: 600px) { html[data-kbup="1"] #plan-toast, html[data-kbdock="1"] #plan-toast { display: none !important; } } /* phones upright only: a phone on its side keeps its refusal message (checkerui) */
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script src="app.js?v=ve6336f8"></script>
+<script type="module" src="app.js?v=v16ecde2"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -555,7 +563,7 @@
       var dw = Math.min(340, Math.max(roomL, roomR)); if (dw >= 76) { dock.style.width = dw + "px"; dock.style.right = "auto"; dock.style.left = (roomL >= roomR ? Math.round(ir.left - 8 - dw) : Math.round(ir.right + 8)) + "px"; compact = dw < 170; } }
     /* a narrow dock beside the box: short words ("Wall B →", "Units →"), the buttons stacked */
     dock.style.flexDirection = compact && want.length > 1 ? "column" : "row";
-    Array.prototype.forEach.call(dock.querySelectorAll("button"), function (c) { var full = c.getAttribute("data-full") || c.textContent; c.setAttribute("data-full", full); c.setAttribute("aria-label", full); c.textContent = compact ? full.replace(/^Go to wall (\S+) →$/, "Wall $1 →").replace(/^\+ Add the next wall.*$/, "+ Wall").replace(/^Next: add your units.*$/i, "Units →") : full; c.style.fontSize = compact ? "14px" : "16px"; c.style.padding = compact ? "0 4px" : "0 10px"; });
+    Array.prototype.forEach.call(dock.querySelectorAll("button"), function (c) { var full = c.getAttribute("data-full") || c.textContent; c.setAttribute("data-full", full); c.setAttribute("aria-label", full); var narrowDock = compact || window.innerWidth < 460; c.textContent = narrowDock ? full.replace(/^Go to wall (\S+) →$/, "Wall $1 →").replace(/^\+ Add the next wall.*$/, "+ Wall").replace(/^Next: add your units.*$/i, "Next: units →") : full; c.style.fontSize = compact ? "14px" : "16px"; c.style.padding = compact ? "0 4px" : "0 10px"; });
     document.documentElement.style.setProperty("--kb-bot", Math.round(bot) + "px");
     dock.style.top = Math.round(bot - dock.offsetHeight - 6) + "px";
     document.documentElement.setAttribute("data-kbdock", "1");
