@@ -51,11 +51,11 @@
   window.addEventListener("pageshow", function (e) { if (e.persisted) after(); });
 })();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vf93d61c">
+<meta name="app-version" content="v4ef5ab9">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
-<meta name="theme-color" content="#0F5C4E">
+<meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Millcut TEST">
@@ -186,7 +186,7 @@
   body.plan-full #tab-bar { display: none; }
   #plan-full svg.plan-view { max-width: none !important; max-height: 100% !important; width: 100%; height: 100%; }
   #zoom-inner > div { width: 100%; height: 100%; display: flex; align-items: center; }
-  #plan-full:fullscreen { width: 100vw; height: 100vh; }
+  #plan-full:fullscreen { width: 100vw; height: 100dvh; }
 
   /* Split view: live view beside the tools (PC) or pinned above them (phone) */
   #job-split[data-on="0"] , #job-split[data-on="0"] > #tools-scroll { display: contents; }
@@ -332,8 +332,8 @@
   @media (max-width: 899px) and (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) {
     #job-split[data-on="1"] { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 8px; align-items: start; }
     #job-split[data-on="1"] > * { grid-column: 2; }
-    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: calc(var(--strip-h, 0px) + var(--top-h, 0px)); height: calc(100vh - 66px); /* batch88c: live plan stays >= 200 px (land.cjs) */ border-bottom: none; }
-    #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: calc(100vh - 66px); }
+    #job-split[data-on="1"] > #measure-block { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: calc(var(--strip-h, 0px) + var(--top-h, 0px)); height: calc(100dvh - 66px); /* batch88c: live plan stays >= 200 px (land.cjs) */ border-bottom: none; }
+    #job-split[data-on="1"][data-mini="slim"] > #measure-block { height: calc(100dvh - 66px); }
     html { --page-bottom: 4px !important; }
     body { padding-bottom: 0 !important; }
     #job-split[data-on="1"] #live-mini { display: none !important; }
@@ -344,7 +344,7 @@
   /* Checker 9 Dec: a phone on its side: the plan uses the height, and with a measure card open the plan sits on the left beside it (card on the right) */
   /* 19:18: a unit pop-up on a phone on its side covered Notes pen / Done marking up: the plan tools stay on top of it, the pen button as an icon */
   @media (max-height: 519px) and (orientation: landscape) { body:has(#measure-pop) #plan-tools { z-index: 31 !important; } body:has(#measure-pop) #draw-btn .btn-label { display: none !important; } body:has(#measure-pop) #draw-btn { padding: 0 !important; width: 44px !important; justify-content: center; } }
-  @media (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) { #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 118px) !important; } body:has(#measure-pop) #sticky-area #plan-svg { margin: 0 !important; max-width: min(50vw, calc(100vw - var(--rail-w) - 440px)) !important; } }
+  @media (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) { #sticky-area svg.plan-view#plan-svg { max-height: calc(100dvh - 118px) !important; } body:has(#measure-pop) #sticky-area #plan-svg { margin: 0 !important; max-width: min(50vw, calc(100vw - var(--rail-w) - 440px)) !important; } }
   /* iPhone: nothing shows through under the clock and signal when the page scrolls (browser and home-screen app) */
   body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: #FBF7EE; z-index: 95; pointer-events: none; }
   @media (prefers-color-scheme: dark) { body::before { background: #1F1D1C; } }
@@ -384,7 +384,7 @@
     body:has(#peek-sheet) #top-bar { display: none !important; }
     #plan-key { display: none !important; } /* Checker 10 Dec: the Key button covered the lower half of the plan at 812x261 */
     #top-bar button { min-width: 44px; justify-content: center; }
-    #sticky-area svg.plan-view#plan-svg { max-height: calc(100vh - 84px) !important; overflow: visible; margin-top: 16px; } /* Checker 10 Dec: the top pins and the A size were clipped at 812x261 */
+    #sticky-area svg.plan-view#plan-svg { max-height: calc(100dvh - 84px) !important; overflow: visible; margin-top: 16px; } /* Checker 10 Dec: the top pins and the A size were clipped at 812x261 */
     #plan-toast { font-size: 13px !important; line-height: 17px !important; padding: 6px 10px !important; left: auto !important; max-width: 46vw; right: 8px !important; bottom: 8px !important; top: auto !important; } /* a short screen: the toast is small and sits bottom right, off the plan */
     #plan-toast[data-tiny] { padding: 3px 8px !important; }
   #plan-toast[data-tiny] button { min-height: 38px !important; height: 38px !important; margin-top: 0 !important; margin-bottom: 0 !important; }
@@ -434,7 +434,7 @@
   #tab-tip[data-toast-cover="1"] { visibility: hidden; } /* batch88c: a message stands in the tip bar's place for a few seconds */
   /* faults 3: a phone upright, Plan tab: the drawing stops above the tab bar with room for + Add, which floats just above the tab bar (never under it) */
   @media (max-width: 599px) and (min-height: 600px) {
-    html:has(#job-split) body #job-split[data-on="0"][data-tab="plan"] #sticky-area #plan-svg { max-height: min(50vh, 460px, max(140px, calc(100dvh - var(--svg-top, 300px) - var(--tabs-h) - env(safe-area-inset-bottom) - 68px))) !important; }
+    html:has(#job-split) body #job-split[data-on="0"][data-tab="plan"] #sticky-area #plan-svg { max-height: min(50vh, 460px, max(140px, calc(100dvh - var(--svg-top, 300px) - var(--tabs-h) - env(safe-area-inset-bottom) - 68px))) !important; width: auto !important; max-width: 100% !important; height: auto !important; } /* keep the viewBox aspect when the height cap binds: Turn and Shape stay on screen, and the box narrows to match */
     #job-split[data-on="0"][data-tab="plan"] #add-btn { position: fixed !important; right: 12px !important; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom) + 8px) !important; z-index: 40 !important; }
     #job-split[data-on="0"][data-tab="plan"]:has(#measure-pop) #add-btn { display: none !important; } /* batch88c (par98 placebtns): while a sizes pop-up is open the floating + Add steps aside so it never sits on the pop-up's Step buttons; Done brings it back */
   }
@@ -538,28 +538,30 @@
   }
 
   /* ==========================================================================
-     MILLCUT FRESH LOOK — Architectural Kitchen Showroom Design System (18 Dec 2026)
+     MILLCUT LOGO COLOURS (Karl 19 Dec 2026: put the colours back to match the logo)
+     Sampled from site/icons/icon-512.png: cream #FBF7EE, saw-ring copper #C17950, M charcoal #414141.
+     Buttons use deeper copper #A35D30 so white labels stay WCAG AA.
      ========================================================================== */
   :root {
-    --mc-bg: #F7F8FA;
-    --mc-surface: #FFFFFF;
-    --mc-surface-subtle: #EFF2F6;
-    --mc-surface-hover: #E5EAF0;
-    --mc-ink: #111827;
-    --mc-ink-secondary: #4B5563;
-    --mc-ink-muted: #6B7280;
-    --mc-accent: #0F5C4E;
-    --mc-accent-hover: #0B463B;
-    --mc-accent-subtle: rgba(15, 92, 78, 0.09);
-    --mc-accent-border: rgba(15, 92, 78, 0.28);
+    --mc-bg: #FBF7EE;
+    --mc-surface: #FFFCF6;
+    --mc-surface-subtle: #F3EEE3;
+    --mc-surface-hover: #E8E0D2;
+    --mc-ink: #414141;
+    --mc-ink-secondary: #5E5A55;
+    --mc-ink-muted: #7A756E;
+    --mc-accent: #A35D30;
+    --mc-accent-hover: #8B4A28;
+    --mc-accent-subtle: rgba(163, 93, 48, 0.10);
+    --mc-accent-border: rgba(163, 93, 48, 0.32);
     --mc-on-accent: #FFFFFF;
-    --mc-brass: #B45309;
-    --mc-border: #E4E4E7;
-    --mc-border-strong: #D4D4D8;
-    --mc-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --mc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    --mc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
-    --mc-shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+    --mc-brass: #C17950;
+    --mc-border: #D4CBBA;
+    --mc-border-strong: #A89F90;
+    --mc-shadow-xs: 0 1px 2px rgba(65, 65, 65, 0.06);
+    --mc-shadow-sm: 0 2px 8px rgba(65, 65, 65, 0.07), 0 1px 2px rgba(65, 65, 65, 0.04);
+    --mc-shadow-md: 0 8px 24px rgba(65, 65, 65, 0.10), 0 2px 6px rgba(65, 65, 65, 0.05);
+    --mc-shadow-lg: 0 16px 40px rgba(65, 65, 65, 0.16), 0 4px 12px rgba(65, 65, 65, 0.08);
     --mc-radius-sm: 8px;
     --mc-radius-md: 12px;
     --mc-radius-lg: 16px;
@@ -579,31 +581,31 @@
     --mc-space-4: 16px;
     --mc-space-5: 20px;
     --mc-space-6: 24px;
-    --mc-toast-bg: #111827;
-    --mc-toast-ink: #FFFFFF;
+    --mc-toast-bg: #414141;
+    --mc-toast-ink: #FBF7EE;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --mc-bg: #111315;
-      --mc-surface: #181A1D;
-      --mc-surface-subtle: #1E2124;
-      --mc-surface-hover: #283440;
-      --mc-ink: #F3F6F9;
-      --mc-ink-secondary: #9AA5B1;
-      --mc-ink-muted: #7B8794;
-      --mc-accent: #2DD4BF;
-      --mc-accent-hover: #5EEAD4;
-      --mc-accent-subtle: rgba(45, 212, 191, 0.14);
-      --mc-accent-border: rgba(45, 212, 191, 0.36);
-      --mc-on-accent: #042F2E;
-      --mc-border: #2E3135;
-      --mc-border-strong: #52555A;
+      --mc-bg: #1F1D1C;
+      --mc-surface: #262321;
+      --mc-surface-subtle: #2A2725;
+      --mc-surface-hover: #35312E;
+      --mc-ink: #F4EFE6;
+      --mc-ink-secondary: #C9C2B6;
+      --mc-ink-muted: #A39C92;
+      --mc-accent: #E3A878;
+      --mc-accent-hover: #F0C9A0;
+      --mc-accent-subtle: rgba(227, 168, 120, 0.16);
+      --mc-accent-border: rgba(227, 168, 120, 0.36);
+      --mc-on-accent: #1F1D1C;
+      --mc-border: #5A544E;
+      --mc-border-strong: #7A736A;
       --mc-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
       --mc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
       --mc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
       --mc-shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
-      --mc-toast-bg: #181A1D;
-      --mc-toast-ink: #F8FAFC;
+      --mc-toast-bg: #2A2725;
+      --mc-toast-ink: #F4EFE6;
     }
   }
 
@@ -626,7 +628,7 @@
     scroll-margin-bottom: 96px;
   }
 
-  /* Crisp opaque Showroom Brand Header */
+  /* Crisp opaque logo-cream header */
   #top-bar {
     background: var(--mc-surface) !important;
     border-bottom: 1px solid var(--mc-border);
@@ -660,7 +662,7 @@
     }
   }
 
-  /* Clean Architectural Navigation Rail (PC) & Bottom Tab Bar (Phone) — replaces old rainbow outlines */
+  /* Side menu on wide screens, bottom tab bar on portrait phones — logo cream and copper */
   #tab-bar {
     background: var(--mc-surface) !important;
     border-top: 1px solid var(--mc-border) !important;
@@ -691,7 +693,7 @@
     background: var(--mc-accent) !important;
     border-color: var(--mc-accent) !important;
     color: var(--mc-on-accent) !important;
-    box-shadow: 0 2px 10px rgba(15, 92, 78, 0.25) !important;
+    box-shadow: 0 2px 10px rgba(163, 93, 48, 0.28) !important;
   }
   #tab-bar button[aria-selected="true"] svg {
     color: var(--mc-on-accent) !important;
@@ -734,7 +736,7 @@
     padding: 8px 12px !important;
   }
 
-  /* Plan & 3D Framing — clean showroom presentation */
+  /* Plan & 3D Framing — cream card, plan and 3D stay clear of chrome */
   #plan-canvas {
     background: var(--mc-surface);
     border: 1px solid var(--mc-border);
@@ -751,14 +753,17 @@
     overflow: hidden;
   }
 
-  /* Sleek Floating Toast */
+  /* Compact toast: one at a time, charcoal from the logo M, clear of the plan, 3D and inputs */
   #plan-toast {
     background: var(--mc-toast-bg) !important;
     color: var(--mc-toast-ink) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: var(--mc-radius-lg) !important;
-    box-shadow: var(--mc-shadow-lg) !important;
-    max-width: min(520px, calc(100vw - 24px));
+    border: 1px solid rgba(251, 247, 238, 0.16) !important;
+    border-radius: var(--mc-radius-md) !important;
+    box-shadow: var(--mc-shadow-md) !important;
+    max-width: min(360px, calc(100vw - 24px));
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    line-height: 18px !important;
   }
   #plan-toast button {
     border-radius: var(--mc-radius-sm) !important;
@@ -821,14 +826,76 @@
     z-index: -1;
   }
   #top-bar .logo3d {
-    filter: drop-shadow(0 1px 0 #8a4a26) drop-shadow(0 2px 0 #74391c) drop-shadow(0 3px 3px rgba(15, 23, 42, 0.22)) !important;
+    filter: drop-shadow(0 1px 0 #8a4a26) drop-shadow(0 2px 0 #74391c) drop-shadow(0 3px 3px rgba(65, 65, 65, 0.22)) !important;
   }
+
+  /* Side menu rethink (Karl 19 Dec 2026): wide screens keep the left rail as the job menu;
+     Back office gets its own section menu. Buttons stay in the spare side and bottom space.
+     Plan and 3D stay unobstructed. Portrait phones keep the bottom tab bar. */
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (min-height: 200px) {
+    #tab-bar {
+      background: var(--mc-surface) !important;
+      border-right: 1px solid var(--mc-border) !important;
+    }
+  }
+  @media (min-width: 1100px) {
+    #help-office.office-shell {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      padding: 14px !important;
+    }
+    #office-side {
+      position: sticky;
+      top: calc(var(--strip-h, 0px) + var(--top-h, 56px) + 12px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      background: var(--mc-surface-subtle);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-md);
+    }
+    #office-side .office-side-title {
+      font: 700 12px/1.2 var(--mc-font);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mc-ink-muted);
+      padding: 4px 8px 8px;
+    }
+    #office-side .office-jump {
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--mc-ink);
+      font: 600 14px/1.2 var(--mc-font);
+      text-align: left;
+      cursor: pointer;
+    }
+    #office-side .office-jump:hover { background: var(--mc-surface); border-color: var(--mc-border); }
+  }
+  @media (max-width: 1099px) {
+    /* Phone Back office stays a single column: an extra jump row would push the AI key off a short phone (backoffice.cjs). */
+    #office-side { display: none; }
+  }
+  /* Phone Plan: the long Shape hint steps aside so the drawing keeps its aspect.
+     The Shape / Chimney / Alcove buttons still wrap, so a 320–375 phone is not pushed wider than the screen. */
+  @media (max-width: 599px) {
+    #shape-hint { display: none !important; }
+  }
+  /* iPhone: 16 px inputs so Safari does not zoom. Touch targets stay 44 px on the controls that already set that size. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),
+  select, textarea { font-size: 16px !important; }
+  canvas[data-fallback="1"] { background: #e8eef2; }
 
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=vf93d61c"></script>
+<script type="module" src="app.js?v=v4ef5ab9"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
