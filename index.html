@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v1ff4e71">
+<meta name="app-version" content="vf946536">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -903,11 +903,17 @@
     #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #plan-rot-bar button { visibility: visible !important; }
     #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #add-btn { display: none !important; }
     #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #shape-bar { padding-right: 14px !important; }
+  /* IDE-100: trade-only Back office button in the left rail, under the tabs; phones keep it in Help only so the bottom tab bar stays as it is */
+  #tab-bar #side-office { display: none; }
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (min-height: 200px) {
+    #tab-bar #side-office { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 100%; min-height: 44px; margin-top: 10px; padding: 4px 2px; box-sizing: border-box; border: 2px solid #424141; border-radius: 12px; background: #424141; color: #fff; font: 700 11px/13px -apple-system, system-ui, sans-serif; text-align: center; cursor: pointer; }
+    @media (prefers-color-scheme: dark) { #side-office { background: #F4EFE6; border-color: #F4EFE6; color: #1F1D1C; } }
+  }
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v1ff4e71"></script>
+<script type="module" src="app.js?v=vf946536"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
