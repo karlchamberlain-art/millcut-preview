@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vf946536">
+<meta name="app-version" content="v14948dd">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -718,6 +718,11 @@
     #tab-bar button { border: 2px solid var(--mc-border-strong) !important; }
     #tab-bar button[aria-selected="true"] { outline: 3px solid var(--mc-ink) !important; outline-offset: -4px; }
   }
+  /* IDE-80 (20 Dec 2026): the rail's tab look (#tab-bar button, !important) made the trade Back office button small plain grey text. A more specific rule keeps it a compact filled button in the rail's accent colour. */
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (min-height: 200px) {
+    #tab-bar button#side-office { flex: 0 0 auto !important; width: calc(100% - 8px) !important; margin: 10px 4px 0 !important; min-height: 40px !important; height: auto !important; padding: 6px 2px !important; border: 1px solid var(--mc-accent) !important; border-radius: var(--mc-radius-md, 12px) !important; background: var(--mc-accent) !important; color: var(--mc-on-accent) !important; font: 700 11px/13px -apple-system, system-ui, sans-serif !important; white-space: normal !important; }
+    #tab-bar button#side-office:hover:not([aria-selected="true"]) { background: var(--mc-accent) !important; color: var(--mc-on-accent) !important; filter: brightness(0.94); }
+  }
   @media (forced-colors: active) {
     #tab-bar button { background: ButtonFace !important; color: ButtonText !important; border: 2px solid ButtonText !important; forced-color-adjust: none; }
     #tab-bar button svg { color: ButtonText !important; }
@@ -913,7 +918,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=vf946536"></script>
+<script type="module" src="app.js?v=v14948dd"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
