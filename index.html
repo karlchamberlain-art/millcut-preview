@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vfd8f3cb">
+<meta name="app-version" content="va436d8e">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -94,7 +94,7 @@
   @media (max-width: 879px) { [id^=unit-row-], [id^=card-], [id^=row-], [id^=units-wall-], input, select, textarea { scroll-margin-top: 40vh; } }
   /* Release S: one bottom tab bar, 8 / 16 / 24 spacing, three type sizes (22 / 17 / 13). */
   :root { --tabs-h: 64px; }
-  #tab-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); margin: 0; background: #FBF7EE; border-top: 1px solid rgba(66,65,65,.12); }
+  #tab-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; gap: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); margin: 0; background: #FBF7EE; border-top: 1px solid rgba(66,65,65,.12); }
   @media (prefers-color-scheme: dark) { #tab-bar { background: #1F1D1C; border-top-color: rgba(244,239,230,.15); } }
   #tab-bar button { flex: 1 1 0; min-width: 0; height: 56px; border: none; border-radius: 10px; padding: 0; font: 600 11px/13px -apple-system, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; background: transparent; }
   /* Tabs: chunky and colourful. Each tab has its own colour. Unselected = tinted with a coloured border and icon; selected = solid fill, white bold label (AA). */
@@ -914,11 +914,18 @@
     #tab-bar #side-office { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 100%; min-height: 44px; margin-top: 10px; padding: 4px 2px; box-sizing: border-box; border: 2px solid #424141; border-radius: 12px; background: #424141; color: #fff; font: 700 11px/13px -apple-system, system-ui, sans-serif; text-align: center; cursor: pointer; }
     @media (prefers-color-scheme: dark) { #side-office { background: #F4EFE6; border-color: #F4EFE6; color: #1F1D1C; } }
   }
+
+  /* IDE-105 (21 Dec 2026): Always-visible compact running total + Get my quote in spare bottom/side space, never blocking plan, 3D or #tab-bar */
+  #kitchen-quote-bar { position: fixed; left: 8px; right: 8px; bottom: calc(var(--tabs-h, 64px) + 6px + env(safe-area-inset-bottom)); z-index: 19; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 14px; border: 1px solid rgba(66,65,65,.2); box-shadow: 0 4px 16px rgba(0,0,0,.14); box-sizing: border-box; }
+  @media (max-width: 899px) { body:has(#kitchen-quote-bar) { padding-bottom: calc(var(--tabs-h, 64px) + 68px + env(safe-area-inset-bottom)); } body:has(#nudge-bar) #kitchen-quote-bar { display: none; } }
+  @media (min-width: 900px) { #kitchen-quote-bar { left: auto; right: 16px; bottom: calc(var(--tabs-h, 88px) + 10px); width: auto; max-width: 380px; padding: 6px 12px; } }
+  @media (min-width: 1360px) { #kitchen-quote-bar { bottom: 16px; right: 14px; z-index: 31; } }
+  body.plan-full #kitchen-quote-bar { display: none; }
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=vfd8f3cb"></script>
+<script type="module" src="app.js?v=va436d8e"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
