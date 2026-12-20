@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vf75a307">
+<meta name="app-version" content="v950c04e">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -907,7 +907,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=vf75a307"></script>
+<script type="module" src="app.js?v=v950c04e"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -1061,6 +1061,24 @@
   @media (max-width: 599px) and (min-height: 600px) {
     body[data-tab="plan"] #plan-toast { position: fixed !important; left: 8px !important; right: 8px !important; width: auto !important; max-width: none !important; top: auto !important; bottom: calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom) + 6px) !important; transform: none !important; margin: 0 !important; max-height: 44px !important; overflow: hidden !important; padding-top: 4px !important; padding-bottom: 4px !important; font-size: 13px !important; z-index: 70 !important; }
     body[data-tab="plan"]:has(#plan-toast) #add-btn { bottom: calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom) + 54px) !important; }
+</style>
+<style>
+  /* IDE-101 (Karl 20 Dec 2026, laptop photo + voice 15:23): desktop Walls step, one wall at a time, plan drawing big. Desktop widths only (>= 900 px); phone layout untouched. */
+  @media (min-width: 900px) {
+    #job-split[data-dwall] { display: flex !important; flex-direction: column; height: auto !important; max-height: none !important; }
+    #job-split[data-dwall] > #split-grip { display: none !important; }
+    #job-split[data-dwall] > #measure-block { display: flex !important; flex-direction: column; width: min(100%, 760px); margin: 0 auto; overflow: visible !important; height: auto !important; max-height: none !important; }
+    #job-split[data-dwall] > #tools-scroll { width: min(100%, 760px); margin: 10px auto 0; overflow: visible !important; height: auto !important; max-height: none !important; padding-bottom: 40px; }
+    #job-split[data-dwall] #sticky-area { display: flex; flex-direction: column; flex: 0 0 auto !important; height: auto !important; }
+    #job-split[data-dwall] #plan-canvas, #job-split[data-dwall] #plan-canvas:has(~ #nudge-bar), #job-split[data-dwall] #sticky-area:has(#nudge-bar) #plan-canvas { flex: 0 0 auto !important; height: max(380px, calc(100dvh - 250px)) !important; min-height: 0 !important; padding-top: 56px !important; box-sizing: border-box; }
+    #job-split[data-dwall="open"] #plan-canvas { height: max(340px, calc(100dvh - 330px)) !important; }
+    #job-split[data-dwall] #plan-canvas > #plan-draw-box { flex: 1 1 auto !important; height: auto !important; min-height: 0; display: flex; align-items: center; justify-content: center; }
+    #job-split[data-dwall] #plan-canvas > #plan-draw-box > div { height: 100%; width: 100%; display: flex; align-items: center; justify-content: center; }
+    #job-split[data-dwall] #sticky-area #plan-draw-box svg.plan-view#plan-svg { width: auto !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; margin: 0 auto; }
+    #job-split[data-dwall] #plan-draw-box > svg#plan-svg { width: auto !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; margin: 0 auto; }
+    /* one wall at a time: only the picked wall's card, and none while looking at the whole plan */
+    #job-split[data-dwall="plan"] #tools-scroll [id^="card-"], #job-split[data-dwall="plan"] #tools-scroll #island-card { display: none !important; }
+    #job-split[data-dwall="open"] #tools-scroll [id^="card-"]:not([data-desk-sel="1"]) { display: none !important; }
   }
 </style>
 </body>
