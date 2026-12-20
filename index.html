@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v4ef5ab9">
+<meta name="app-version" content="vc9a2fed">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -187,6 +187,14 @@
   #plan-full svg.plan-view { max-width: none !important; max-height: 100% !important; width: 100%; height: 100%; }
   #zoom-inner > div { width: 100%; height: 100%; display: flex; align-items: center; }
   #plan-full:fullscreen { width: 100vw; height: 100dvh; }
+  /* Phone smoothness (Karl 20 Dec 2026): under 600 px the plan and 3D fill the space between the slim top bar and the tab bar when no sheet is open. */
+  @media (max-width: 599px) {
+    body[data-tab="3d"] #view3d-layout, body[data-tab="3d"] #view3d-main { height: calc(100dvh - var(--top-h, 56px) - var(--tabs-h, 64px) - var(--tip-h, 0px) - 8px) !important; min-height: 280px; }
+    body[data-tab="3d"] #view3d-wrap:not([data-port-h]) { height: calc(100dvh - var(--top-h, 56px) - var(--tabs-h, 64px) - var(--tip-h, 0px) - 8px) !important; min-height: 280px; } /* round 3 fix: an upright phone whose picture is fitted to the kitchen keeps that height, and the controls sit below it */
+    body[data-tab="plan"] #plan-canvas { min-height: calc(100dvh - var(--top-h, 56px) - var(--tabs-h, 64px) - 72px); }
+    body[data-tab="plan"] #sticky-area svg.plan-view { max-height: calc(100dvh - var(--top-h, 56px) - var(--tabs-h, 64px) - 88px) !important; }
+    #add-tray, #autodesign, #tall-ask, #unit-sheet, #three-ctl[data-phone-sheet="1"] { max-width: none; }
+  }
 
   /* Split view: live view beside the tools (PC) or pinned above them (phone) */
   #job-split[data-on="0"] , #job-split[data-on="0"] > #tools-scroll { display: contents; }
@@ -895,7 +903,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v4ef5ab9"></script>
+<script type="module" src="app.js?v=vc9a2fed"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
