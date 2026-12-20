@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vbe03e5b">
+<meta name="app-version" content="vf75a307">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -899,11 +899,15 @@
   select, textarea { font-size: 16px !important; }
   canvas[data-fallback="1"] { background: #e8eef2; }
 
+    #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #plan-rot-bar { bottom: calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom) + 70px) !important; height: auto !important; min-height: 56px; }
+    #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #plan-rot-bar button { visibility: visible !important; }
+    #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #add-btn { display: none !important; }
+    #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #shape-bar { padding-right: 14px !important; }
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=vbe03e5b"></script>
+<script type="module" src="app.js?v=vf75a307"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -1025,5 +1029,39 @@
   setTimeout(set, 300); setInterval(set, 1500);
 })();
 </script>
+<style id="phone-plan-big">
+  #plan-tools-btn { display: none; }
+  @media (max-width: 599px) and (min-height: 600px) {
+    #job-split[data-on="0"][data-tab="plan"] #plan-tools-btn { display: inline-flex; align-items: center; }
+    #job-split[data-on="0"][data-tab="plan"] #plan-tools > #draw-btn, #job-split[data-on="0"][data-tab="plan"] #plan-tools > #sketch-btn, #job-split[data-on="0"][data-tab="plan"] #plan-tools > div:first-child:not(#plan-rot-bar), #job-split[data-on="0"][data-tab="plan"] #plan-tools > #plan-full-btn { display: none !important; }
+    #job-split[data-on="0"][data-tab="plan"] #plan-tools { flex-wrap: nowrap !important; padding-right: 0 !important; align-items: center !important; }
+    #job-split[data-on="0"][data-tab="plan"]:not([data-tools-open="1"]) #plan-rot-bar, #job-split[data-on="0"][data-tab="plan"]:not([data-tools-open="1"]) #shape-bar { display: none !important; }
+    #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #plan-rot-bar, #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #shape-bar { position: fixed !important; left: 0 !important; right: 0 !important; z-index: 60 !important; background: #fff; margin: 0 !important; padding: 10px 14px !important; box-sizing: border-box; display: flex !important; flex-wrap: wrap; gap: 8px; }
+    #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #shape-bar { bottom: calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom)) !important; border-radius: 0; box-shadow: 0 0 0 1px #ddd; }
+    #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #plan-rot-bar { bottom: calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom) + 64px) !important; border-radius: 16px 16px 0 0; box-shadow: 0 -6px 18px rgba(0,0,0,.18); }
+    #job-split[data-on="0"][data-tab="plan"] #plan-tools > #plan-rot-bar, #job-split[data-on="0"][data-tab="plan"] #plan-tools > div:has(> #shape-bar) { flex: 0 0 0 !important; width: 0 !important; height: 0 !important; overflow: visible !important; }
+    #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #plan-tools > #plan-rot-bar { width: auto !important; height: auto !important; flex: none !important; }
+    #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #plan-rot-bar { flex-direction: row !important; }
+    html:has(#job-split) body #job-split[data-on="0"][data-tab="plan"] #sticky-area #plan-svg { max-height: max(140px, calc(100dvh - var(--top-h, 56px) - var(--tabs-h, 64px) - 120px)) !important; width: 100% !important; max-width: 760px !important; }
+    #job-split[data-on="0"][data-tab="plan"] #plan-canvas { padding-top: 52px !important; }
+    body[data-tab="plan"] #root > div { padding-left: 2px !important; padding-right: 2px !important; }
+    #job-split[data-on="0"][data-tab="plan"] #sticky-area { padding-left: 0 !important; padding-right: 0 !important; }
+    #job-split[data-on="0"][data-tab="plan"] #plan-canvas { padding-left: 0 !important; padding-right: 0 !important; }
+    #job-split[data-on="0"][data-tab="plan"] #plan-svg [data-pin-more], #job-split[data-on="0"][data-tab="plan"] #plan-svg [data-item][data-drag="item"] { transform-box: fill-box; transform-origin: center; transform: scale(.62); }
+    #job-split[data-on="0"][data-tab="plan"] #plan-svg { touch-action: none; }
+    #job-split[data-on="0"][data-tab="plan"] #wall-type-key { font-size: 11px !important; transform: scale(.9); transform-origin: left top; }
+    /* IDE-99 20 Dec 2026: the phone plan area (the drawing box) is at least 55% of the screen height; the drawing keeps its aspect inside it (preserveAspectRatio meet) and stays full width */
+    html:has(#job-split) body #job-split[data-on="0"][data-tab="plan"] #sticky-area #plan-svg { height: 58dvh !important; max-height: none !important; aspect-ratio: auto !important; }
+    #job-split[data-on="0"][data-tab="plan"] #plan-canvas { justify-content: flex-start !important; min-height: 0 !important; }
+    /* IDE-99: the symbols Key steps aside while the Tools sheet is open, so it never covers Turn left / Turn right */
+    #job-split[data-on="0"][data-tab="plan"][data-tools-open="1"] #plan-key { display: none !important; }
+  }
+</style>
+<style id="phone-toast-strip">
+  @media (max-width: 599px) and (min-height: 600px) {
+    body[data-tab="plan"] #plan-toast { position: fixed !important; left: 8px !important; right: 8px !important; width: auto !important; max-width: none !important; top: auto !important; bottom: calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom) + 6px) !important; transform: none !important; margin: 0 !important; max-height: 44px !important; overflow: hidden !important; padding-top: 4px !important; padding-bottom: 4px !important; font-size: 13px !important; z-index: 70 !important; }
+    body[data-tab="plan"]:has(#plan-toast) #add-btn { bottom: calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom) + 54px) !important; }
+  }
+</style>
 </body>
 </html>
