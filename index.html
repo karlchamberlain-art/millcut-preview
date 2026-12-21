@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v2911103">
+<meta name="app-version" content="v4dc5a6c">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -924,7 +924,7 @@
   @media (min-width: 1360px) { #kitchen-quote-bar { bottom: 16px; right: 14px; z-index: 31; } }
   body.plan-full #kitchen-quote-bar { display: none; }
   /* Checker v994783e (f) (21 Dec 2026): on a wide screen the price bar sits over the bottom right of the Job tab; the Job pane gets room below so Checks and "Fix all" can scroll clear of it */
-  @media (min-width: 900px) { body:has(#kitchen-quote-bar) #pane-job { padding-bottom: 170px; } }
+  @media (min-width: 900px) { body:has(#kitchen-quote-bar) #pane-job { padding-bottom: 240px; } body:has(#kitchen-quote-bar) #job-checks { scroll-margin-bottom: 240px; } }
 
 /* Dummy User v994783e (21 Dec 2026): toast slid beside "Confirm wall lengths" on a short screen on its side */
 #plan-toast[data-dodged="beside-confirm"] { left: var(--toast-side) !important; right: auto !important; top: var(--toast-side-top) !important; bottom: auto !important; margin: 0 !important; width: var(--toast-side-w) !important; max-width: none !important; }
@@ -932,7 +932,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v2911103"></script>
+<script type="module" src="app.js?v=v4dc5a6c"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
