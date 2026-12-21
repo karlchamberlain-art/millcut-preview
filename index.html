@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v71a3e0c">
+<meta name="app-version" content="vb0cbc67">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -474,7 +474,7 @@
   /* (o): keypad up on an upright phone: the bottom tab bar steps aside (nothing else moves) */
   @media (max-aspect-ratio: 1/1) { html[data-kbup="1"] #tab-bar { display: none !important; } }
   /* Checker v3971421 #1 (21 Dec 2026): phone on its side (844x390) with the keypad up, the length boxes were hidden under the bottom tab bar (Chromium) or the price / Get my quote bar (WebKit). While a length box has focus, or whenever the screen is under about 300 px tall, both bars step aside, in every orientation. */
-  html[data-kbup="1"] #tab-bar, html[data-kbshort="1"] #tab-bar, html[data-kbup="1"] #kitchen-quote-bar, html[data-kbshort="1"] #kitchen-quote-bar { display: none !important; }
+  html[data-kbup="1"] #tab-bar, html[data-kbshort="1"] #tab-bar, html[data-kbup="1"] #kitchen-quote-bar, html[data-kbshort="1"] #kitchen-quote-bar, html[data-kbup="1"] #price-btn, html[data-kbshort="1"] #price-btn { display: none !important; }
   /* fault 4 follow-up: on its side the Plan tab drawing starts under the tools (not centred in a tall box), so --svg-top is steady */
   @media (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) { #job-split[data-on="0"][data-tab="plan"] #plan-canvas { justify-content: flex-start !important; min-height: 0 !important; } }
 /* batch88c (i): the camera mark on the one laptop Make picture button sits in CSS, so the button reads "Make picture" */ .pic-cam::before{content:"\1F4F7\00a0"}
@@ -917,14 +917,36 @@
     @media (prefers-color-scheme: dark) { #side-office { background: #F4EFE6; border-color: #F4EFE6; color: #1F1D1C; } }
   }
 
-  /* IDE-105 (21 Dec 2026): Always-visible compact running total + Get my quote in spare bottom/side space, never blocking plan, 3D or #tab-bar */
-  #kitchen-quote-bar { position: fixed; left: 8px; right: 8px; bottom: calc(var(--tabs-h, 64px) + 6px + env(safe-area-inset-bottom)); z-index: 19; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 14px; border: 1px solid rgba(66,65,65,.2); box-shadow: 0 4px 16px rgba(0,0,0,.14); box-sizing: border-box; }
-  @media (max-width: 899px) { body:has(#kitchen-quote-bar) { padding-bottom: calc(var(--tabs-h, 64px) + 68px + env(safe-area-inset-bottom)); } body:has(#nudge-bar) #kitchen-quote-bar { display: none; } }
-  @media (min-width: 900px) { #kitchen-quote-bar { left: 16px; right: auto; bottom: calc(var(--tabs-h, 88px) + 10px); width: auto; max-width: 380px; padding: 6px 12px; } }
-  @media (min-width: 1360px) { #kitchen-quote-bar { bottom: 16px; left: 210px; right: auto; z-index: 31; } }
-  body.plan-full #kitchen-quote-bar { display: none; }
-  /* Checker v994783e (f) (21 Dec 2026): on a wide screen the price bar sits over the bottom right of the Job tab; the Job pane gets room below so Checks and "Fix all" can scroll clear of it */
-  @media (min-width: 900px) { body:has(#kitchen-quote-bar) #pane-job { padding-bottom: 240px; } body:has(#kitchen-quote-bar) #job-checks { scroll-margin-bottom: 240px; } }
+  /* IDE-121 (Karl 21 Dec 2026 17:46: "That quote being there is just annoying. Should just be a button when wanted"):
+     the price panel (#kitchen-quote-bar) is collapsed by default; a compact live Price button (#price-btn) sits in spare space only:
+     laptop / wide tall screens: bottom of the left tab rail, below Help; landscape phone: the gap in the top bar between "Millcut" and Undo;
+     upright phone: the end of the bottom tab bar (the tabs share the rest), so the plan and 3D lose no height. The opened panel is a small card beside the button. */
+  #price-btn { position: fixed; z-index: 36; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; box-sizing: border-box; margin: 0; padding: 3px 4px; border: 1.5px solid rgba(66,65,65,.45); border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.10); cursor: pointer; line-height: 1.1; text-align: center; -webkit-appearance: none; appearance: none; }
+  #price-btn .pb-k { font-size: 10px; font-weight: 600; opacity: .8; }
+  #price-btn .pb-v { font-size: 12px; font-weight: 800; white-space: nowrap; letter-spacing: -.2px; }
+  #price-btn .pb-q { display: none; }
+  #price-btn:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+  /* upright phone / portrait: end of the bottom tab bar */
+  #price-btn { right: 3px; bottom: calc(4px + env(safe-area-inset-bottom)); width: 62px; height: 56px; }
+  @media (max-aspect-ratio: 1/1) { body:has(#price-btn) #tab-bar { right: 68px !important; gap: 2px; padding-left: 2px; } body:has(#price-btn) #tab-bar button { font-size: clamp(8px, 2.3vw, 10px) !important; } }
+  @media (max-width: 359px) and (max-aspect-ratio: 1/1) { #price-btn { width: 56px; } body:has(#price-btn) #tab-bar { right: 60px !important; } #price-btn .pb-v { font-size: 11px; } }
+  /* laptop and other wide, tall screens: bottom of the left tab rail, below Help */
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (min-height: 521px) {
+    #price-btn { left: calc(6px + env(safe-area-inset-left)); right: auto; bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(var(--rail-w) - 12px); height: 52px; }
+  }
+  /* phone on its side: the empty gap in the top bar between "Millcut" and Undo */
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (max-height: 520px) {
+    #price-btn { left: calc(var(--rail-w) + 136px + env(safe-area-inset-left)); right: auto; top: calc(var(--strip-h, 0px) + 8px); bottom: auto; width: auto; min-width: 96px; height: 44px; flex-direction: row; gap: 5px; padding: 0 10px; border-radius: 12px; border-color: rgba(66,65,65,.35); }
+    #price-btn .pb-k { font-size: 12px; }
+    #price-btn .pb-v { font-size: 14px; }
+  }
+  /* opened panel: a small card beside the button, never over the button or the tabs */
+  #kitchen-quote-bar { position: fixed; z-index: 37; display: block; box-sizing: border-box; width: min(320px, calc(100vw - 16px)); padding: 8px 12px 12px; border-radius: 16px; border: 1px solid rgba(66,65,65,.2); box-shadow: 0 8px 28px rgba(0,0,0,.2); left: 8px; right: 8px; margin: 0 auto; bottom: calc(var(--tabs-h, 64px) + 8px + env(safe-area-inset-bottom)); }
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (min-height: 521px) { #kitchen-quote-bar { left: calc(var(--rail-w) + 10px + env(safe-area-inset-left)); right: auto; margin: 0; bottom: calc(10px + env(safe-area-inset-bottom)); width: 320px; } }
+  @media (min-width: 480px) and (min-aspect-ratio: 1/1) and (max-height: 520px) { #kitchen-quote-bar { left: calc(var(--rail-w) + 136px + env(safe-area-inset-left)); right: auto; margin: 0; top: calc(var(--strip-h, 0px) + 58px); bottom: auto; width: 300px; max-height: calc(100dvh - var(--strip-h, 0px) - 66px); overflow: auto; } }
+  body.plan-full #kitchen-quote-bar, body.plan-full #price-btn { display: none; }
+  body:has(#nudge-bar) #price-btn, body:has(#nudge-bar) #kitchen-quote-bar { display: none; }
+  html[data-gate="locked"] #price-btn, html[data-gate="locked"] #kitchen-quote-bar { display: none !important; }
 
 /* Dummy User v994783e (21 Dec 2026): toast slid beside "Confirm wall lengths" on a short screen on its side */
 @media (min-width: 900px) { #plan-toast { top: 10px !important; bottom: auto !important; right: 16px !important; left: auto !important; margin: 0 !important; max-width: 340px !important; padding: 6px 12px !important; font-size: 13.5px !important; } }
@@ -933,7 +955,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v71a3e0c"></script>
+<script type="module" src="app.js?v=vb0cbc67"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
