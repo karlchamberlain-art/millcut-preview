@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v97fe4ab">
+<meta name="app-version" content="v3f98025">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -925,7 +925,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v97fe4ab"></script>
+<script type="module" src="app.js?v=v3f98025"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -1098,7 +1098,17 @@
     #job-split[data-dwall="plan"] #tools-scroll [id^="card-"], #job-split[data-dwall="plan"] #tools-scroll #island-card { display: none !important; }
     #job-split[data-dwall="open"] #tools-scroll [id^="card-"]:not([data-desk-sel="1"]) { display: none !important; }
   }
-@media (max-width: 700px) { #walls-next.walls-next-sticky { position: sticky; bottom: calc(var(--mc-tabbar-h, 64px) + env(safe-area-inset-bottom, 0px) + 6px); z-index: 30; margin: 10px 0 0 !important; padding: 6px 0; background: transparent; pointer-events: none; } #walls-next.walls-next-sticky > * { pointer-events: auto; } #walls-next.walls-next-sticky > :not(button) { display: none; } }
+@media (max-width: 700px) { #walls-next.walls-next-sticky { position: fixed; left: 8px; right: 8px; bottom: calc(var(--mc-tabbar-h, 65px) + env(safe-area-inset-bottom, 0px) + 6px); z-index: 30; margin: 10px 0 0 !important; padding: 6px 0; background: transparent; pointer-events: none; } #walls-next.walls-next-sticky > * { pointer-events: auto; } #walls-next.walls-next-sticky > :not(button) { display: none; } body.mc-typing #walls-next.walls-next-sticky { display: none !important; } }
 </style>
+<script>
+/* round 4 (Checker): on a phone, while a wall length (or any box) is being typed, hide the sticky Next so it never covers the box, and scroll the box into view above the keyboard */
+(function () {
+  var isBox = function (e) { return e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName); };
+  var show = function (e) { setTimeout(function () { try { e.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (x) { e.scrollIntoView(); } }, 350); };
+  document.addEventListener("focusin", function (ev) { if (!isBox(ev.target) || innerWidth > 700) return; document.body.classList.add("mc-typing"); show(ev.target); });
+  document.addEventListener("focusout", function (ev) { if (!isBox(ev.target)) return; setTimeout(function () { if (!isBox(document.activeElement)) document.body.classList.remove("mc-typing"); }, 50); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { var a = document.activeElement; if (isBox(a) && innerWidth <= 700) show(a); });
+})();
+</script>
 </body>
 </html>
