@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v77a0723">
+<meta name="app-version" content="va35e524">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -332,6 +332,11 @@
     #job-split[data-on="1"][data-tab="units"] { --nb-h: max(calc(35vh + 40px), calc(25vh + 125px)); }
     #job-split[data-on="1"][data-tab="units"]:not([data-mini="slim"]) > #measure-block { height: max(calc(35vh + 40px), calc(25vh + 125px)); }
     html:has(#job-split[data-on="1"][data-tab="units"]:not([data-mini="slim"])) { scroll-padding-top: calc(max(calc(35vh + 40px), calc(25vh + 125px)) + 24px); }
+  }
+  /* Round 3 (21 Dec 2026, round1fixes 390 C3): on an upright phone the wardrobe Units tab "Clear units" sat under the bottom tab bar; the pinned plan box on the Units tab is 36 px shorter so the button clears the tabs */
+  @media (max-width: 440px) {
+    #job-split[data-on="1"][data-tab="units"] { --nb-h: max(35vh, 250px); }
+    #job-split[data-on="1"][data-tab="units"]:not([data-mini="slim"]) > #measure-block { height: max(35vh, 250px); }
   }
   /* decision 143: the 3D zoom stack (phone360 wraps it to a full-width two-row block on phones) only takes taps on its own buttons; its empty area lets taps through to the 3D picture and the View buttons */
   #zoom-stack-3d { pointer-events: none; } #zoom-stack-3d > * { pointer-events: auto; }
@@ -955,7 +960,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v77a0723"></script>
+<script type="module" src="app.js?v=va35e524"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
