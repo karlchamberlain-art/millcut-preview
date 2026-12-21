@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vd1f8342">
+<meta name="app-version" content="v994783e">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -473,6 +473,8 @@
   }
   /* (o): keypad up on an upright phone: the bottom tab bar steps aside (nothing else moves) */
   @media (max-aspect-ratio: 1/1) { html[data-kbup="1"] #tab-bar { display: none !important; } }
+  /* Checker v3971421 #1 (21 Dec 2026): phone on its side (844x390) with the keypad up, the length boxes were hidden under the bottom tab bar (Chromium) or the price / Get my quote bar (WebKit). While a length box has focus, or whenever the screen is under about 300 px tall, both bars step aside, in every orientation. */
+  html[data-kbup="1"] #tab-bar, html[data-kbshort="1"] #tab-bar, html[data-kbup="1"] #kitchen-quote-bar, html[data-kbshort="1"] #kitchen-quote-bar { display: none !important; }
   /* fault 4 follow-up: on its side the Plan tab drawing starts under the tools (not centred in a tall box), so --svg-top is steady */
   @media (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) { #job-split[data-on="0"][data-tab="plan"] #plan-canvas { justify-content: flex-start !important; min-height: 0 !important; } }
 /* batch88c (i): the camera mark on the one laptop Make picture button sits in CSS, so the button reads "Make picture" */ .pic-cam::before{content:"\1F4F7\00a0"}
@@ -925,7 +927,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=vd1f8342"></script>
+<script type="module" src="app.js?v=v994783e"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
