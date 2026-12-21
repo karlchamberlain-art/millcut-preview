@@ -1,5 +1,5 @@
-const CACHE = "mcprev-v438860c";
-const SHELL = ["./", "index.html", "app.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "chunk-7ICB4CHT.js?v=v438860c", "chunk-B6FGFHFE.js?v=v438860c", "chunk-CEEKXZJB.js?v=v438860c", "chunk-DQMBOWE2.js?v=v438860c", "chunk-I246FJS6.js?v=v438860c", "chunk-IGMVXEGJ.js?v=v438860c", "chunk-JHTD6B7Z.js?v=v438860c", "chunk-KMTS5RVZ.js?v=v438860c", "chunk-LCMTN6CS.js?v=v438860c", "chunk-QVFKSBHW.js?v=v438860c", "chunk-SCMJUBRC.js?v=v438860c", "chunk-SIQLDQAR.js?v=v438860c", "chunk-Z63WBY5L.js?v=v438860c", ];
+const CACHE = "mcprev-v77a0723";
+const SHELL = ["./", "index.html", "app.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "chunk-3LCRTCWY.js?v=v77a0723", "chunk-5GURMYJC.js?v=v77a0723", "chunk-7OGVFAG2.js?v=v77a0723", "chunk-FRAD4EMY.js?v=v77a0723", "chunk-IURQL54G.js?v=v77a0723", "chunk-KMTS5RVZ.js?v=v77a0723", "chunk-PGHSS6KN.js?v=v77a0723", "chunk-PK7B3MVM.js?v=v77a0723", "chunk-RQHIIWLK.js?v=v77a0723", "chunk-SCMJUBRC.js?v=v77a0723", "chunk-VMTN4LLO.js?v=v77a0723", "chunk-VOXYEQRW.js?v=v77a0723", "chunk-ZEDW32JC.js?v=v77a0723", ];
 self.addEventListener("message", (e) => { if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting(); });
 self.addEventListener("install", (e) => {
   // Take over at once. Do not wait for every tab to close.
