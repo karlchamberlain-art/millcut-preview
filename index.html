@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="ve1591ce">
+<meta name="app-version" content="vd45371e">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -927,12 +927,13 @@
   @media (min-width: 900px) { body:has(#kitchen-quote-bar) #pane-job { padding-bottom: 240px; } body:has(#kitchen-quote-bar) #job-checks { scroll-margin-bottom: 240px; } }
 
 /* Dummy User v994783e (21 Dec 2026): toast slid beside "Confirm wall lengths" on a short screen on its side */
+@media (min-width: 900px) { #plan-toast { top: 10px !important; bottom: auto !important; right: 16px !important; left: auto !important; margin: 0 !important; max-width: 340px !important; padding: 6px 12px !important; font-size: 13.5px !important; } }
 #plan-toast[data-dodged="beside-confirm"] { left: var(--toast-side) !important; right: auto !important; top: var(--toast-side-top) !important; bottom: auto !important; margin: 0 !important; width: var(--toast-side-w) !important; max-width: none !important; }
 </style>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=ve1591ce"></script>
+<script type="module" src="app.js?v=vd45371e"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
@@ -1085,6 +1086,7 @@
 <style id="phone-toast-strip">
   @media (max-width: 599px) and (min-height: 600px) {
     body[data-tab="plan"] #plan-toast { position: fixed !important; left: 8px !important; right: 8px !important; width: auto !important; max-width: none !important; top: auto !important; bottom: calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom) + 6px) !important; transform: none !important; margin: 0 !important; max-height: 44px !important; overflow: hidden !important; padding-top: 4px !important; padding-bottom: 4px !important; font-size: 13px !important; z-index: 70 !important; }
+    body:has(#rough-wall-done, [id^="len-confirm-"]) #plan-toast { top: 6px !important; bottom: auto !important; transform: none !important; max-height: 44px !important; overflow: hidden !important; z-index: 75 !important; }
     body[data-tab="plan"]:has(#plan-toast) #add-btn { bottom: calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom) + 54px) !important; }
 </style>
 <style>
