@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v73efe57">
+<meta name="app-version" content="ve050609">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -302,6 +302,7 @@
   @media (max-height: 500px) and (orientation: landscape) { #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools #autodesign-btn { margin-left: 10px; margin-top: 12px; /* batch88c par98 x8phone: 8 px clear of the Plan | 3D bar above it */ } }
   /* phone360 (decision 107, Checker v26d1615: Finishes at 532 wide ran 154 px past the edge): between a small phone and a laptop the toolbar wraps onto a second row instead of pushing the page sideways; below 600 wide and above 1000 it is unchanged */
   @media (min-width: 600px) and (max-width: 1000px), (min-width: 480px) and (max-width: 1000px) and (min-aspect-ratio: 1/1) { #top-bar { flex-wrap: wrap; row-gap: 4px; } }
+  @media (min-width: 1001px) and (max-width: 1139px) { #top-bar { flex-wrap: wrap; row-gap: 4px; } #top-bar #hdr-history { flex-shrink: 0; } } /* IDE-122 22 Dec: 1001-1139 wide the header is too narrow for one row, so #hdr-history shrank and Save ran over Type and Helper ran off the right edge; it now wraps onto a second row like 600-1000 */
   @media (max-width: 599px) and (min-height: 600px) {
     #job-split[data-on="1"]:not([data-mini="slim"]):not([data-tab="job"]) > #measure-block { height: max(35vh, 286px); }
     html:has(#job-split[data-on="1"]:not([data-mini="slim"]):not([data-tab="job"])) { scroll-padding-top: calc(max(35vh, 286px) + 24px); }
@@ -960,7 +961,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v73efe57"></script>
+<script type="module" src="app.js?v=ve050609"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
