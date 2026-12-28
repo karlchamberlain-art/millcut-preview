@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vd016700">
+<meta name="app-version" content="v0e7c21d">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -454,7 +454,7 @@
   }
   /* fault 4: a phone on its side, Plan tab: the drawing fits the height left under the tools, + Add floats in the bottom right corner, and the tour offer (also in Help) gives its row back */
   @media (max-height: 519px) and (orientation: landscape) and (min-aspect-ratio: 8/5) {
-    html:has(#job-split) body #job-split[data-on="0"][data-tab="plan"] #sticky-area svg.plan-view#plan-svg { max-height: max(96px, calc(100dvh - var(--svg-top, 200px) - env(safe-area-inset-bottom) - 10px)) !important; }
+    html:has(#job-split) body #job-split[data-on="0"][data-tab="plan"] #sticky-area svg.plan-view#plan-svg { max-height: max(96px, calc(100dvh - var(--svg-top, 200px) - var(--bottom-bar-h, 0px) - env(safe-area-inset-bottom) - 10px)) !important; } /* Round 4 (28 Dec 2026): also leave room for the fixed bottom row on a phone on its side; --bottom-bar-h is 0 when the row is not fixed */
     #job-split[data-on="0"][data-tab="plan"] #add-btn { position: fixed !important; right: calc(12px + env(safe-area-inset-right)) !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; z-index: 40 !important; }
     #job-split[data-on="0"][data-tab="plan"]:has(#measure-pop) #add-btn { display: none !important; } /* batch88c (par98 placebtns): while a sizes pop-up is open the floating + Add steps aside so it never sits on the pop-up's Step buttons; Done brings it back */
     body:has(#job-split[data-tab="plan"]) #tour-offer { display: none !important; }
@@ -1021,10 +1021,11 @@
   /* Plan v1 (27 Dec 2026): on a tall desktop the plan canvas is a centred flex column capped by max-height, so when the drawing is taller than the cap the layout line was pulled up under the Shape / Chimney breast / Alcove row. Start the column at the top so the line stays below the toolbar. */
   body[data-tab="plan"] #plan-canvas { justify-content: flex-start !important; }
 </style>
+
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=vd016700"></script>
+<script type="module" src="app.js?v=v0e7c21d"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
