@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v2546ef6">
+<meta name="app-version" content="v22587f0">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -187,6 +187,9 @@
   #plan-full svg.plan-view { max-width: none !important; max-height: 100% !important; width: 100%; height: 100%; }
   #zoom-inner > div { width: 100%; height: 100%; display: flex; align-items: center; }
   #plan-full:fullscreen { width: 100vw; height: 100dvh; }
+  /* Karl 28 Dec 2026 iPhone Safari Full view fix: reclaim all dead space and keep collapsible unit header clean */
+  #view3d-full #view3d-layout, #view3d-full #view3d-main { height: auto !important; flex: 1 1 auto !important; min-height: 0 !important; max-height: none !important; }
+  #view3d-full #unit-pop #unit-pop-close { position: static !important; top: auto !important; right: auto !important; width: 40px !important; min-width: 40px !important; max-width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
   /* Phone smoothness (Karl 20 Dec 2026): under 600 px the plan and 3D fill the space between the slim top bar and the tab bar when no sheet is open. */
   @media (max-width: 599px) {
     body[data-tab="3d"] #view3d-layout, body[data-tab="3d"] #view3d-main { height: calc(100dvh - var(--top-h, 56px) - var(--tabs-h, 64px) - var(--tip-h, 0px) - 8px) !important; min-height: 280px; }
@@ -301,8 +304,12 @@
   /* phone360 (decision 107): a phone on its side (844x390) - Auto design sat 1 px from the corner of the Plan | 3D control; it now starts 10 px to the right of it */
   @media (max-height: 500px) and (orientation: landscape) { #job-split[data-on="1"][data-tab]:not([data-tab="plan"]) #plan-tools #autodesign-btn { margin-left: 10px; margin-top: 12px; /* batch88c par98 x8phone: 8 px clear of the Plan | 3D bar above it */ } }
   /* phone360 (decision 107, Checker v26d1615: Finishes at 532 wide ran 154 px past the edge): between a small phone and a laptop the toolbar wraps onto a second row instead of pushing the page sideways; below 600 wide and above 1000 it is unchanged */
-  @media (min-width: 600px) and (max-width: 1000px), (min-width: 480px) and (max-width: 1000px) and (min-aspect-ratio: 1/1) { #top-bar { flex-wrap: wrap; row-gap: 4px; } }
-  @media (min-width: 1001px) and (max-width: 1139px) { #top-bar { flex-wrap: wrap; row-gap: 4px; } #top-bar #hdr-history { flex-shrink: 0; } } /* IDE-122 22 Dec: 1001-1139 wide the header is too narrow for one row, so #hdr-history shrank and Save ran over Type and Helper ran off the right edge; it now wraps onto a second row like 600-1000 */
+  /* Plan v2 Item 2 (28 Dec 2026): #top-bar stays on one single sliding row at every viewport width, with extras in a More ▾ drop-down */
+  #top-bar { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 100%; box-sizing: border-box; }
+  #top-bar::-webkit-scrollbar { display: none; }
+  #top-bar > * { flex-shrink: 0; }
+  #top-bar #hdr-history { flex-wrap: nowrap !important; flex: 0 0 auto !important; }
+  #top-bar button.hb { flex: 0 0 auto !important; white-space: nowrap !important; }
   @media (max-width: 599px) and (min-height: 600px) {
     #job-split[data-on="1"]:not([data-mini="slim"]):not([data-tab="job"]) > #measure-block { height: max(35vh, 286px); }
     html:has(#job-split[data-on="1"]:not([data-mini="slim"]):not([data-tab="job"])) { scroll-padding-top: calc(max(35vh, 286px) + 24px); }
@@ -1030,7 +1037,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v2546ef6"></script>
+<script type="module" src="app.js?v=v22587f0"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
