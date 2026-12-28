@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="vcc22cbf">
+<meta name="app-version" content="v45ad8bb">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1056,16 +1056,30 @@
   @media (max-width: 599px) {
     #side-strip { flex: 0 0 auto !important; min-height: 54px; padding: 4px 6px; gap: 4px; justify-content: flex-start; margin-top: 4px; }
     #side-strip button { padding: 0 10px; font-size: 13px; }
-    #calm-shell { max-height: calc(100dvh - var(--top-h, 56px) - var(--tabs-h, 68px) - 66px); overflow-y: auto; padding-bottom: 12px; }
-    #bottom-bar { position: fixed; left: 6px; right: 6px; bottom: calc(var(--tabs-h, 68px) + env(safe-area-inset-bottom) + 4px); margin: 0; gap: 4px; padding: 5px 6px; max-width: none; z-index: 15; box-shadow: 0 2px 10px rgba(0,0,0,.10); overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; }
+    /* IDE-150 (Karl 28 Dec 2026 iPhone "scrolling is not working"): one scroll for the whole Design page, the page itself, not a second scroller inside #calm-shell */
+    #calm-shell { max-height: none; overflow: visible; padding-bottom: 12px; }
+    /* IDE-150: on an upright phone the Plan / 3D / Front row sits in normal flow under the view, never floating over the controls */
+    #bottom-bar { position: relative; left: auto; right: auto; bottom: auto; margin: 8px 6px calc(var(--tabs-h, 68px) + env(safe-area-inset-bottom) + 10px); gap: 4px; padding: 5px 6px; max-width: none; z-index: 4; box-shadow: none; overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; touch-action: pan-y; }
     body:has(#unit-pop) #bottom-bar { display: none !important; }
     #unit-pop #unit-pop-close { position: absolute !important; top: 6px !important; right: 6px !important; width: 44px !important; min-width: 44px !important; max-width: 44px !important; height: 44px !important; flex: 0 0 44px !important; }
     #bottom-bar button { padding: 0 8px; font-size: 13px; flex: 1 1 0; }
     #pane-3d { padding-bottom: 8px !important; }
     #pane-3d #three-d { position: relative; }
-    #pane-3d #view3d-wrap, #pane-3d #view3d-wrap canvas { max-height: 265px !important; }
-    #pane-3d #three-ctl:not([data-phone-sheet="1"]) { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; height: auto !important; max-height: 92px !important; overflow: hidden !important; margin: 6px 0 4px !important; padding-bottom: 4px !important; }
+    /* IDE-150 (Karl 28 Dec 2026 "why so much empty space"): the 265 px cap left a large empty bordered area under the controls; the 3D picture now grows to fill the rest of the 3D panel */
+    /* IDE-150 (Karl 28 Dec 2026 "why so much empty space"): the 3D panel was held at a full screen height, leaving a large empty bordered area under the controls; it now ends with its content */
+    body[data-tab="3d"] #pane-3d #view3d-layout, body[data-tab="3d"] #pane-3d #view3d-main { height: auto !important; }
+    #pane-3d #view3d-wrap[data-port-h] { max-height: none !important; }
+    #pane-3d #view3d-wrap[data-port-h] canvas { max-height: none !important; }
+    /* IDE-150: no 92 px clip: the whole controls header (grab handle, Colours/View/People/+ Add and Done) shows */
+    #pane-3d #three-ctl:not([data-phone-sheet="1"]) { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; height: auto !important; max-height: none !important; overflow: visible !important; margin: 6px 0 4px !important; padding-bottom: 4px !important; }
+    /* IDE-150: the inline phone controls were stretched to the bottom of their box (hidden before by the clip); size them to their content so no empty panel shows */
+    #pane-3d #three-ctl:not([data-phone-sheet="1"]) { bottom: auto !important; }
+    #three-ctl-below { flex: 0 0 auto !important; }
     #pane-3d #three-ctl[data-phone-sheet="1"] { bottom: calc(var(--tabs-h, 68px) + env(safe-area-inset-bottom)) !important; }
+    /* IDE-150: while a unit's pop-up is open the 3D picture keeps its earlier 265 px cap, so the pop-up's Edit button stays above the tab bar */
+    body:has(#unit-pop) #pane-3d #view3d-wrap[data-port-h], body:has(#unit-pop) #pane-3d #view3d-wrap[data-port-h] canvas { max-height: 265px !important; }
+    /* IDE-150: with the clip gone, the peek controls show only their header; the colour lists stay closed until Colours/View/People is tapped */
+    #pane-3d #three-ctl[data-snap="peek"]:not([data-phone-sheet="1"]) > #three-body, #pane-3d #three-ctl[data-snap="peek"]:not([data-phone-sheet="1"]) > #ctl-more-bar { display: none !important; }
   }
   @media (max-height: 440px) and (orientation: landscape) {
     #side-strip { flex: 0 0 auto !important; min-height: 46px; padding: 2px 8px; justify-content: flex-start; }
@@ -1100,12 +1114,50 @@
     #pane-walls, #wall-list { scroll-margin-top: calc(var(--top-h, 52px) + 12px); }
     #pane-walls { padding-top: 6px; padding-bottom: 64px !important; }
   }
+
+  /* IDE-150 (Karl 28 Dec 2026, MacBook "Doesn't fit page" / "Should fit screen and utilise space"): the plan fills the fixed slot it sits in. The slot's size never comes from the drawing: the SVG fills the slot and its viewBox is scaled with preserveAspectRatio meet, centred. */
+  #plan-canvas > #plan-draw-box, #plan-canvas > #plan-draw-box > div:has(> #plan-svg) { display: flex; flex-direction: column; min-height: 0; align-self: stretch; }
+  #plan-canvas > #plan-draw-box > div:has(> #plan-svg) { flex: 1 1 auto; }
+  #plan-canvas > #plan-draw-box > div:has(> #plan-svg) > #plan-svg { flex: 1 1 auto; }
+  @media (min-width: 900px) {
+    #calm-shell #plan-canvas { height: calc(100dvh - var(--plan-fit-top, 168px) - 104px) !important; min-height: 320px !important; box-sizing: border-box; }
+    #calm-shell #plan-canvas > #plan-draw-box { flex: 1 1 auto; }
+    #calm-shell #plan-canvas > #plan-draw-box > div:has(> #plan-svg) { flex: 1 1 auto; }
+    #calm-shell #sticky-area #plan-svg.plan-view { width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; min-height: 0 !important; margin: 0 auto !important; }
+  }
+  @media (max-width: 599px) and (orientation: portrait) {
+    /* Room: the plan area takes about 58% of the screen */
+    /* IDE-150: keep the earlier full-height Room plan slot on phones (roomzoom: plan at least half the screen); 58dvh made it shorter */
+    body[data-tab="plan"] #job-split[data-on="0"] #plan-canvas { box-sizing: border-box; }
+    body[data-tab="plan"] #job-split[data-on="0"] #plan-canvas > #plan-draw-box, body[data-tab="plan"] #job-split[data-on="0"] #plan-canvas > #plan-draw-box > div:has(> #plan-svg) { flex: 1 1 auto; }
+    html:has(#job-split) body[data-tab="plan"] #job-split[data-on="0"] #sticky-area #plan-svg.plan-view#plan-svg { width: 100% !important; height: 100% !important; max-height: none !important; min-height: 52dvh !important; }
+    /* Walls / Inside / Design / Quote mini plan: a definite height, never sized by the drawing */
+    #job-split[data-on="1"]:not([data-mini="slim"]) > #measure-block { height: 56dvh !important; min-height: 300px; }
+    body[data-tab="walls"] #job-split[data-on="1"]:not([data-mini="slim"]) > #measure-block { height: max(46dvh, 330px) !important; }
+    body[data-tab="walls"] #sticky-area { max-height: none !important; }
+    #job-split[data-on="1"] > #measure-block > #sticky-area { flex: 1 1 auto; min-height: 0; }
+    #job-split[data-on="1"] #plan-canvas { flex: 1 1 auto; min-height: 0; }
+    #job-split[data-on="1"] #plan-canvas > #plan-draw-box, #job-split[data-on="1"] #plan-canvas > #plan-draw-box > div:has(> #plan-svg) { flex: 1 1 auto; }
+    #job-split[data-on="1"] #sticky-area #plan-svg.plan-view { width: 100% !important; height: auto !important; flex: 1 1 auto; max-height: none !important; min-height: 0 !important; }
+  }
+  @media (max-width: 599px) and (orientation: portrait) {
+    body[data-tab="plan"] #job-split[data-on="0"] #plan-canvas > #plan-draw-box { flex: 1 1 0px !important; }
+    body[data-tab="plan"] #job-split[data-on="0"] #plan-canvas > #plan-draw-box > div:has(> #plan-svg) { flex: 1 1 0px !important; }
+  }
+  @media (max-width: 380px) and (orientation: portrait) {
+    /* IDE-150: the Room plan slot on a small phone is the canvas itself below its tools, not a box sized by the drawing */
+    body[data-tab="plan"] #job-split[data-on="0"] #plan-canvas > #plan-draw-box { position: absolute !important; left: 8px; right: 8px; top: 76px; bottom: 42px; height: auto !important; padding-bottom: 0 !important; }
+    /* the canvas ends above the tab bar, leaving the bottom strip for the Key and + Add */
+    body[data-tab="plan"] #job-split[data-on="0"] #plan-canvas { height: calc(100dvh - 199px - var(--tabs-h, 68px) - 6px) !important; min-height: 300px !important; }
+  }
+  /* IDE-150: on a phone the wardrobe bar's four buttons (Open wardrobe, Change the inside, Close wardrobe, Inside elevation) share the width, so Inside elevation is never cut off at the right edge */
+  @media (max-width: 599px) { #ward-open-bar > button { flex: 1 1 0 !important; min-width: 0 !important; padding-left: 6px !important; padding-right: 6px !important; white-space: normal !important; } }
 </style>
 
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=vcc22cbf"></script>
+<script type="module" src="app.js?v=v45ad8bb"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
