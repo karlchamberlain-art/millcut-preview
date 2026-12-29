@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v668dc1d">
+<meta name="app-version" content="v6e04051">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1041,7 +1041,9 @@
     #calm-shell { flex-direction: row; align-items: stretch; gap: 10px; max-height: calc(100vh - 275px); overflow-y: auto; }
     #calm-shell > #job-split { min-height: 0 !important; flex: 1 1 auto !important; width: auto !important; display: block !important; }
     #calm-shell #tools-scroll { width: 100% !important; max-width: none !important; }
-    #calm-shell[data-tab="3d"] #pane-3d, #calm-shell[data-tab="3d"] #three-d { width: 100% !important; }
+    /* 29 Dec 2026: include #three-d's 1 px borders in its width; otherwise the 2 px overflow gives #calm-shell a sideways scrollbar (visible on Windows). */
+    #calm-shell[data-tab="3d"] #pane-3d, #calm-shell[data-tab="3d"] #three-d { width: 100% !important; max-width: 100%; min-width: 0; box-sizing: border-box; }
+    #calm-shell[data-tab="3d"] { overflow-x: hidden; }
     #calm-shell[data-tab="3d"] #view3d-wrap { width: 100% !important; min-width: 0; }
     #side-strip { flex-direction: column; flex: 0 0 88px; width: 88px; justify-content: flex-start; padding: 8px 6px; border-bottom: none; border-right: 1px solid #E2D9C8; border-radius: 12px; align-self: flex-start; position: sticky; top: 8px; }
     #side-strip button { width: 100%; padding: 0 6px; font-size: 13px; text-align: center; }
@@ -1157,7 +1159,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v668dc1d"></script>
+<script type="module" src="app.js?v=v6e04051"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
