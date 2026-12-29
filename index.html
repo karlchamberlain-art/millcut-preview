@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v6e04051">
+<meta name="app-version" content="vf1fa32c">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1154,12 +1154,33 @@
   }
   /* IDE-150: on a phone the wardrobe bar's four buttons (Open wardrobe, Change the inside, Close wardrobe, Inside elevation) share the width, so Inside elevation is never cut off at the right edge */
   @media (max-width: 599px) { #ward-open-bar > button { flex: 1 1 0 !important; min-width: 0 !important; padding-left: 6px !important; padding-right: 6px !important; white-space: normal !important; } }
+  /* 29 Dec 2026: desktop header actions that do not fit are available in More. */
+  @media (min-width: 1024px) {
+    #top-bar[data-desktop-header] [data-header-overflow="1"] { display: none !important; }
+  }
+  /* 29 Dec 2026: desktop 3D fills the viewport without page scrolling, from 640 px tall. */
+  @media (min-width: 1024px) and (min-height: 640px) {
+    #calm-shell[data-tab="3d"][data-desktop-fit] { height: var(--desktop-3d-h) !important; max-height: none !important; overflow: hidden !important; }
+    #calm-shell[data-tab="3d"][data-desktop-fit] > #job-split,
+    #calm-shell[data-tab="3d"][data-desktop-fit] #tools-scroll:has(#view3d-wrap),
+    #calm-shell[data-tab="3d"][data-desktop-fit] #pane-3d,
+    #calm-shell[data-tab="3d"][data-desktop-fit] #three-d { height: 100% !important; min-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; box-sizing: border-box !important; }
+    #calm-shell[data-tab="3d"][data-desktop-fit] #three-d { padding-top: 0 !important; }
+    #calm-shell[data-tab="3d"][data-desktop-fit] #view3d-layout,
+    #calm-shell[data-tab="3d"][data-desktop-fit] #view3d-main,
+    #calm-shell[data-tab="3d"][data-desktop-fit] #three-ctl { height: var(--desktop-3d-inner-h) !important; min-height: 0 !important; max-height: none !important; box-sizing: border-box !important; }
+    #calm-shell[data-tab="3d"][data-desktop-fit] #three-top:not(:has(*)) { display: none !important; }
+    #calm-shell[data-tab="3d"][data-desktop-fit] #view3d-wrap { flex: 1 1 0 !important; height: 0 !important; min-height: 0 !important; max-height: none !important; }
+    #calm-shell[data-tab="3d"][data-desktop-fit] #view3d-wrap canvas { max-height: none !important; }
+    #calm-shell[data-tab="3d"][data-desktop-fit] > #side-strip { max-height: 100%; box-sizing: border-box; }
+    html:has(#calm-shell[data-tab="3d"][data-desktop-fit]) body { padding-bottom: 0 !important; }
+  }
 </style>
 
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v6e04051"></script>
+<script type="module" src="app.js?v=vf1fa32c"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
