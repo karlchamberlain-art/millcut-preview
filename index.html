@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v74af5ca">
+<meta name="app-version" content="va9a7fc3">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1175,12 +1175,20 @@
     #calm-shell[data-tab="3d"][data-desktop-fit] > #side-strip { max-height: 100%; box-sizing: border-box; }
     html:has(#calm-shell[data-tab="3d"][data-desktop-fit]) body { padding-bottom: 0 !important; }
   }
+  /* Karl 29 Dec 2026: the Millcut logo and name go back to the home screen. */
+  #top-bar #logo-home { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  #top-bar #logo-home, #top-bar #logo-home * { cursor: pointer; }
+  #top-bar #logo-home:focus-visible { outline: 2px solid #A35D30; outline-offset: 2px; }
+  @media (max-width: 599px) { #top-bar #logo-home { gap: 4px; } }
+  @media (max-width: 430px) { #top-bar #logo-home { gap: 3px; } #top-bar #logo-home > #logo-wrap { display: inline-block !important; } }
+  @media (max-width: 380px) { #top-bar #logo-home { gap: 2px; } }
+  @media (max-width: 340px) { #top-bar #logo-home { gap: 0; } }
 </style>
 
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v74af5ca"></script>
+<script type="module" src="app.js?v=va9a7fc3"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
