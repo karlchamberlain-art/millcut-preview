@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v526bfe4">
+<meta name="app-version" content="vf15f800">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1185,13 +1185,13 @@
   @media (max-width: 340px) { #top-bar #logo-home { gap: 0; } }
 
   @media (min-width: 900px) {
-    #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools { flex-wrap: nowrap !important; gap: 4px !important; margin-top: 4px !important; }
-    #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools > #shape-bar,
-    #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools > #plan-rot-bar,
-    #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools > #desk-plan-add { flex-wrap: nowrap !important; gap: 4px !important; margin: 0 !important; }
-    #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools button { min-height: 32px !important; height: 32px !important; padding: 0 7px !important; font-size: 12px !important; white-space: nowrap !important; }
-    #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools #shape-hint { display: none !important; }
-    #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools #desk-plan-add > :not(button) { display: none !important; }
+    body[data-tab="walls"] #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools { flex-wrap: nowrap !important; gap: 4px !important; margin-top: 4px !important; }
+    body[data-tab="walls"] #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools > #shape-bar,
+    body[data-tab="walls"] #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools > #plan-rot-bar,
+    body[data-tab="walls"] #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools > #desk-plan-add { flex-wrap: nowrap !important; gap: 4px !important; margin: 0 !important; }
+    body[data-tab="walls"] #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools button { min-height: 32px !important; height: 32px !important; padding: 0 7px !important; font-size: 12px !important; white-space: nowrap !important; }
+    body[data-tab="walls"] #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools #shape-hint { display: none !important; }
+    body[data-tab="walls"] #calm-shell:has(#plan-svg[data-wall-view]) #desk-plan-tools #desk-plan-add > :not(button) { display: none !important; }
   }
   /* Desktop 29 Dec 2026: contained, view-only zoom for Walls and Draw walls. */
   svg[data-wall-view] { overflow: hidden !important; clip-path: inset(0); }
@@ -1200,13 +1200,19 @@
   #calm-shell .wall-view-controls button, .wall-view-controls button { box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; flex: 0 0 36px !important; width: 36px !important; min-width: 36px !important; max-width: 36px !important; height: 36px !important; min-height: 36px !important; max-height: 36px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 6px; background: transparent; color: #2b2928; font: 700 18px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; cursor: pointer; }
   #calm-shell .wall-view-controls button:last-child { font-size: 13px; }
   .wall-view-controls button:hover { background: #eee5d6; }
+  /* Karl 30 Dec 2026: Room plan zoom controls use the shared Millcut button style. */
+  #calm-shell .wall-view-controls.plan-zoom-controls { border-radius: 12px; padding: 4px !important; gap: 4px !important; background: #FFFCF6; }
+  #calm-shell .wall-view-controls.plan-zoom-controls button, .wall-view-controls.plan-zoom-controls button { flex: 0 0 44px !important; width: 44px !important; min-width: 44px !important; max-width: 44px !important; border-radius: 10px; background: #F3EEE3; color: var(--mc-ink, #414141); font: 600 20px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  #calm-shell .wall-view-controls.plan-zoom-controls button:last-child { flex-basis: 52px !important; width: 52px !important; min-width: 52px !important; max-width: 52px !important; background: #A35D30; color: #fff; font-size: 16px; font-weight: 700; }
+  #calm-shell .wall-view-controls.plan-zoom-controls button:hover { filter: brightness(.95); }
+  #plan-wall-tooltip { position: fixed; z-index: 10000; pointer-events: none; box-sizing: border-box; max-width: 260px; padding: 8px 12px; border: 1px solid #D4CBBA; border-radius: 10px; background: #FFFCF6; color: #414141; box-shadow: 0 2px 8px rgba(0,0,0,.18); font: 500 13px/18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   .wall-view-controls button:focus-visible { outline: 2px solid #b5563a; outline-offset: 1px; }
 </style>
 
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v526bfe4"></script>
+<script type="module" src="app.js?v=vf15f800"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
