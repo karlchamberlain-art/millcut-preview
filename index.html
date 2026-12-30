@@ -53,7 +53,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Millcut TEST COPY</title>
-<meta name="app-version" content="v048b4a4">
+<meta name="app-version" content="v838f9c9">
 <meta name="description" content="Measure up kitchens on site by voice: floor plan, wall drawings, 3D.">
 <meta name="theme-color" content="#A35D30">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -926,6 +926,24 @@
       border-right: 1px solid var(--mc-border) !important;
     }
   }
+  body[data-cutlist-focus="1"] #three-d {
+    display: none !important;
+  }
+  body[data-cutlist-focus="1"] #pane-3d #cut-list {
+    scroll-margin-top: 72px;
+  }
+  #help-office.office-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--mc-bg) !important;
+    padding: calc(var(--top-h, 56px) + 8px) 14px calc(var(--tabs-h, 64px) + env(safe-area-inset-bottom) + 12px) !important;
+    box-sizing: border-box;
+  }
   @media (min-width: 1100px) {
     #help-office.office-shell {
       display: grid;
@@ -1220,7 +1238,7 @@
 </head>
 <body>
 <div id="root"><div id="boot">Loading Millcut…</div></div>
-<script type="module" src="app.js?v=v048b4a4"></script>
+<script type="module" src="app.js?v=v838f9c9"></script>
 <script>
 /* Karl 10 Dec (iPhone, number keyboard up on Walls): keep the box being typed in, and + Next wall when it is near, inside the part of the screen the keyboard leaves (visualViewport) */
 (function () {
